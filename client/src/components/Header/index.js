@@ -9,16 +9,27 @@
 // Imports:
 //------------------------------------------------------------------
 import React from 'react';
-
+import { Container, Row, Col } from 'react-bootstrap';
+import NavigationBar from './NavBar';
+import NavLanguages from './NavLangs';
 //------------------------------------------------------------------
 // Main component: 
 //------------------------------------------------------------------
 function Header() {
 
   return (
-    <>
-      <h1>Header</h1>
-    </>
+    <Container fluid>
+      <Row>
+        <Col>
+          <NavigationBar />
+        </Col>
+      </Row>
+      <Row>
+        <Col>
+          <NavLanguages />
+        </Col>
+      </Row>
+    </Container>
   );
 };
 
