@@ -16,23 +16,17 @@ import NavLanguages from './NavLangs';
 // Main component: 
 //------------------------------------------------------------------
 function Header() {
-
   return (
     <Container fluid>
-      <Row>
-        <Col>
+      <Row><Col>
           <NavigationBar />
-        </Col>
-      </Row>
-      <Row>
-        <Col>
+      </Col></Row>
+      <Row><Col>
           <NavLanguages />
-        </Col>
-      </Row>
+      </Col></Row>
     </Container>
   );
 };
-
 //------------------------------------------------------------------
 // Export:
 //------------------------------------------------------------------

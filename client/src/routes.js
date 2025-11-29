@@ -9,21 +9,15 @@
 // Imports:
 //------------------------------------------------------------------
 import Homepage from './pages/Home';
-import About from './pages/About';
+//import About from './pages/About';
 //----------
-import Languages from './pages/Langs';
-import CplusPluses from './pages/Langs/Cpps';
-import Pythons from './pages/Langs/Pys';
-import Javas from './pages/Langs/Javas';
-import JavaScripts from './pages/Langs/Jses';
+import CplusPlus from './pages/Languages/Cpps';
+import Java from './pages/Languages/Javas';
+import JavaScript from './pages/Languages/Jses';
+import Python from './pages/Languages/Pys';
 //----------
-import QuickReferences from './pages/QuickRefs';
-//----------
-import Comparisons from './pages/Compares';
-//----------
-import Users from './pages/Users';
-//----------
-import Forum from './pages/Forum';
+import Comparison from './pages/Comparisons';
+import Resources from './pages/Resources';
 //------------------------------------------------------------------
 // Main component: 
 //------------------------------------------------------------------
@@ -32,44 +26,29 @@ const routes = [
         path: '/', component: <Homepage />,
         exact: true
     },
+    //---------- language overview pages
     {
-        path: '/about', component: <About />
+        path: '/lang/cpp/overview', component: <CplusPlus />
+    },
+    {
+        path: '/lang/java/overview', component: <Java />
+    },
+    {
+        path: '/lang/js/overview', component: <JavaScript />
+    },
+    {
+        path: '/lang/py/overview', component: <Python />
+    },
+    //---------- comparison pages
+    {
+        path: '/compare', component: <Comparison />
+    },
+    //---------- resources page
+    {
+        path: '/resources', component: <Resources />
     },
     //----------
-    {
-        path: '/lang/all', component: <Languages />
-    },
-    {
-        path: '/lang/cpp', component: <CplusPluses />
-    },
-    {
-        path: '/lang/py', component: <Pythons />
-    },
-    {
-        path: '/lang/java', component: <Javas />
-    },
-    {
-        path: '/lang/js', component: <JavaScripts />
-    },
-    //----------
-    {
-        path: '/quick-ref/all', component: <QuickReferences />
-    },
-    //----------
-    {
-        path: '/compare/all', component: <Comparisons />
-    },
-    //----------
-    {
-        path: '/user/all', component: <Users />
-    },
-    //----------
-    {
-        path: '/forum/all', component: <Forum />
-    },
-
-]
-
+];
 //------------------------------------------------------------------
 // Export:
 //------------------------------------------------------------------

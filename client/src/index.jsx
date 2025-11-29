@@ -1,18 +1,17 @@
 /*===========================================================================
   File: ./client/src/index.jsx
   -------------------------------------------------------------------------
-  Desc: 
-  -------------------------------------------------------------------------
-  Packages:
+  Desc: Main entry point for the React application
 ===========================================================================*/
 //------------------------------------------------------------------
 // Imports:
 //------------------------------------------------------------------
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import 'bootstrap/dist/css/bootstrap.min.css';
 import App from './App';
 import './styles/index.css';
-import 'bootstrap/dist/css/bootstrap.min.css';
+// import './styles/globals.scss';
 //import reportWebVitals from './reportWebVitals';
 //------------------------------------------------------------------
 // [MAIN] root component:
