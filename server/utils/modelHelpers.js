@@ -11,23 +11,26 @@ const validator = require('validator');
 
 //------------------------------------------------------------------
 //-------------------------------------------------------- helper: isArrUnique
-const validateArray = (v) => {
-  if (!Array.isArray(v)) return v;
+const isArrUnique = (arr) => {
+  if (!Array.isArray(arr)) return arr;
 
-  const cleanArr = v
-    .map(x => String(x).trim())
-    .filter(Boolean);
-  return [...new Set(cleanArr)];
+  const newArr = arr.map(x => String(x).trim()).filter(Boolean);
+  const cleanedArr = newArr.map(x => validator.escape(x));
+
+  return [...new Set(cleanedArr)];
 }
-const validateUrl = (v) => {
-  if (!v) return v
-}
+const validateUrl = (url) => {
+  if (!url) return url;
+
+  return validator.isURL(url, { require_protocol: true });
+};
 
 //------------------------------------------------------------------
 // Export:
 //----------------
 module.exports = {
-  isArrUnique
+  isArrUnique,
+  validateUrl
 };
 //===========================================================================
 

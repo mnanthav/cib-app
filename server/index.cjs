@@ -6,8 +6,8 @@
   -------------------------------------------------------------------------
   Packages:
 ===========================================================================*/
-// IMPORTS
-//----------------
+//------------------------------------------------------------------
+//------------------------------------------------------------- IMPORTS
 // Load .env variables
 require('dotenv').config(); 
 // Core packages
@@ -31,15 +31,12 @@ const path = require('path');
 const dbConnect = require('./config/db')
 //------------------------------------------------
 // Models
-
+const langRoutes = require('./routes/languages.cjs');
 //------------------------------------------------------------------
-// Initialize Express
-//----------------
+//------------------------------------------------------------- EXPRESS SERVER SETUP
 const server = express();
 //------------------------------------------------
-// ENVIRONMENT VARIABLES
-//----------------
-// Extract:
+// Environment variables
 const PORT = process.env.PORT || 8888;
 // const HOST = process.env.HOST || 'localhost';
 
@@ -52,9 +49,8 @@ if (!process.env.MONGO_URI) {
 // Connect to MongoDB
 dbConnect(process.env.MONGO_URI);
 //------------------------------------------------------------------
-// MIDDLEWARE
-//----------------
-server.use(express.json()); // Parrse JSON req bodies
+//------------------------------------------------------------- MIDDLEWARE CONFIG
+server.use(express.json()); // Parse JSON req bodies
 server.use(express.urlencoded({ 
   extended: true 
 })); // Parse URL-encoded form data
@@ -80,17 +76,16 @@ server.use((req, res, next) => {
   next();
 });
 //------------------------------------------------------------------
-// ROUTES
-//----------------
-// Starter endpoint: '/api'
+//------------------------------------------------------------- ROUTES
+// Starter EP: '/api'
 server.get('/api', (req, res) => {
   res.json({
     message: "Welcome to Code{ing} Buddy;'s API! (:"
   });
 });
 //------------------------------------------------
-// Model routes
-
+// Models -
+server.use('/api/language', langRoutes);
 
 //------------------------------------------------
 // 404 handler
@@ -109,14 +104,12 @@ server.use((err, req, res, next) => {
   });
 });
 //------------------------------------------------------------------
-// Start server
-//----------------
+//------------------------------------------------------------- START SERVER
 server.listen(PORT, () => {
   console.log(`Server running on port: ${PORT}`);
 });
 //------------------------------------------------------------------
-// Export server
-//----------------
+//------------------------------------------------------------- EXPORT SERVER
 // module.exports = server;
 //===========================================================================
 

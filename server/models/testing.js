@@ -36,50 +36,10 @@ const isArrUnique = v => {
     return [...new Set(cleanedArr)];
 };
 //------------------------------------------------------ leaf schemas
-const creatorSchema = new Schema({
-    name: { type: String, trim: true, maxLength: 30 },
-}, { _id: false });
 
-const typeSchema = new Schema({
-    sys:     { type: String, enum: [ 'Static', 'Dynamic', 'N/A' ], default: 'N/A' },
-    enforce: { type: String, enum: [ 'Strong', 'Weak', 'N/A'], default: 'N/A' }
-}, { _id: false });
 
-const memorySchema = new Schema({
-    model: { type: String, enum: [ 'Manual', 'Automatic', 'N/A' ], default: 'N/A' },
-    gc:    { type: Boolean, default: false }
-}, { _id: false });
 //------------------------------------------------------ root schema (Language)
-const languageSchema = new Schema({
-    // keep slug in sync with LANG_ENUM: "cpp", "java", "js", "py"
-    slug:        { type: String, enum: LANG_ENUM, trim: true, lowercase: true, required: true, unique: true }, 
-    // name: "C++", "Java", "JavaScript", "Python"
-    name:        { type: String, trim: true, maxLength: 50, required: true, unique: true }, 
-    // allow multiple creators
-    createdBy:   { type: [creatorSchema], default: [] },
-    year:        {
-        type: Number, min: 1950, max: new Date().getFullYear(),
-        validate: {
-            validator: Number.isInteger,
-            message: 'Year must be an integer!'
-        }
-    },
-    website:     {
-        type: String, trim: true,
-        validate: {
-            validator: (v) => !v || validator.isURL(v, { require_protocol: true }), 
-            message: 'website must be a valid URL (incl. http/https)'
-        }
-    },
-    summary:     { type: String, trim: true, maxLength: 600 },
-    paradigms:   { type: [String], default: [] },
-    typing:      { type: typeSchema, default: () => ({}) },
-    memory:      { type: memorySchema, default: () => ({}) },
-    compilation: { type: String, enum: [ 'Compiled', 'Interpreted', 'Hybrid', 'N/A'], default: 'N/A' },
-    learnCurve:  { type: String, enum: [ 'Easy', 'Moderate', 'Hard', 'N/A'], default: 'N/A' },
-    useCases:    { type: [String], default: [] },
-    tags:        { type: [String], default: [] }
-}, { timestamps: true });
+
 
 // normalize arrays (no duplicates, trimmed strings)
 languageSchema.pre('save', function (next) {
