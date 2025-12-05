@@ -75,30 +75,30 @@ const languageSchema = new Schema({
     creators: { // allow multiple creators
         type: [creatorSchema], default: []
     },
-    summary: {
+    summary: { // brief description
         type: String, trim: true, mL: 600
     },
-    typing: {
+    typing: { // typing system
         type: typeSchema, default: () => ({})
     },
-    memory: {
+    memory: { // memory management
         type: memorySchema, default: () => ({})
     },
-    compilation: {
+    compilation: { // compilation method
         type: String, enum: [ 'Compiled', 'Interpreted', 'Hybrid', 'N/A'],
         default: 'N/A'
     },
-    learnCurve: {
+    learnCurve: { // learning curve
         type: String, enum: [ 'Easy', 'Moderate', 'Hard', 'N/A'],
         default: 'N/A'
     },
-    paradigms: {
+    paradigms: { // programming paradigms
         type: [String], default: []
     },
-    useCases: {
+    useCases: { // common use cases
         type: [String], default: []
     },
-    tags: {
+    tags: { // tags for searching/filtering
         type: [String], default: []
     }
 }, {
