@@ -13,6 +13,9 @@
 
 ## 3. Model Schema: languageModel.js
 
+| Name | Property | Contstraints |
+
+
 | Req'd? | Name | Property | Constraints | Comments |
 |--------|------|----------|-------------|----------|
 | YES    | slug                   | String            | LANG_ENUM, lowercase, trim, unique | unique identifier |
@@ -27,6 +30,34 @@
 | NO     | paradigms              | [String]          |  | programming paradigms |
 | NO     | useCases               | [String]          |  | common use cases |
 | NO     | tags                   | [String]          |  | searching/filtering |
+
+---
+
+### 3.1 JSON Body Request
+```
+{
+    "slug": "",
+    "name": "",
+    "officialUrl: "",
+    "creators": [
+        { "name": "", "refUrl": "" }
+    ],
+    "year": null,
+    "desc": "",
+    "typing": { "sys": "", "enforce": "" },
+    "memory": { "model": "", "gc": false },
+    "compilation": "",
+    "learnCurve": "",
+    "paradigms": [""],
+    "useCases": [""],
+    "features": [
+        { "title": "", "desc": "" },
+    ],
+    "highlights": [
+        { "title": "", "desc": "" },
+    ],
+    "tags": ""
+```
 
 ---
 

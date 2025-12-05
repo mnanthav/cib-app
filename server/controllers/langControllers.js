@@ -71,7 +71,7 @@ const getLanguage = async (req, res) => {
 
     try {
         // find language by slug
-        const isLang = await Language.findOne({ slug: slug });
+        const isLang = await Language.findOne({ slug: slug.toLowerCase() });
 
         // if not found
         if (!isLang) {
