@@ -23,47 +23,94 @@ const isArrUnique = (arr) => {
 };
 //------------------------------------------------------------------
 //------------------------------------------------------------- LEAF SCHEMAS
-// sub-schema: creator
+// leaf-schema: creator
 const creatorSchema = new Schema({
-    name: {
-        type: String, trim: true, mL: 100,
+    name: { // creator's full name
+        type: String, trim: true, maxLength: 100,
         required: true
+    },
+    refUrl: { // ex. GitHub profile, personal website, etc.
+        type: String, trim: true, 
+        default: ''
     }
 }, { _id: false });
 //-------------------------------
-// sub-schema: type
+// leaf-schema: type
 const typeSchema = new Schema({
-    sys: {
+    sys: { // typing system
         type: String, enum: [ 'Static', 'Dynamic', 'N/A' ],
         default: 'N/A'
     },
-    enforce: {
+    enforce: { // enforcement level
         type: String, enum: [ 'Strong', 'Weak', 'N/A' ],
         default: 'N/A'
     }
 }, { _id: false });
 //-------------------------------
-// sub-schema: memory
+// leaf-schema: memory
 const memorySchema = new Schema({
-    model: {
+    model: { // memory management model
         type: String, enum: [ 'Manual', 'Automatic', 'N/A' ],
         default: 'N/A'
     },
-    gc: {
+    gc: { // garbage collection
         type: Boolean, default: false
+    }
+}, { _id: false });
+//-------------------------------
+// leaf-schema: use-case
+const useCaseSchema = new Schema({
+    title: { // use-case title
+        type: String, trim: true, maxLength: 100,
+        required: true
+    }, 
+    desc: { // use-case description
+        type: String, trim: true, maxLength: 300,
+        default: ''
+    }
+}, { _id: false });
+//-------------------------------
+// leaf-schema: feature
+const featSchema = new Schema({
+    title: { // feature title
+        type: String, trim: true, maxLength: 100,
+        required: true
+    },
+    desc: { // feature description
+        type: String, trim: true, maxLength: 300,
+        default: ''
+    }
+}, { _id: false });
+//-------------------------------
+// leaf-schema: highlight
+const hglSchema = new Schema({
+    title: { // highlight title
+        type: String, trim: true, maxLength: 100,
+        required: true
+    },
+    desc: { // highlight description
+        type: String, trim: true, maxLength: 300,
+        default: ''
     }
 }, { _id: false });
 //------------------------------------------------------------------
 //------------------------------------------------------------- ROOT SCHEMA (Language)
 
 const languageSchema = new Schema({
-    slug: { // keep in sync with LANG_ENUM
+    slug: { // unique string identifier; syncs with LANG_ENUM
         type: String, enum: LANG_ENUM, lowercase: true, trim: true, 
         required: true, unique: true
     },
     name: { // display name
-        type: String, trim: true, mL: 100,
+        type: String, trim: true, maxLength: 50,
         required: true, unique: true
+    },
+    officialUrl: { // official website
+        type: String, trim: true,
+        default: ''
+    },
+    creators: { // allow multiple creators
+        type: [creatorSchema], default: []
     },
     year: { // year created/released
         type: Number, min: 1950, max: new Date().getFullYear(),
@@ -72,11 +119,10 @@ const languageSchema = new Schema({
             message: 'Year must be an integer!!'
         }
     },
-    creators: { // allow multiple creators
-        type: [creatorSchema], default: []
-    },
-    summary: { // brief description
-        type: String, trim: true, mL: 600
+    desc: { // Quick summary/background
+        type: String, trim: true, maxLength: 500,
+        default: ''
+
     },
     typing: { // typing system
         type: typeSchema, default: () => ({})
@@ -96,7 +142,13 @@ const languageSchema = new Schema({
         type: [String], default: []
     },
     useCases: { // common use cases
-        type: [String], default: []
+        type: [useCaseSchema], default: []
+    },
+    features: { // notable features
+        type: [featSchema], default: []
+    },
+    highlights: { // key highlights
+        type: [hglSchema], default: []
     },
     tags: { // tags for searching/filtering
         type: [String], default: []
@@ -127,9 +179,11 @@ languageSchema.index( // tag-based queries
 ); 
 languageSchema.index({ // full-text search
     name: 'text',
-    summary: 'text',
+    desc: 'text',
     paradigms: 'text',
     useCases: 'text',
+    features: 'text',
+    highlights: 'text', 
     tags: 'text'
 }); 
 //------------------------------------------------------------------

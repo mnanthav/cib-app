@@ -4,11 +4,8 @@
   ENUMS: used across schemas for validation consistency
 ===========================================================================*/
 // supported programming languages: C++, Java, JavaScript, Python
-const LANG_ENUM = Object.freeeze([
-    'cpp',
-    'java',
-    'js',
-    'py',
+const LANG_ENUM = Object.freeze([
+  'cpp','java','js','py'
 ]);
 //------------------------------------------------------------------
 // major conceptual modules (top-level categories)
