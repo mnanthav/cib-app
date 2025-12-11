@@ -43,13 +43,6 @@ function NavigationBar() {
                             <SearchBar />
                         </Col>
                         <Col md='auto'>
-                            <Nav.Link 
-                                as={Link} to="/compare"
-                            >
-                                Compare Languages
-                            </Nav.Link>
-                        </Col>
-                        <Col md='auto'>
                             <ThemeToggleBtn />
                         </Col>
                         <Col md='auto'>
