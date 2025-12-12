@@ -13,7 +13,6 @@ import { NavLink, Link } from 'react-router-dom';
 import { Navbar, Nav, Container, Row, Col, Form, Button, ButtonGroup, Dropdown, } from 'react-bootstrap';
 const LANG_ITEMS = [
     { code: 'cpp', name: 'C++' },
-    { code: 'java', name: 'Java' },
     { code: 'js', name: 'JavaScript' },
     { code: 'py', name: 'Python' },
 ];
@@ -56,12 +55,17 @@ function NavLanguages() {
                                     >
                                         Quick Reference
                                     </Dropdown.Item>
-                                    <Dropdown.Divider />
                                     <Dropdown.Item
                                         as={NavLink} to={`/lang/${lang.code}/quizzes`}
                                         disabled
                                     >
                                         Quizzes
+                                    </Dropdown.Item>
+                                    <Dropdown.Divider />
+                                    <Dropdown.Item
+                                        as={NavLink} to={`/lang/resources/#${lang.code}`}
+                                    >
+                                        Resources
                                     </Dropdown.Item>
                                 </Dropdown.Menu>
                             </Dropdown>
@@ -85,9 +89,9 @@ function NavLanguages() {
                         </Col>
                         <Col md='auto'>
                             <Nav.Link 
-                                as={Link} to="/resources" 
+                                as={Link} to="/compare" 
                             >
-                                Resources
+                                Compare Languages
                             </Nav.Link>
                         </Col>
                     </Row>

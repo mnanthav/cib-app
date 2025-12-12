@@ -9,10 +9,10 @@
 // Imports:
 //------------------------------------------------------------------
 import Homepage from './pages/Home';
-//import About from './pages/About';
+// import About from './pages/About';
 //----------
 import CplusPlus from './pages/Languages/Cpps';
-import Java from './pages/Languages/Javas';
+// import Java from './pages/Languages/Javas';
 import JavaScript from './pages/Languages/Jses';
 import Python from './pages/Languages/Pys';
 //----------
@@ -30,9 +30,11 @@ const routes = [
     {
         path: '/lang/cpp/overview', component: <CplusPlus />
     },
+    /*
     {
         path: '/lang/java/overview', component: <Java />
     },
+    */
     {
         path: '/lang/js/overview', component: <JavaScript />
     },

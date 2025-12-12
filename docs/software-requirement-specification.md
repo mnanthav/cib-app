@@ -91,30 +91,30 @@ The web application shall display a **main homepage**.
 
 **Header:**
 - Navigation bar:
-    - [ ] Homepage
-    - [ ] Search Bar
-    - [ ] Light/Dark Theme Button
-    - [ ] Login/Register
+    - [x] Homepage
+    - [x] Search Bar
+    - [x] Light/Dark Theme Button
+    - [x] Login/Register
 - Languages Menu:
-    - C++:
-        - [ ] Quick Reference
-        - [ ] Quizzes
-        - [ ] Resources
-    - Java:
-        - [ ] Quick Reference
-        - [ ] Quizzes
-        - [ ] Resources
-    - JavaScript:
-        - [ ] Quick Reference
-        - [ ] Quizzes
-        - [ ] Resources
-    - Python:
-        - [ ] Quick Reference
-        - [ ] Quizzes
-        - [ ] Resources
-    - [ ] Projects
-    - [ ] Compare Languages
-    - [ ] Forum
+    - [x] C++:
+        - Quick Reference
+        - Quizzes
+        - Resources
+    - [] Java:
+        - Quick Reference
+        - Quizzes
+        - Resources
+    - [x] JavaScript:
+        - Quick Reference
+        - Quizzes
+        - Resources
+    - [x] Python:
+        - Quick Reference
+        - Quizzes
+        - Resources
+    - [x] Projects
+    - [x] Forum
+    - [x] Compare Languages
 
 ---
 
@@ -128,12 +128,12 @@ The web application shall display a **main homepage**.
 
 **C++:**
 - [ ] Background information
-- Navigation =>
-    - [ ] Quick Reference
-    - [ ] Quizzes
-    - [ ] Resources
-    - [ ] Forum
-    - [ ] Compare Languages
+- [ ] Navigation =>
+    - Quick Reference
+    - Quizzes
+    - Resources
+    - Forum
+    - Compare Languages
 
 **Java:**
 - [ ] Background information
@@ -172,14 +172,58 @@ The web application shall display a **main homepage**.
 
 ---
 
-**Basic Information:**
+**Basic:**
 
+---
 
+**Intermediate:**
 
+---
 
+**Advanced:**
 
+---
 
+### R05 (PUBLIC)  Filter Quick References: 
+*The system shall allow users to filter and view specific concepts/modules.*
+- **Description:** 
+- **Precondition:**
+- **Postcondition:**
 
+---
+
+### R06 (PUBLIC): Compare Two Programming Languages
+*The web application shall allow users to compare two programming languages.*
+- **Description:** The user can select two supported languages to compare side-by-side and view
+their pairwise differences in syntax, data types, and structure.
+- **Precondition:** The user must open the comparison page and select two valid languages.
+- **Postcondition:** The comparison page displays the two languages in categories (variables, loops,
+etc), showing similarities and differences.
+
+---
+
+- [ ] C++ <->
+    - [ ] Python
+    - [ ] JavaScript
+    - [ ] Java
+- [ ] Python <->
+    - [ ] JavaScript
+    - [ ] Java
+- [ ] JavaScript <->
+    - [ ] Java
+
+---
+
+### R07 (PUBLIC): Filter Comparison Topics  
+*The web application shall allow users to filter and view specific comparison topics.*
+- **Description:**  Users can choose a programming concept, such as loops, variables, or functions, to
+focus on during a comparison. The system will display only the related sections for both selected
+languages.
+- **Precondition:** Two valid languages already selected for comparison.
+- **Postcondition:**  The comparison page refreshes to show filtered sections that match the chosen
+topic.
+
+---
 
 
 

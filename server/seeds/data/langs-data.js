@@ -99,89 +99,6 @@ const languagesData = [
             "multi-paradigm"
         ]
     },
-    //----------------------------------------------------------------------------------------- Java
-     {
-        slug: "java",
-        name: "Java",
-        officialUrl: "https://dev.java",
-        creators: [
-            { name: "James Gosling", refUrl: "http://nighthacks.com/" }
-        ],
-        year: 1995,
-        desc: "An object-oriented language designed to be stable and portable. Commonly used for backend systems, large applications, and Android apps. If you want something reliable for long-term projects, Java is a solid pick.",
-        typing: { sys: "Static", enforce: "Strong" },
-        memory: { model: "Automatic", gc: true },
-        compilation: "Hybrid",
-        learnCurve: "Moderate",
-        paradigms: [
-            "Object-Oriented",
-            "Class-Based",
-            "Concurrent",
-            "Imperative",
-        ],
-        useCases: [
-            { 
-                title: "Android Development", 
-                desc: "Used for many native Android apps and older Android projects."
-            },
-            { 
-                title: "Enterprise Applications", 
-                desc: "Common in large, long-running systems used by companies and organizations." 
-            },
-            { 
-                title: "Backend Web Servcices", 
-                desc: "Used to build stable APIs and services that handle lots of users and data."
-            },
-            { 
-                title: "Big Data & Analytics", 
-                desc: "Java is often used in big data tools like Hadoop and Apache Spark." 
-            },
-        ],
-        features: [
-            { 
-                title: "Object-Oriented", 
-                desc: "Java is designed around objects and classes, making it easy to organize and reuse code." 
-            },
-            { 
-                title: "Runs on the JVM (Java Virtual Machine)", 
-                desc: "Java code runs on the Java Virtual Machine, making it easier to run on different platforms." 
-            },
-            { 
-                title: "Automatic Memory Management", 
-                desc: "Built-in garbage collection handles memory cleanup, reducing the chances of memory leaks." 
-            },
-            { 
-                title: "Rich Standard Library", 
-                desc: "Comes with a huge library of pre-built functions for networking, data structures, GUI, and more." 
-            },
-            { 
-                title: "Secure & Robust", 
-                desc: "Java has strong type-checking, exception handling, and a secure execution environment." 
-            },
-        ],
-        highlights: [
-            { 
-                title: "Used in Large-Scale Systems", 
-                desc: "Chosen for apps that need to run for years and handle heavy workloads." 
-            },
-            { 
-                title: "Good for Big Teams", 
-                desc: "Its structure and conventions make it easier for teams to work on the same codebase."
-            },
-            { 
-                title: "Stable & Well-Supported", 
-                desc: "Backed by a long history, active updates, and strong tooling support." 
-            },
-        ],
-        tags: [
-            "backend",
-            "enterprise",
-            "android",
-            "jvm",
-            "oop",
-            "stable",
-        ]
-    },
     //----------------------------------------------------------------------------------------- JavaScript
     {
         slug: "js",
@@ -401,6 +318,92 @@ const languagesData = [
         ],
         tags: [
             "",
+        ]
+    },
+*/
+
+/*
+//----------------------------------------------------------------------------------------- Java
+     {
+        slug: "java",
+        name: "Java",
+        officialUrl: "https://dev.java",
+        creators: [
+            { name: "James Gosling", refUrl: "http://nighthacks.com/" }
+        ],
+        year: 1995,
+        desc: "An object-oriented language designed to be stable and portable. Commonly used for backend systems, large applications, and Android apps. If you want something reliable for long-term projects, Java is a solid pick.",
+        typing: { sys: "Static", enforce: "Strong" },
+        memory: { model: "Automatic", gc: true },
+        compilation: "Hybrid",
+        learnCurve: "Moderate",
+        paradigms: [
+            "Object-Oriented",
+            "Class-Based",
+            "Concurrent",
+            "Imperative",
+        ],
+        useCases: [
+            { 
+                title: "Android Development", 
+                desc: "Used for many native Android apps and older Android projects."
+            },
+            { 
+                title: "Enterprise Applications", 
+                desc: "Common in large, long-running systems used by companies and organizations." 
+            },
+            { 
+                title: "Backend Web Servcices", 
+                desc: "Used to build stable APIs and services that handle lots of users and data."
+            },
+            { 
+                title: "Big Data & Analytics", 
+                desc: "Java is often used in big data tools like Hadoop and Apache Spark." 
+            },
+        ],
+        features: [
+            { 
+                title: "Object-Oriented", 
+                desc: "Java is designed around objects and classes, making it easy to organize and reuse code." 
+            },
+            { 
+                title: "Runs on the JVM (Java Virtual Machine)", 
+                desc: "Java code runs on the Java Virtual Machine, making it easier to run on different platforms." 
+            },
+            { 
+                title: "Automatic Memory Management", 
+                desc: "Built-in garbage collection handles memory cleanup, reducing the chances of memory leaks." 
+            },
+            { 
+                title: "Rich Standard Library", 
+                desc: "Comes with a huge library of pre-built functions for networking, data structures, GUI, and more." 
+            },
+            { 
+                title: "Secure & Robust", 
+                desc: "Java has strong type-checking, exception handling, and a secure execution environment." 
+            },
+        ],
+        highlights: [
+            { 
+                title: "Used in Large-Scale Systems", 
+                desc: "Chosen for apps that need to run for years and handle heavy workloads." 
+            },
+            { 
+                title: "Good for Big Teams", 
+                desc: "Its structure and conventions make it easier for teams to work on the same codebase."
+            },
+            { 
+                title: "Stable & Well-Supported", 
+                desc: "Backed by a long history, active updates, and strong tooling support." 
+            },
+        ],
+        tags: [
+            "backend",
+            "enterprise",
+            "android",
+            "jvm",
+            "oop",
+            "stable",
         ]
     },
 */
