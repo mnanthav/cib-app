@@ -100,7 +100,7 @@ The web application shall display a **main homepage**.
         - Quick Reference
         - Quizzes
         - Resources
-    - [] Java:
+    - [] (Add after proj completion) Java: 
         - Quick Reference
         - Quizzes
         - Resources
@@ -127,34 +127,37 @@ The web application shall display a **main homepage**.
 ---
 
 **C++:**
-- [ ] Background information
-- [ ] Navigation =>
-    - Quick Reference
-    - Quizzes
-    - Resources
-    - Forum
-    - Compare Languages
+- [x] Background information
+- [ ] Front-end:
+    - Navigation =>
+        - [ ] Quick Reference
+        - [ ] Quizzes
+        - [ ] Resources
+        - [ ] Forum
+        - [ ] Compare Languages
 
-**Java:**
+Java:
 - [ ] Background information
-- Navigation =>
-    - [ ] Quick Reference
-    - [ ] Quizzes
-    - [ ] Resources
-    - [ ] Forum
-    - [ ] Compare Languages
+- [ ] Front-end:
+    - Navigation =>
+        - [ ] Quick Reference
+        - [ ] Quizzes
+        - [ ] Resources
+        - [ ] Forum
+        - [ ] Compare Languages
 
 **JavaScript:**
-- [ ] Background information
-- Navigation =>
-    - [ ] Quick Reference
-    - [ ] Quizzes
-    - [ ] Resources
-    - [ ] Forum
-    - [ ] Compare Languages
+- [x] Background information
+- [ ] Front-end:
+    - Navigation =>
+        - [ ] Quick Reference
+        - [ ] Quizzes
+        - [ ] Resources
+        - [ ] Forum
+        - [ ] Compare Languages
 
 **Python:**
-- [ ] Background information
+- [x] Background information
 - Navigation =>
     - [ ] Quick Reference
     - [ ] Quizzes
