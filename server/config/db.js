@@ -10,9 +10,14 @@
 const mongoose = require('mongoose');
 //------------------------------------------------------------------
 //------------------------------------------------------------- MAIN: dbConnect
-const dbConnect = async (mongoURI) => {
+const dbConnect = async (uri) => {
     try {
-        const cibdb = await mongoose.connect(mongoURI, {
+
+        const mongoUri = uri || process.env.MONGO_URI;
+        if (!mongoUri) {
+            throw new Error("MONGO_URI is missing!! Check your '.env' file.")
+        }
+        const cibdb = await mongoose.connect(mongoUri, {
             dbName: "codeingbuddy"
         });
 

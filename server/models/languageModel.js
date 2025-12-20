@@ -166,14 +166,6 @@ languageSchema.pre('save', function (next) {
 });
 //------------------------------------------------------------------
 //------------------------------------------------------------- INDEXES
-languageSchema.index( // ensure unique slugs
-  { slug: 1 }, 
-  { unique: true }
-);
-languageSchema.index( // ensure unique names
-  { name: 1 }, 
-  { unique: true }
-); 
 languageSchema.index( // tag-based queries
   { tags: 1 }
 ); 
