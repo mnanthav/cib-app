@@ -31,6 +31,8 @@ const COMPONENT_ENUM = Object.freeze([
 const ELEMENT_ENUM = Object.freeze([
 
 ]);
+//------------------------------------------------------------------
+const LEVEL_ENUM = ['Beginner', '0', 'Intermediate', '1', 'Advanced', '2', 'N/A'];
 
 //------------------------------------------------------------------
 // EXPORTS
@@ -39,7 +41,8 @@ module.exports = {
     LANG_ENUM,
     MODULE_ENUM,
     COMPONENT_ENUM,
-    ELEMENT_ENUM
+    ELEMENT_ENUM,
+    LEVEL_ENUM
 };
 //===========================================================================
 

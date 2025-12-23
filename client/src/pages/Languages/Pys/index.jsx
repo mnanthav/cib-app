@@ -9,7 +9,7 @@
 // Imports:
 //------------------------------------------------------------------
 import React from 'react';
-import Overview from '../../Overviews';
+import LanguageLayout from '../LangLayout';
 //------------------------------------------------------------------
 // [MAIN] (): 
 //------------------------------------------------------------------
@@ -18,7 +18,7 @@ function Python() {
 
     return (
         <>
-            <h1>Python Overview</h1>
+            <LanguageLayout langSlug="py" />
         </>
     );
 };

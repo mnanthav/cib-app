@@ -10,6 +10,7 @@
 const mongoose = require('mongoose');
 const Schema = mongoose.Schema;
 const {
+    LANG_ENUM,
     MODULE_ENUM,
     COMPONENT_ENUM,
     ELEMENT_ENUM
@@ -20,6 +21,14 @@ const conceptSchema = new Schema({
     slug: {
         type: String, lowercase: true, trim: true,
         required: true, unique: true
+    },
+    langSlug: {
+        type: String, enum: LANG_ENUM, lowercase: true, trim: true,
+        required: true
+    },
+    level: {
+        type: String, enum: [ 'Beginner', '0', 'Intermediate', '1', 'Advanced', '2' ],
+        required: true
     },
     module: {
         type: String, enum: MODULE_ENUM,
@@ -40,7 +49,13 @@ const conceptSchema = new Schema({
     defn: {
         type: String, trim: true, mL: 600
     },
-    tags: { type: [String], default: [] }
+    pitfalls: {
+        type: String, trim: true, mL: 300
+    },
+    tags: { type: [String], default: [] },
+    order: {
+        type: Number, default: 0
+    }
 }, {
     timestamps: true
 });

@@ -13,13 +13,17 @@ const { LANG_ENUM } = require('../constants/enums');
 //------------------------------------------------------------------
 //------------------------------------------------------------- main schema: quick references
 const quickRefSchema = new Schema({
-    lang: { 
-        type: String, enum: LANG_ENUM, 
+    langSlug: { 
+        type: String, enum: LANG_ENUM, lowercase: true, trim: true,
         required: true 
     },
     slug: {
         type: String, lowercase: true, trim: true,
         required: true
+    },
+    level: {
+        type: String, enum: [ 'Beginner', '0', 'Intermediate', '1', 'Advanced', '2', 'N/A'],
+        default: 'N/A'
     },
     title: { type: String, trim: true, mL: 100 },
     summary: { type: String, trim: true, mL: 500 },
