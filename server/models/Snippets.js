@@ -13,12 +13,16 @@ const { LANG_ENUM } = require('../constants/enums');
 //------------------------------------------------------------------
 //------------------------------------------------------------- main schema: snippets
 const snippetSchema = new Schema({
-    conceptSlug: {
-        type: String, ref: 'Concept', lowercase: true, trim: true,
+    langSlug: {
+        type: String, enum: LANG_ENUM, lowercase: true, trim: true,
         required: true
     },
-    lang: {
-        type: String, enum: LANG_ENUM,
+    level: {
+        type: String, enum: [ 'Beginner', '0', 'Intermediate', '1', 'Advanced', '2', 'N/A'],
+        default: 'N/A'
+    },
+    conceptSlug: {
+        type: String, ref: 'Concept', lowercase: true, trim: true,
         required: true
     },
     caption: { type: String, trim: true, mL: 100 },

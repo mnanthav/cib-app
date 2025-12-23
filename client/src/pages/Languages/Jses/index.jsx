@@ -9,7 +9,8 @@
 // Imports:
 //------------------------------------------------------------------
 import React from 'react';
-import Overview from '../../Overviews';
+import LanguageLayout from '../LangLayout';
+
 //------------------------------------------------------------------
 // [MAIN] (): 
 //------------------------------------------------------------------
@@ -18,7 +19,7 @@ function JavaScript() {
 
     return (
         <>
-            <h1>JavaScript Overview</h1>
+            <LanguageLayout langSlug="js" />
         </>
     );
 };
