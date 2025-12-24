@@ -32,7 +32,7 @@ const ELEMENT_ENUM = Object.freeze([
 
 ]);
 //------------------------------------------------------------------
-const LEVEL_ENUM = ['Beginner', '0', 'Intermediate', '1', 'Advanced', '2', 'N/A'];
+const LEVEL_ENUM = ['beginner', '0', 'intermediate', '1', 'advanced', '2', 'n/a'];
 
 //------------------------------------------------------------------
 // EXPORTS
