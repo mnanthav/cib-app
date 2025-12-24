@@ -75,6 +75,30 @@ cib-app/
 
 ---
 
+When working on branch:
+- Creating a branch:
+    ```
+    git checkout -b branch_name
+    git push -u origin branch_name
+    ```
+- Pushing a commit:
+    ```
+    git add .
+    git commit -m "message here"
+    git push
+    ```
+- Updating a branch with 'main':
+    ```
+    git checkout main
+    git pull
+
+    git checkout branch_name
+    git fetch origin
+    git rebase origin/main
+    ```
+
+---
+
 ### 4.2 Frontend Structure (client/)
 
 ```
