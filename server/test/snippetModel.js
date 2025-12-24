@@ -1,53 +1,68 @@
 /*===========================================================================
-  File: ./server/models/Snippets.js
+  File: ./server/models/snippetModel.js
+  Created: 2025-12-22
   -------------------------------------------------------------------------
   Desc: 
   -------------------------------------------------------------------------
   Packages:
 ===========================================================================*/
 //------------------------------------------------------------------
-//------------------------------------------------------------- imports
+//------------------------------------------------------------- IMPORTS
 const mongoose = require('mongoose');
 const Schema = mongoose.Schema;
-const { LANG_ENUM } = require('../constants/enums');
+const { LANG_ENUM, LEVEL_ENUM } = require('../constants/enums');
 //------------------------------------------------------------------
-//------------------------------------------------------------- main schema: snippets
+//------------------------------------------------------------- MAIN SCHEMA: snippets
 const snippetSchema = new Schema({
+    slug: {
+        type: String, lowercase: true, trim: true,
+        required: true
+    },
     langSlug: {
         type: String, enum: LANG_ENUM, lowercase: true, trim: true,
         required: true
     },
     level: {
-        type: String, enum: [ 'Beginner', '0', 'Intermediate', '1', 'Advanced', '2', 'N/A'],
-        default: 'N/A'
+        type: String, enum: LEVEL_ENUM, lowercase: true, trim: true,
+        required: true
     },
     conceptSlug: {
         type: String, ref: 'Concept', lowercase: true, trim: true,
         required: true
     },
-    caption: { type: String, trim: true, mL: 100 },
-    code: { type: String, required: true },
-    notes: { type: String, trim: true, mL: 500 },
-    tags: { type: [String], default: [] }
-}, {
-    timestamps: true
-});
+    caption: { 
+        type: String, trim: true, maxLength: 100
+    },
+    code: {
+        type: String, 
+        required: true
+    },
+    output: {
+        type: String, trim: true, maxLength: 600
+    },
+    notes: {
+        type: String, trim: true, maxLength: 500
+    },
+    tags: {
+        type: [String], default: []
+    }
+}, { timestamps: true });
 //------------------------------------------------------------------
-//------------------------------------------------------------- indexes
-snippetSchema.index({ conceptSlug: 1, lang: 1 }, { unique: true }); // unique snippet per concept-language pair
+//------------------------------------------------------------ INDEXES
+// unique snippet per concept-language-level
+snippetSchema.index(
+    { conceptId: 1, langSlug: 1, level: 1 },
+    { unique: true }
+);
 //------------------------------------------------------------------
-//------------------------------------------------------------ export model
+//------------------------------------------------------------ EXPORT
 let Snippet = mongoose.model('Snippet', snippetSchema);
 module.exports = Snippet;
 //===========================================================================
 
 //-----------------------------
 // 
-
 // {/*  */}
-
 /*  */
-
 /* 
-
 */
