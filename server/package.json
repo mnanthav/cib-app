@@ -11,7 +11,10 @@
     "dev": "nodemon index.cjs",
     "start": "node index.cjs",
     "lint": "eslint .",
-    "seed:languages": "node ./seeds/languages-seed.js" 
+    "seed:languages": "node ./seeds/languages-seed.js",
+    "seed:taxonomy:reset": "node ./seeds/taxonomies-seed.js --mode=reset --file=0-taxonomies-beginner",
+    "seed:taxonomy:0": "node ./seeds/taxonomies-seed.js --mode=upsert --file=0-taxonomies-beginner",
+    "seed:taxonomy:1": "node ./seeds/taxonomies-seed.js --mode=upsert --file=1-taxonomies-intermediate"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",

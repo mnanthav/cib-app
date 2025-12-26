@@ -14,7 +14,7 @@ const {
     getLanguage,
     updateLanguage,
     deleteLanguage
-} = require('../controllers/langControllers'); // HTTP-CRUD handlers
+} = require('../controllers/languageControllers'); // HTTP-CRUD handlers
 const router = express.Router();
 //------------------------------------------------------------------
 //------------------------------------------------------------- ROUTES
