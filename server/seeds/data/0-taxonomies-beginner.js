@@ -255,7 +255,7 @@ const beginnerTaxonomies = [
     //---------------------------------------------------------------------------------- JavaScript
     //==========================================================================================
     { 
-        langSlug: "js", level: "0", 
+        langSlug: "js", level: "beginner", 
         modules: [
             //------------------------------------------------------------------------ 0) Getting Started
             { 
@@ -525,7 +525,7 @@ const beginnerTaxonomies = [
                             { slug: "keywords", title: "Common Keywords (intro)", order: 0 },
                             { slug: "punctuation", title: "Punctuation ';','{}', and '()'", order: 1 },
                             { slug: "statements", title: "Statements (what are they?)", order: 2 },
-                            { slug: "indentation", title: "Indentation (Python blocks)", order: 0 },
+                            { slug: "indentation", title: "Indentation (Python blocks)", order: 3 },
                         ]
                     },
                     { 
@@ -560,8 +560,8 @@ const beginnerTaxonomies = [
                         elements: [
                             { slug: "int", title: "int (Integer)", order: 0 },
                             { slug: "float", title: "float (Floating Point; long decimal)", order: 1 },
-                            { slug: "bool", title: "bool (Boolean)", order: 3 },
-                            { slug: "str", title: "str (string)", order: 0 },
+                            { slug: "bool", title: "bool (Boolean)", order: 2 },
+                            { slug: "str", title: "str (string)", order: 3 },
                         ]
                     },
                     { 
@@ -730,9 +730,7 @@ const beginnerTaxonomies = [
         ]
     },
 ];
-//---------------------------------------------------------------------
 //------------------------------------------------------------ EXPORT
-//---------------------------------------------------------------------
 module.exports = beginnerTaxonomies;
 //===========================================================================
 
