@@ -33,6 +33,7 @@ const dbConnect = require('./config/db')
 // Model Routes:
 const langRoutes = require('./routes/languages.cjs');
 const taxonomyRoutes = require('./routes/taxonomies.cjs');
+const conceptRoutes = require('./routes/concepts.cjs');
 //------------------------------------------------------------------
 //------------------------------------------------------------- EXPRESS SERVER SETUP
 const server = express();
@@ -88,6 +89,7 @@ server.get('/api', (req, res) => {
 // Models -
 server.use('/api/language', langRoutes);
 server.use('/api/taxonomy', taxonomyRoutes);
+server.use('/api/concept', conceptRoutes);
 //------------------------------------------------
 // 404 handler
 server.use((req, res) => {

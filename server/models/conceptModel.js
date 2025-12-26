@@ -116,7 +116,7 @@ conceptSchema.index(
 );
 // fast listing by module
 conceptSchema.index(
-    { langSlug: 1, level: 1, moduleSlug: 1, componentOrder: 1 }
+    { langSlug: 1, level: 1, moduleSlug: 1 }
 );
 //------------------------------------------------------------ EXPORT CONCEPT MODEL
 let Concept = mongoose.model('Concept', conceptSchema);
