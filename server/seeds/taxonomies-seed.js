@@ -13,7 +13,6 @@ const minimist = require('minimist');
 require('dotenv').config({
     path: require('path').join(__dirname, '..', '.env')
 });
-
 //------------------------------------------------
 const dbConnect = require('../config/db');
 const Taxonomy = require('../models/taxonomyModel');
@@ -136,7 +135,9 @@ const validateAll = (taxonomies) => {
   }
 };
 //------------------------------------------------------------- SEED FUNCTION
-async function seedTaxonomies({ mode = "reset", file = "0-taxonomies-beginner" } = {}) {
+async function seedTaxonomies(
+  { mode = "reset", file = "0-taxonomies-beginner" } = {}
+) {
   const mongoUri = process.env.MONGO_URI;
   if (!mongoUri) {
     exitSeedFnc("MONGO_URI not defined in .env");

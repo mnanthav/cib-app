@@ -18,13 +18,14 @@ const syntaxSchema = new Schema({
         type: String, lowercase: true, trim: true,
         required: true
     },
+    order: { type: Number, default: 0 },
     caption: {
         type: String, maxLength: 100, trim: true,
         default: ""
     },
     code: {
-        type: String, 
-        required: true
+        type: String, trim: true,
+        default: ""
     },
     output: {
         type: String, trim: true,
@@ -34,8 +35,8 @@ const syntaxSchema = new Schema({
         type: String, maxLength: 500, trim: true,
         default: ""
     },
+    status: { type: String, enum: ['draft', 'ready'], default: 'draft' },
     tags: { type: [String], default: [] },
-    order: { type: Number, default: 0 }
 }, { _id: false });
 //---------------------------------------------- leaf: element
 const elementSchema = new Schema({
@@ -43,6 +44,11 @@ const elementSchema = new Schema({
         type: String, lowercase: true, trim: true,
         required: true
     },
+    title: {
+        type: String, maxLength: 100, trim: true,
+        default: ""
+    },
+    order: { type: Number, default: 0 },
     defn: {
         type: String, maxLength: 500, trim: true,
         default: ""
@@ -50,9 +56,6 @@ const elementSchema = new Schema({
     pseudocode: {
         type: String, maxLength: 2000, trim: true,
         default: ""
-    },
-    syntax: {
-        type: [syntaxSchema], default: []
     },
     pitfalls: {
         type: String, maxLength: 500, trim: true,
@@ -62,7 +65,9 @@ const elementSchema = new Schema({
         type: String, maxLength: 500, trim: true,
         default: ""
     },
+    status: { type: String, enum: ['draft', 'ready'], default: 'draft' },
     tags: { type: [String], default: [] },
+    syntax: { type: [syntaxSchema], default: [] },
 }, { _id: false });
 //------------------------------------------------------------------
 //------------------------------------------------------------- MAIN SCHEMA: concepts
@@ -88,23 +93,17 @@ const conceptSchema = new Schema({
         type: String, maxLength: 1000, trim: true,
         default: ""
     },
-    status: {
-        type: String, enum: ['draft', 'ready'], 
-        default: 'draft'
-    },
-    elements: {
-        type: [elementSchema],
-        default: []
-    },
+    status: { type: String, enum: ['draft', 'ready'], default: 'draft' },
     tags: { type: [String], default: [] },
+    elements: { type: [elementSchema], default: [] },
 }, { timestamps: true });
 //------------------------------------------------------------ VALIDATION
-// ensure 'elementSlug' is unique within 'elements[]
+// ensure 'elementSlug' is unique within 'elements[]'
 conceptSchema.pre("validate", function (next) {
-    const slugs = this.elements.map(e => e.elementSlug);
+    const slugs = (this.elements || []).map((e) => e.elementSlug);
 
     if (slugs.length !== new Set(slugs).size) {
-        return next(new Error("elements[].elementSlug values must be unique within a concept."));
+        return next(new Error("elements[].elementSlug values must be unique within a concept (component)."));
     }
     next();
 });
@@ -115,9 +114,7 @@ conceptSchema.index(
     { unique: true }
 );
 // fast listing by module
-conceptSchema.index(
-    { langSlug: 1, level: 1, moduleSlug: 1 }
-);
+conceptSchema.index({ langSlug: 1, level: 1, moduleSlug: 1 });
 //------------------------------------------------------------ EXPORT CONCEPT MODEL
 let Concept = mongoose.model('Concept', conceptSchema);
 module.exports = Concept;
@@ -128,4 +125,12 @@ module.exports = Concept;
 // {/*  */}
 /*  */
 /* 
+conceptSchema.pre("validate", function (next) {
+    const slugs = this.elements.map(e => e.elementSlug);
+
+    if (slugs.length !== new Set(slugs).size) {
+        return next(new Error("elements[].elementSlug values must be unique within a concept."));
+    }
+    next();
+});
 */

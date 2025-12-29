@@ -14,7 +14,8 @@
     "seed:languages": "node ./seeds/languages-seed.js",
     "seed:taxonomy:reset": "node ./seeds/taxonomies-seed.js --mode=reset --file=0-taxonomies-beginner",
     "seed:taxonomy:0": "node ./seeds/taxonomies-seed.js --mode=upsert --file=0-taxonomies-beginner",
-    "seed:taxonomy:1": "node ./seeds/taxonomies-seed.js --mode=upsert --file=1-taxonomies-intermediate"
+    "seed:taxonomy:1": "node ./seeds/taxonomies-seed.js --mode=upsert --file=1-taxonomies-intermediate",
+    "seed:concepts:beginner:upsert": "node ./seeds/concepts-from-taxonomy-seed.js --level=beginner --mode=upsert"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",
