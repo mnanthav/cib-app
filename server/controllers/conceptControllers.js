@@ -39,18 +39,51 @@ const {
     handleSuccess,
     catchError,
 } = require('../utils/controllerHelpers');
-//------------------------------------------------------------------
+
+const formatTags = (tags) => (Array.isArray(tags) ? tags : []);
+
+const formatSyntax = (syntaxArr) => (
+    Array.isArray(syntaxArr)
+        ? syntaxArr.map((syn) => ({
+            slug: normalizeString(syn.slug),
+            order: toNumber(syn.order, 0),
+            caption: syn.caption || "",
+            code: syn.code || "",
+            output: syn.output || "",
+            explain: syn.explain || "",
+            status: syn.status || "draft",
+            tags: normalizeTags(syn.tags),
+        }))
+    : []
+);
+
+const formatElements = (elementArr) => (
+    Array.isArray(elementArr)
+        ? elementArr.map((ele) => ({
+            elementSlug: normalizeString(ele.elementSlug),
+            title: ele.title || "",
+            order: toNumber(ele.order, 0),
+            defn: ele.defn || "",
+            pseudocode: ele.pseudocode || "",
+            pitfalls: ele.pitfalls || "",
+            notes: ele.notes || "",
+            status: ele.status || "draft",
+            tags: formatTags(ele.tags),
+            syntax: formatSyntax(ele.syntax),
+        }))
+        : []
+);
 //------------------------------------------------------------- CRUD CONTROLLERS
 /*----------------------------------------------------------- 
     CREATE a new concept
     POST => '/api/concept/'
     Body: { langSlug, level, moduleSlug}
 -----------------------------------------------------------*/
-const createConcept = async (req, res) => {P
+const createConcept = async (req, res) => {
     const conceptData = req.body || {};
 
     try {
-        // normalize key fields
+        // format and normalize concept data
         const concept = {
             langSlug: normalizeString(conceptData.langSlug),
             level: normalizeString(conceptData.level, 'n/a'),
@@ -58,27 +91,8 @@ const createConcept = async (req, res) => {P
             componentSlug: normalizeString(conceptData.componentSlug),
             summary: conceptData.summary || "",
             status: conceptData.status || "draft",
-            elements: Array.isArray(conceptData.elements) 
-                ? conceptData.elements.map((e) => ({
-                    elementSlug: normalizeString(e.elementSlug),
-                    defn: e.defn || "",
-                    pseudocode: e.pseudocode || "",
-                    ptifalls: e.pitfalls || "",
-                    notes: e.notes || "",
-                    tags: Array.isArray(e.tags) ? e.tags : [],
-                    syntax: Array.isArray(e.syntax)
-                        ? e.syntax.map((syn) => ({
-                            slug: normalizeString(syn.slug),
-                            caption: syn.caption || "",
-                            code: syn.code || "",
-                            output: syn.output || "",
-                            explain: syn.explain || "",
-                            tags: Array.isArray(syn.tags) ? syn.tags : [],
-                            order: toNumber(syn.order, 0)
-                        }))
-                    : [],
-                }))
-            : [],
+            elements: formatElements(conceptData.elements),
+            tags: formatTags(conceptData.tags),
         };
 
         // create and save new concept document
@@ -93,11 +107,7 @@ const createConcept = async (req, res) => {P
     } 
     catch (err) {
         console.log("Error in 'createConcept()':", err);
-        return catchError(
-            err, 
-            res, 
-            "Failed to create concept ):"
-        );
+        return catchError(err, res, "Failed to create concept ):");
     }
 };
 /*----------------------------------------------------------- 
@@ -109,20 +119,11 @@ const getAllConcepts = async (req, res) => {
         // fetch all concepts
         const concepts = await Concept.find({}).sort({ createdAt: -1 });
         // success response
-        return handleSuccess(
-            res,
-            200,
-            "All concepts retrieved successfully (:",
-            concepts
-        );
+        return handleSuccess(res, 200, "All concepts retrieved successfully (:", concepts);
     } 
     catch (err) {
         console.log("Error in 'getAllConcepts()':", err);
-        return catchError(
-            err,
-            res,
-            "Failed to fetch all concepts ):"
-        );
+        return catchError(err, res, "Failed to fetch all concepts ):");
     }
 };
 /*----------------------------------------------------------- 
@@ -131,7 +132,7 @@ const getAllConcepts = async (req, res) => {
 -----------------------------------------------------------*/
 const getConcept = async (req, res) => {
     try {
-        // Normalize params
+        // Format params
         const langSlug = normalizeString(req.params.langSlug);
         const level = normalizeString(req.params.level, 'n/a');
         const moduleSlug = normalizeString(req.params.moduleSlug);
@@ -153,20 +154,11 @@ const getConcept = async (req, res) => {
         }
 
         // success response
-        return handleSuccess(
-            res,
-            200,
-            `Concept '${componentSlug}' retrieved successfully (:`,
-            concept
-        );
+        return handleSuccess(res, 200, `Concept '${componentSlug}' retrieved successfully (:`, concept);
     } 
     catch (err) {
         console.log("Error in 'getConcept()':", err);
-        return catchError(
-            err,
-            res,
-            "Failed to fetch concept ):"
-        );
+        return catchError(err, res, "Failed to fetch concept ):");
     }
 };
 /*----------------------------------------------------------- 
@@ -175,7 +167,7 @@ const getConcept = async (req, res) => {
 -----------------------------------------------------------*/
 const updateConcept = async (req, res) => {
     try {
-        // Normalize params
+        // Format params
         const langSlug = normalizeString(req.params.langSlug);
         const level = normalizeString(req.params.level, 'n/a');
         const moduleSlug = normalizeString(req.params.moduleSlug);
@@ -183,22 +175,7 @@ const updateConcept = async (req, res) => {
 
         const updatedData = req.body || {};
 
-        // normalize nested slugs if elements are being updated
-        if (Array.isArray(updatedData.elements)) {
-            updatedData.elements = updatedData.elements.map((e) => ({
-                ...e,
-                elementSlug: normalizeString(e.elementSlug),
-                syntax: Array.isArray(e.syntax)
-                    ? e.syntax.map((syn) => ({
-                        ...syn,
-                        slug: normalizeString(syn.slug),
-                        order: toNumber(syn.order, 0)
-                    }))
-                : [],
-            }));
-        }
-
-        // Normalize top-level key fields if being updated
+        // Update top-level fields if provided
         if (updatedData.langSlug) {
             updatedData.langSlug = normalizeString(updatedData.langSlug);
         }
@@ -210,6 +187,14 @@ const updateConcept = async (req, res) => {
         }
         if (updatedData.componentSlug) {
             updatedData.componentSlug = normalizeString(updatedData.componentSlug);
+        }
+
+        // Format/normalize nested content if provided
+        if (Array.isArray(updatedData.elements)) {
+            updatedData.elements = normalizeElements(updatedData.elements);
+        }
+        if (updatedData.tags) {
+            updatedData.tags = formatTags(updatedData.tags);
         }
 
         // find and update concept document
@@ -227,20 +212,11 @@ const updateConcept = async (req, res) => {
         }
 
         // success response
-        return handleSuccess(
-            res,
-            200,
-            `Concept '${componentSlug}' updated successfully (:`,
-            updatedConcept
-        );
+        return handleSuccess(res, 200, `Concept '${componentSlug}' updated successfully (:`, updatedConcept);
     } 
     catch (err) {
         console.log("Error in 'updateConcept()':", err);
-        return catchError(
-            err,
-            res,
-            "Failed to update concept ):"
-        );
+        return catchError(err, res, "Failed to update concept ):");
     }
 };
 /*----------------------------------------------------------- 
@@ -249,13 +225,13 @@ const updateConcept = async (req, res) => {
 -----------------------------------------------------------*/
 const deleteConcept = async (req, res) => {
     try {
-        // normalize params
+        // Format params
         const langSlug = normalizeString(req.params.langSlug);
         const level = normalizeString(req.params.level, 'n/a');
         const moduleSlug = normalizeString(req.params.moduleSlug);
         const componentSlug = normalizeString(req.params.componentSlug);
 
-        // find and delete concept document
+        // Find and delete concept document
         const deletedConcept = await Concept.findOneAndDelete(
             { langSlug, level, moduleSlug, componentSlug }
         );
@@ -268,20 +244,11 @@ const deleteConcept = async (req, res) => {
         }
 
         // success response
-        return handleSuccess(
-            res,
-            200,
-            `Concept '${componentSlug}' deleted successfully (:`,
-            deletedConcept
-        );
+        return handleSuccess(res, 200, `Concept '${componentSlug}' deleted successfully (:`, deletedConcept);
     } 
     catch (err) {
         console.log("Error in 'deleteConcept()':", err);
-        return catchError(
-            err,
-            res,
-            "Failed to delete concept ):"
-        );
+        return catchError(err, res, "Failed to delete concept ):");
     }
 };
 //------------------------------------------------------------- NODE GETTERS
