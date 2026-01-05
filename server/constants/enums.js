@@ -1,11 +1,30 @@
 /*===========================================================================
   File: ./server/constants/enums.js
   -------------------------------------------------------------------------
-  ENUMS: used across schemas for validation consistency
+  ENUMS: Used across schemas for validation consistency
+  {
+    LANG_ENUM,
+    LEVEL_ENUM,
+    STATUS_ENUM,
+  }
 ===========================================================================*/
-// supported programming languages: C++, Java, JavaScript, Python
+//------------------------------------------------------------------ LANG_ENUM
+// supported programming languages: 
+// cpp: C++, js: JavaScript, py: Python, 0: general/unspecified
 const LANG_ENUM = Object.freeze([
-  'cpp','java','js','py'
+  "cpp", "js", "py",
+  "0",
+]);
+//------------------------------------------------------------------ LEVEL_ENUM
+// 1: beginner, 2: intermediate, 3: advanced, 0: general
+const LEVEL_ENUM = Object.freeze([
+  "1", "2", "3", 
+  "0",
+]);
+//------------------------------------------------------------------ STATUS_ENUM
+const STATUS_ENUM = Object.freeze([
+  "draft", "wip", "ready", "archive",
+  "0",
 ]);
 //------------------------------------------------------------------
 // major conceptual modules (top-level categories)
@@ -31,18 +50,11 @@ const COMPONENT_ENUM = Object.freeze([
 const ELEMENT_ENUM = Object.freeze([
 
 ]);
-//------------------------------------------------------------------
-const LEVEL_ENUM = ['beginner', '0', 'intermediate', '1', 'advanced', '2', 'n/a'];
-
-//------------------------------------------------------------------
-// EXPORTS
-//----------------
+//------------------------------------------------------------------ EXPORT ENUMS
 module.exports = {
     LANG_ENUM,
-    MODULE_ENUM,
-    COMPONENT_ENUM,
-    ELEMENT_ENUM,
-    LEVEL_ENUM
+    LEVEL_ENUM,
+    STATUS_ENUM
 };
 //===========================================================================
 
