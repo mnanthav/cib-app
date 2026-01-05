@@ -9,12 +9,19 @@
 // Imports:
 //------------------------------------------------------------------
 import React from 'react';
-import { Container, Row, Col, Button, Form } from 'react-bootstrap';
+import { 
+  Container, 
+  Row, 
+  Col, 
+  Button, 
+} from 'react-bootstrap';
 import { Link } from 'react-router-dom';
+import FeatureCards from './FeatCards';
+import AboutMe from './About';
+import RequestForm from './ReqForm';
 
 const LANG_ITEMS = [
     { code: 'cpp', name: 'C++' },
-    { code: 'java', name: 'Java' },
     { code: 'js', name: 'JavaScript' },
     { code: 'py', name: 'Python' },
 ];
@@ -28,287 +35,69 @@ function Homepage() {
 
   return (
     <Container fluid className="text-light bg-dark py-5">
-      {/*-------------------------------------------------------------------------*/}
-      {/* R1: main content */}
-      {/*-------------------------------------------------------------------------*/}
+      {/*------------------------------------------------------- R1: main content */}
       <Row>
-        {/*------------------------------------------------------*/}
-        {/* R1_C1: introduction*/}
-        {/*------------------------------------------------------*/}
+        <h1>Hello, World!</h1>
+        {/*-------------------------------------------------- R1_C1: introduction */}
         <Col>
-          {/*-------------------------------------*/}
-          {/* r1 */}
-          {/*-------------------------------------*/}
-          <Row><Col>
-            <h1>Hello, World!</h1>
-          </Col></Row>
-          {/*-------------------------------------*/}
-          {/* r2 */}
-          {/*-------------------------------------*/}
+          {/*------------------------------------- introduce CiB */}
           <Row>
+            <h4>Welcome to {`Code{ing} Buddy;`}</h4>
             <Col>
-              <p>But since we're friends now, you can just call me CiB (short for Coding Buddy) (; 
-                <br/>bc from now on, CiB is here for you and only you (promise)!!
+              <p>
+                But you can call me {`C{i}B;`} bc from now on, {`C{i}B;`} is here for you and only you (promise)!! {`(;`}
               </p>
             </Col>
             <Col>
                 <p>**insert pic of CiB here**</p>
             </Col>
+            <p>
+              Let's start our journey together towards becoming a coding master o7
+            </p>
           </Row>
-          {/*-------------------------------------*/}
-          {/* r3 */}
-          {/*-------------------------------------*/}
+          {/*------------------------------------- programming languages */}
           <Row><Col>
-            <h6>Some things CiB can help with:</h6>
-            <ul>
-              <li>coding (giving helpful tips and resources)</li>
-              <li>learning a new language (with good advice and examples)</li>
-            </ul>
-          </Col></Row>
-          {/*-------------------------------------*/}
-          {/* r4 */}
-          {/*-------------------------------------*/}
-          <Row><Col>
-            <h6>Languages CiB has great knowledge of!</h6>
-          </Col></Row>
-          {/*-------------------------------------*/}
-          {/* r5 */}
-          {/*-------------------------------------*/}
-          <Row>
-            <Col>
-                <Row>
-                  {LANG_ITEMS.map((lang) => (
+              <h6>Programming languages {`C{i}B;`} has great knowledge of:</h6>
+              <Row>
+                {LANG_ITEMS.map((lang) => (
                   <Col
                     key={lang.code}
                     md="auto"
                     className="mx-2 my-1"
                   >
-                    <Button 
-                      as={Link} to={`/lang/${lang.code}/overview`} 
+                    <Button
+                      as={Link} to={`/lang/${lang.code}/overview`}
                       variant="outline-light"
                     >
                       {lang.name}
                     </Button>
                   </Col>
-                  ))}
-                </Row>
-            </Col>
-            <Col>
-              <p>
-                If we become good enough friends, maybe you can help CiB learn more languages (:
-              </p>
-            </Col>
-          </Row>
-          {/*-------------------------------------*/}
-          {/* r6 */}
-          {/*-------------------------------------*/}
-          <Row><Col>
-            <p>
-              CiB hopes to be there to help you accomplish those big brain moments!
-            </p>
-          </Col></Row>
-        </Col>
-        {/*------------------------------------------------------*/}
-        {/* R1_C2: main components */}
-        {/*------------------------------------------------------*/}
-        <Col>
-          {/*-------------------------------------*/}
-          {/* r1 */}
-          {/*-------------------------------------*/}
-          <Row>
-            <Col>
-              <p>**insert comparison pic**</p>
-            </Col>
-            <Col>
-              <Row><Col>
-                <h4>Language Comparisons</h4> 
-              </Col></Row>
-              <Row>
-                <Col>
-                  <p>some quick info about language comparisons</p>
-                </Col>
-                <Col>
-                  <Button
-                    as={Link} to="/compare"
-                    variant="outline-light"
-                  >
-                    Learn More
-                  </Button>
-                </Col>
-              </Row>  
-            </Col>
-          </Row>
-          {/*-------------------------------------*/}
-          {/* r2 */}
-          {/*-------------------------------------*/}
-          <Row>
-            <Col>
-              <Row><Col>
-                <h4>Quick References</h4>
-              </Col></Row>
-              <Row>
-                <Col>
-                  <Button
-                    as={Link} to="/lang/all/quick-ref"
-                    variant="outline-light"
-                  >
-                    Learn More
-                  </Button>
-                </Col>
-                <Col>
-                  <p>quick info about quick references</p>
-                </Col>
+                ))}
+                <p>
+                  (psssst click on one to learn more about it!)
+                  <br /> Maybe if we become really good friends, {`C{i}B;`} might learn more languages (-:
+                </p>
               </Row>
-            </Col>
-            <Col>
-              <p>**insert quick reference pic**</p>
-            </Col>
-          </Row>
-          {/*-------------------------------------*/}
-          {/* r3 */}
-          {/*-------------------------------------*/}
-          <Row>
-            <Col>
-              <p>**insert forum pic**</p>
-            </Col>
-            <Col>
-              <Row><Col>
-                <h4>Forum</h4> 
-              </Col></Row>
-              <Row>
-                <Col>
-                  <p>some quick info about forum</p>
-                </Col>
-                <Col>
-                  <Button
-                    as={Link} to="/forum"
-                    variant="outline-light"
-                  >
-                    Learn More
-                  </Button>
-                </Col>
-              </Row>  
-            </Col>
-          </Row>
+          </Col></Row>
+          {/*------------------------------------- ending sentence */}
+          <Row><Col>
+              <p>
+                {`C{i}B;`} hopes to be there to help you accomplish those big brain moments!
+              </p>
+          </Col></Row>
         </Col>
+        {/*-------------------------------------------------- R1_C2: main features */}
+        <FeatureCards />
       </Row>
-      {/*-------------------------------------------------------------------------*/}
-      {/* R2: send a request */}
-      {/*-------------------------------------------------------------------------*/}
+      {/*------------------------------------------------------- R2: about me + send a request */}
       <Row>
-        {/*------------------------------------------------------*/}
-        {/* R2_C1 */}
-        {/*------------------------------------------------------*/}
-        <Col>
-          {/*-------------------------------------*/}
-          {/* r1 */}
-          {/*-------------------------------------*/}
-          <Row><Col>
-            <h4>Send a Request:</h4>
-            <p>
-              Know of ways to make CiB better?
-              <br/>CiB aims to be your best buddy so pls don't keep any secrets {'):<'}
-            </p>
-          </Col></Row>
-          {/*-------------------------------------*/}
-          {/* r2 */}
-          {/*-------------------------------------*/}
-          <Row>
-            <Form>
-              <Form.Group
-                as={Col}
-                controlId='cib-reqForm'
-              >
-                <Form.Control
-                  as='textarea'
-                  rows={3}
-                  placeholder='Type your request here...'
-                />
-                <Button
-                  type='submit'
-                  variant='outline-light'
-                  disabled
-                >
-                  Send
-                </Button>
-              </Form.Group>
-            </Form>
-          </Row>
-        </Col>
-        {/*------------------------------------------------------*/}
-        {/* R2_C2:  */}
-        {/*------------------------------------------------------*/}
-        <Col>
-          {/*-------------------------------------*/}
-          {/* r1 */}
-          {/*-------------------------------------*/}
-          <Row><Col>
-            <p>**insert inspiring quote**</p>
-          </Col></Row>
-          {/*-------------------------------------*/}
-          {/* r2 */}
-          {/*-------------------------------------*/}
-          <Row><Col>
-            <p>**insert cool CS pic**</p>
-          </Col></Row>
-        </Col>
+        <Col/>
+        <RequestForm />
+        <Col/>
       </Row>
-      {/*-------------------------------------------------------------------------*/}
-      {/* R3 */}
-      {/*-------------------------------------------------------------------------*/}
-      <Row>
-        {/*------------------------------------------------------*/}
-        {/* R3_C1:  */}
-        {/*------------------------------------------------------*/}
-        <Col>
-          {/*-------------------------------------*/}
-          {/* r1 */}
-          {/*-------------------------------------*/}
-          <Row><Col>
-            <p>**insert inspiring quote**</p>
-          </Col></Row>
-          {/*-------------------------------------*/}
-          {/* r2 */}
-          {/*-------------------------------------*/}
-          <Row><Col>
-            <p>**insert cool CS pic**</p>
-          </Col></Row>
-        </Col>
-        {/*------------------------------------------------------*/}
-        {/* R3_C2:  */}
-        {/*------------------------------------------------------*/}
-        <Col>
-          {/*-------------------------------------*/}
-          {/* r1 */}
-          {/*-------------------------------------*/}
-          <Row><Col>
-            <h4>About Me (The Creator):</h4>
-          </Col></Row>
-          {/*-------------------------------------*/}
-          {/* r2 */}
-          {/*-------------------------------------*/}
-          <Row>
-            <Col>
-              <p>**paragraph 1/2**</p>
-            </Col>
-            <Col>
-              <p>**insert pic of myself**</p>
-            </Col>
-          </Row>
-          {/*-------------------------------------*/}
-          {/* r3 */}
-          {/*-------------------------------------*/}
-          <Row>
-            <Col>
-              <p>**links to socials**</p>
-            </Col>
-            <Col>
-              <p>**paragraph 2/2**</p>
-            </Col>
-          </Row>
-        </Col>
+      <Row className="mt-4">
+        <AboutMe />
       </Row>
-      {/*-------------------------------------------------------------------------*/}
     </Container>
   );
 };
