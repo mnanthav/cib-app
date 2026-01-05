@@ -37,19 +37,12 @@
 const Taxonomy = require("../models/taxonomyModel");
 //------------------------------------------------------------- HELPERS
 const {
-    normalizeString,
+    formatString,
     handleSuccess,
     handleNotFound,
     catchError,
 } = require('../utils/controllerHelpers');
 
-// consistent response helpers
-const ok = (res, data, message) => {
-    res.status(200).json({ success: true, message, data });
-};
-const bad = (res, status, message) => {
-    res.status(status).json({ sucess: false, message });
-};
 //------------------------------------------------------------- CRUD OPERATIONS
 /*----------------------------------------------------------- 
     CREATE a new taxonomy
@@ -61,10 +54,10 @@ const createTaxonomy = async (req, res) => {
     try {
         // normalize key fields if present:
         if (taxonomyData.langSlug) {
-            taxonomyData.langSlug = normalizeString(taxonomyData.langSlug);
+            taxonomyData.langSlug = formatString(taxonomyData.langSlug);
         }
         if (taxonomyData.level) {
-            taxonomyData.level = normalizeString(taxonomyData.level);
+            taxonomyData.level = formatString(taxonomyData.level);
         }
         const taxonomy = new Taxonomy(taxonomyData);
         // save to DB
@@ -119,8 +112,8 @@ const getAllTaxonomies = async (req, res) => {
 -----------------------------------------------------------*/
 const getTaxonomy = async (req, res) => {
     // normalize params
-    const langSlug = normalizeString(req.params.langSlug);
-    const level = normalizeString(req.params.level);
+    const langSlug = formatString(req.params.langSlug);
+    const level = formatString(req.params.level);
 
     try {
         // fetch taxonomy by langSlug + level
@@ -157,8 +150,8 @@ const getTaxonomy = async (req, res) => {
 -----------------------------------------------------------*/
 const updateTaxonomy = async (req, res) => {
     // normalize params
-    const langSlug = normalizeString(req.params.langSlug);
-    const level = normalizeString(req.params.level);
+    const langSlug = formatString(req.params.langSlug);
+    const level = formatString(req.params.level);
     // temp store updated data from body
     const updatedData = req.body;
 
@@ -204,8 +197,8 @@ const updateTaxonomy = async (req, res) => {
 -----------------------------------------------------------*/
 const deleteTaxonomy = async (req, res) => {
     // normalize params
-    const langSlug = normalizeString(req.params.langSlug);
-    const level = normalizeString(req.params.level);
+    const langSlug = formatString(req.params.langSlug);
+    const level = formatString(req.params.level);
 
     try {
         // find and delete taxonomy
@@ -243,8 +236,8 @@ const deleteTaxonomy = async (req, res) => {
 const getModules = async (req, res) => {
     try {
         // normalize params
-        const langSlug = normalizeString(req.params.langSlug);
-        const level = normalizeString(req.params.level);
+        const langSlug = formatString(req.params.langSlug);
+        const level = formatString(req.params.level);
 
         // fetch taxonomy by langSlug + level
         const isTaxonomy = await Taxonomy.findOne(
@@ -292,9 +285,9 @@ const getModules = async (req, res) => {
 const getModuleData = async (req, res) => {
     try {
         // normalize params
-        const langSlug = normalizeString(req.params.langSlug);
-        const level = normalizeString(req.params.level);
-        const moduleSlug = normalizeString(req.params.moduleSlug);
+        const langSlug = formatString(req.params.langSlug);
+        const level = formatString(req.params.level);
+        const moduleSlug = formatString(req.params.moduleSlug);
 
         // fetch taxonomy by langSlug + level
         const isTaxonomy = await Taxonomy.findOne({ langSlug, level }).lean();
@@ -307,7 +300,7 @@ const getModuleData = async (req, res) => {
         }
 
         // find module data
-        const moduleData = (isTaxonomy.modules || []).find((mod) => normalizeString(mod.slug) === moduleSlug);
+        const moduleData = (isTaxonomy.modules || []).find((mod) => formatString(mod.slug) === moduleSlug);
         // if module not found:
         if (!moduleData) {
             return handleNotFound(
@@ -338,9 +331,9 @@ const getModuleData = async (req, res) => {
 const getComponentsInModule = async (req, res) => {
     try {
         // normalize params
-        const langSlug = normalizeString(req.params.langSlug);
-        const level = normalizeString(req.params.level);
-        const moduleSlug = normalizeString(req.params.moduleSlug);
+        const langSlug = formatString(req.params.langSlug);
+        const level = formatString(req.params.level);
+        const moduleSlug = formatString(req.params.moduleSlug);
 
         // fetch taxonomy by langSlug + level
         const isTaxonomy = await Taxonomy.findOne({ langSlug, level }).lean();
@@ -353,7 +346,7 @@ const getComponentsInModule = async (req, res) => {
         }
 
         // find module data
-        const moduleData = (isTaxonomy.modules || []).find((mod) => normalizeString(mod.slug) === moduleSlug);
+        const moduleData = (isTaxonomy.modules || []).find((mod) => formatString(mod.slug) === moduleSlug);
         // if module not found:
         if (!moduleData) {
             return handleNotFound(
@@ -395,10 +388,10 @@ const getComponentsInModule = async (req, res) => {
 const getComponentData = async (req, res) => {
     try {
         // normalize params
-        const langSlug = normalizeString(req.params.langSlug);
-        const level = normalizeString(req.params.level);
-        const moduleSlug = normalizeString(req.params.moduleSlug);
-        const componentSlug = normalizeString(req.params.componentSlug);
+        const langSlug = formatString(req.params.langSlug);
+        const level = formatString(req.params.level);
+        const moduleSlug = formatString(req.params.moduleSlug);
+        const componentSlug = formatString(req.params.componentSlug);
 
         // fetch taxonomy by langSlug + level
         const isTaxonomy = await Taxonomy.findOne({ langSlug, level }).lean();
@@ -411,7 +404,7 @@ const getComponentData = async (req, res) => {
         }
 
         // find module data
-        const moduleData = (isTaxonomy.modules || []).find((mod) => normalizeString(mod.slug) === moduleSlug);
+        const moduleData = (isTaxonomy.modules || []).find((mod) => formatString(mod.slug) === moduleSlug);
         // if module not found:
         if (!moduleData) {
             return handleNotFound(
@@ -420,7 +413,7 @@ const getComponentData = async (req, res) => {
             );
         }
         // find component data
-        const componentData = (moduleData.components || []).find((comp) => normalizeString(comp.slug) === componentSlug);
+        const componentData = (moduleData.components || []).find((comp) => formatString(comp.slug) === componentSlug);
         // if component not found:
         if (!componentData) {
             return handleNotFound(

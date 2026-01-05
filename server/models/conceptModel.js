@@ -10,112 +10,80 @@
 //------------------------------------------------------------- IMPORTS
 const mongoose = require('mongoose');
 const Schema = mongoose.Schema;
-const { LANG_ENUM, LEVEL_ENUM } = require('../constants/enums');
+const { 
+    LANG_ENUM, 
+    LEVEL_ENUM, 
+    STATUS_ENUM 
+} = require('../constants/enums');
 //------------------------------------------------------------- SUB-SCHEMAS
+//---------------------------------------------- leaf: tag
+const tagSchema = new Schema({
+    name: {
+        type: String, lowercase: true, trim: true, maxLength: 50,
+        required: true
+    },
+},
+{ _id: false });
 //---------------------------------------------- leaf: syntax
 const syntaxSchema = new Schema({
-    slug: {
-        type: String, lowercase: true, trim: true,
-        required: true
-    },
-    order: { type: Number, default: 0 },
-    caption: {
-        type: String, maxLength: 100, trim: true,
-        default: ""
-    },
-    code: {
-        type: String, trim: true,
-        default: ""
-    },
-    output: {
-        type: String, trim: true,
-        default: ""
-    },
-    explain: {
-        type: String, maxLength: 500, trim: true,
-        default: ""
-    },
-    status: { type: String, enum: ['draft', 'ready'], default: 'draft' },
-    tags: { type: [String], default: [] },
-}, { _id: false });
+    slug:    { type: String, lowercase: true, trim: true, required: true },
+    order:   { type: Number, default: 0 },
+    code:    { type: [String], default: [] },
+    output:  { type: [String], default: [] },
+    explain: { type: String, maxLength: 500, trim: true, default: "" },
+    status:  { type: String, enum: STATUS_ENUM, lowercase: true, trim: true, default: "0" },
+    tags:    { type: [tagSchema], default: [] },
+},
+{ _id: false });
 //---------------------------------------------- leaf: element
 const elementSchema = new Schema({
-    elementSlug: {
-        type: String, lowercase: true, trim: true,
-        required: true
-    },
-    title: {
-        type: String, maxLength: 100, trim: true,
-        default: ""
-    },
-    order: { type: Number, default: 0 },
-    defn: {
-        type: String, maxLength: 500, trim: true,
-        default: ""
-    },
-    pseudocode: {
-        type: String, maxLength: 2000, trim: true,
-        default: ""
-    },
-    pitfalls: {
-        type: String, maxLength: 500, trim: true,
-        default: ""
-    },
-    notes: {
-        type: String, maxLength: 500, trim: true,
-        default: ""
-    },
-    status: { type: String, enum: ['draft', 'ready'], default: 'draft' },
-    tags: { type: [String], default: [] },
-    syntax: { type: [syntaxSchema], default: [] },
-}, { _id: false });
-//------------------------------------------------------------------
-//------------------------------------------------------------- MAIN SCHEMA: concepts
-//------------------------------------------------------------------
+    eSlug:      { type: String, lowercase: true, trim: true, required: true },
+    eTitle:     { type: String, trim: true, maxLength: 80, default: "" },
+    eOrder:     { type: Number, default: 0 },
+    defn:       { type: String, maxLength: 500, trim: true, default: "" },
+    pseudocode: { type: [String], default: [] },
+    pitfalls:   { type: [String], default: [] },
+    notes:      { type: String, maxLength: 500, trim: true, default: "" },
+    status:     { type: String, enum: STATUS_ENUM, lowercase: true, trim: true, default: "0" },
+    tags:       { type: [tagSchema], default: [] },
+    syntax:     { type: [syntaxSchema], default: [] },
+},
+{ _id: false });
+//------------------------------------------------------------- CONCEPT SCHEMA
 const conceptSchema = new Schema({
-    langSlug: {
-        type: String, enum: LANG_ENUM, lowercase: true, trim: true,
-        required: true
-    },
-    level: {
-        type: String, enum: LEVEL_ENUM, lowercase: true, trim: true,
-        required: true
-    },
-    moduleSlug: {
-        type: String, lowercase: true, trim: true,
-        required: true
-    },
-    componentSlug: {
-        type: String, lowercase: true, trim: true,
-        required: true
-    },
-    summary: {
-        type: String, maxLength: 1000, trim: true,
-        default: ""
-    },
-    status: { type: String, enum: ['draft', 'ready'], default: 'draft' },
-    tags: { type: [String], default: [] },
+    langSlug: { type: String, enum: LANG_ENUM, lowercase: true, trim: true, required: true },
+    level:    { type: String, enum: LEVEL_ENUM, lowercase: true, trim: true, required: true },
+    mSlug:    { type: String, lowercase: true, trim: true, required: true},
+    mTitle:   { type: String, trim: true, maxLength: 80, default: "" },
+    mOrder:   { type: Number, default: 0 },
+    cSlug:    { type: String, lowercase: true, trim: true, required: true },
+    cTitle:   { type: String, trim: true, maxLength: 80, default: "" },
+    cOrder:   { type: Number, default: 0 },
+    summary:  { type: String, maxLength: 500, trim: true, default: "" },
+    status:   { type: String, enum: STATUS_ENUM, lowercase: true, trim: true, default: "0" },
+    tags:     { type: [tagSchema], default: [] },
     elements: { type: [elementSchema], default: [] },
-}, { timestamps: true });
+},
+{ timestamps: true });
 //------------------------------------------------------------ VALIDATION
-// ensure 'elementSlug' is unique within 'elements[]'
+// Check and validate element slugs are unique in each concept doc
 conceptSchema.pre("validate", function (next) {
-    const slugs = (this.elements || []).map((e) => e.elementSlug);
-
+    const slugs = (this.elements || []).map(ele => ele.eSlug);
     if (slugs.length !== new Set(slugs).size) {
-        return next(new Error("elements[].elementSlug values must be unique within a concept (component)."));
+        return next(new Error("elements[].eSlug values must be unique within a concept!"));
     }
+
     next();
 });
 //------------------------------------------------------------ INDEXES
-// unique => one doc/component/language+level
+// unique index for each language/level/module/component
 conceptSchema.index(
-    { langSlug: 1, level: 1, moduleSlug: 1, componentSlug: 1 },
+    { langSlug: 1, level: 1, mSlug: 1, cSlug: 1 },
     { unique: true }
 );
 // fast listing by module
-conceptSchema.index({ langSlug: 1, level: 1, moduleSlug: 1 });
-//------------------------------------------------------------ EXPORT CONCEPT MODEL
+conceptSchema.index({ langSlug: 1, level: 1, mSlug: 1 });
+//------------------------------------------------------------- EXPORT MODULE
 let Concept = mongoose.model('Concept', conceptSchema);
 module.exports = Concept;
 //===========================================================================
@@ -124,13 +92,3 @@ module.exports = Concept;
 // 
 // {/*  */}
 /*  */
-/* 
-conceptSchema.pre("validate", function (next) {
-    const slugs = this.elements.map(e => e.elementSlug);
-
-    if (slugs.length !== new Set(slugs).size) {
-        return next(new Error("elements[].elementSlug values must be unique within a concept."));
-    }
-    next();
-});
-*/

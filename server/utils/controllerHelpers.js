@@ -8,8 +8,8 @@
     escapeInput,
     escapeRegex,
     langNotFound,
-    normalizeString,
-    toNumber,
+    formatString,
+    formatNumber,
     handleNotFound,
     handleSuccess,
     catchError,
@@ -54,16 +54,30 @@ function langNotFound(lang, res) {
         message: `Language '${lang}' not found! Requested resource does not exist.`
     });
 };
-//-------------------------------------------------------- helper: normalizeString
-function normalizeString(str) {
+//-------------------------------------------------------- helper: formatString
+function formatString(str) {
     return String(str || "").trim().toLowerCase();
 };
-//-------------------------------------------------------- helper: toNumber
+//-------------------------------------------------------- helper: formatNumber
 // Convert to number with fallback
-function toNumber(value, defaultValue = 0) {
+function formatNumber(value, defaultValue = 0) {
     const num = Number(value);
     return Number.isFinite(num) ? num : defaultValue;
 };
+//-------------------------------------------------------- helper: formatTags
+function formatTags(tagArr) {
+    if (!Array.isArray(tagArr)) return [];
+
+    return tagArr.map((tag) => ({
+        name: formatString(tag.name) || "",    
+    }));
+};
+
+function formatStrArray(arr) {
+    if (!Array.isArray(arr)) return [];
+
+    return arr;
+}
 //-------------------------------------------------------- helper: handleNotFound
 function handleNotFound(res, message) {
     res.status(404).json({
@@ -105,8 +119,10 @@ module.exports = {
     escapeInput,
     escapeRegex,
     langNotFound,
-    normalizeString,
-    toNumber,
+    formatString,
+    formatNumber,
+    formatTags,
+    formatStrArray,
     handleNotFound,
     handleSuccess,
     catchError,
