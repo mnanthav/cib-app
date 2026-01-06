@@ -23,8 +23,8 @@ function RequestForm() {
       <Row><Col>
           <h4>Send a Request:</h4>
           <p>
-            Is <strong>{`C{i}B;`}</strong> missing something (or know of ways to make me better)?
-            {`C{i}B;`} aims to be best buddy so pls don't keep any secrets bc friends tell friends {'):<'}
+            Is <strong>{`C{i}B;`}</strong> missing something? Or know of ways to make me better?
+            {`C{i}B;`} aims to be best buddy, so pls don't keep any secrets bc friends tell friends {'):<'}
           </p>
       </Col></Row>
       {/*-------------------------------------*/}
