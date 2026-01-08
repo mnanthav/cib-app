@@ -14,7 +14,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate, NavLink, Link, useLocation } from 'react-router-dom';
 import { Navbar, Nav, Container, Row, Col, Button, ButtonGroup, Dropdown } from 'react-bootstrap';
 
-import SearchBar from './Search';
+import SearchBar from '../src/components/Header/Search';
 import ThemeToggleBtn from './ThemeBtn';
 //------------------------------------------------------------------
 

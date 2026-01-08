@@ -9,7 +9,7 @@
 // Imports:
 //------------------------------------------------------------------
 import React, { useState } from 'react';
-import { Form, Button } from 'react-bootstrap';
+import { Form, InputGroup, Button } from 'react-bootstrap';
 
 
 //------------------------------------------------------------------
@@ -26,23 +26,24 @@ function SearchBar() {
 
   return (
     <Form
-        className='d-flex me-2' onSubmit={onSearch}
+      className='d-flex me-2' 
+      onSubmit={onSearch}
     >
-        <Form.Control 
-            type='search'
-            placeholder='Search something! Maybe C{i}B; knows (:'
-            className='me-2'
-            aria-label='Search'
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-        />
-        <Button
-            type='submit'
-            variant='outline-primary'
-            className='me-2'
-        >
-            Search
-        </Button>
+        <InputGroup>
+            <Form.Control 
+                type="search"
+                placeholder="Search something! Maybe C{i}B; knows (:"
+                aria-label="Search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+            />
+            <Button
+                type="submit"
+                variant="outline-primary"
+                className="me-2"
+                disabled
+            >🔎</Button>
+        </InputGroup>
     </Form>
   );
 };
