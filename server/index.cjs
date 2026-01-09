@@ -12,20 +12,19 @@
 require('dotenv').config(); 
 // Core packages
 const express = require('express');
-const mongoose = require('mongoose');
 const cors = require('cors');
 const helmet = require('helmet');
 //------------------------------------------------
 // Middleware
 const cookieSession = require('cookie-session');
-const jwt = require('jsonwebtoken');
-const bcrypt = require('bcryptjs');
+// const jwt = require('jsonwebtoken');
+// const bcrypt = require('bcryptjs');
 // const multer = require('multer');
 const validator = require('validator');
 //------------------------------------------------
 // Utilities
 const morgan = require('morgan');
-const path = require('path');
+// const path = require('path');
 //------------------------------------------------
 // Database connection module
 const dbConnect = require('./config/db')
@@ -41,22 +40,18 @@ const server = express();
 // Environment variables
 const PORT = process.env.PORT || 8888;
 // const HOST = process.env.HOST || 'localhost';
-
-// Validate MONGO_URI
-if (!process.env.MONGO_URI) {
-  console.error("Error: MONGO_URI is not defined in environment variables.");
-  process.exit(1);
-}
-//------------------------------------------------
-// Connect to MongoDB
-dbConnect(process.env.MONGO_URI);
 //------------------------------------------------------------------
 //------------------------------------------------------------- MIDDLEWARE CONFIG
 server.use(express.json()); // Parse JSON req bodies
 server.use(express.urlencoded({ 
   extended: true 
 })); // Parse URL-encoded form data
-server.use(cors()); // Enable CORS
+const allowedOrigin = process.env.CLIENT_URL || `http://localhost:${PORT}`;
+
+server.use(cors({
+  origin: allowedOrigin,
+  credentials: true
+})); // Enable CORS
 server.use(helmet()); // Secure HTTP headers
 //------------------------------------------------
 // Dev logging
@@ -69,22 +64,31 @@ server.use(cookieSession({
   name: "session",
   secret: process.env.SESSION_SECRET || 'cibSecret',
   httpOnly: true,
-  secure: process.env.NODE_ENV === 'production',
+  secure: process.env.NODE_ENV === 'production', // needs HTTPS (Vercel is HTTPS)
+  sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
 }));
 //------------------------------------------------
 // Simple request logger
 server.use((req, res, next) => {
-  console.log(req.path, req.method);
+  console.log(req.method, req.path);
   next();
 });
+//------------------------------------------------
+// DB INIT (serverless friendly)
+(async () => {
+  try {
+    await dbConnect();
+  } catch (err) {
+    console.error("DB connection failed:", err.message);
+  }
+})();
 //------------------------------------------------------------------
 //------------------------------------------------------------- ROUTES
 // Starter EP: '/api'
 server.get('/api', (req, res) => {
-  res.json({
-    message: "Welcome to Code{ing} Buddy;'s API! (:"
-  });
+  res.json({ message: "Welcome to Code{ing} Buddy;'s API! (:" });
 });
+app.get("/api/health", (req, res) => res.json({ ok: true }));
 //------------------------------------------------
 // Models -
 server.use('/api/language', langRoutes);
@@ -106,11 +110,15 @@ server.use((err, req, res, next) => {
     message: err.message
   });
 });
+//------------------------------------------------------------- EXPORT FOR VERCEL
+module.exports = server;
 //------------------------------------------------------------------
-//------------------------------------------------------------- START SERVER
-server.listen(PORT, () => {
-  console.log(`Server running on port: ${PORT}`);
-});
+//------------------------------------------------------------- ONLY FOR LOCAL DEV SERVER
+if (require.main === module) {
+  server.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  })
+}
 //------------------------------------------------------------------
 //------------------------------------------------------------- EXPORT SERVER
 // module.exports = server;

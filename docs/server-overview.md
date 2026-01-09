@@ -21,28 +21,30 @@ server/
 |  └─ enums.js
 ├─ controllers/
 |  ├─ langControllers.js
-├─ docs/
-|  ├─ server-overview.md
-|  ├─ languagesCollection.md
-|  ├─ overviewsCollection.md
-|  ├─ quickRefsCollection.md
-|  ├─ comparisonsCollection.md
-|  ├─ resourcesCollection.md
-|  ├─ usersCollection.md
-|  ├─ forumsCollection.md
-|  ├─ projectsCollection.md
-|  └─ quizzesCollection.md
+|  ├─ taxonomyControllers.js
+|  ├─ conceptControllers.js=
 ├─ middleware/
 |  └─ index.js
 ├─ models/
 |  ├─ languageModel.js
+|  ├─ taxonomyModel.js
+|  ├─ conceptModel.js
 ├─ routes/
 |  ├─ languages.cjs
+|  ├─ taxonomies.cjs
+|  ├─ concepts.cjs
 ├─ seeds/
+|  ├─ data/
+|  |  ├─ 0-taxonomies-beginner.js
+|  |  ├─ languages-data.js
+|  ├─ languages-seed.js
 |  ├─ seed.js
+|  ├─ taxonomies-seed.js
+|  ├─ concepts-from-taxonomies-seed.js
 ├─ utils/
 |  ├─ controllerHelpers.js
 |  ├─ modelHelpers.js
+|  ├─ seedHelpers.js
 ├─ index.cjs
 ├─ package-lock.json
 └─ package.json

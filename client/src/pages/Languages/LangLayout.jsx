@@ -25,6 +25,7 @@ import {
 } from 'react-bootstrap';
 import OverviewTab  from  './OverviewTab';
 
+
 const SERVER = process.env.REACT_APP_API_URL;
 //------------------------------------------------------------------
 //------------------------------------------------------------- MAIN (): 
@@ -228,7 +229,11 @@ export default LanguageLayout;
 
 // {/*  */}
 
-/*  */
+/* 
+import api from "../utils/api";
+const res = await api.get("/api/language"); // baseURL already applied
+
+*/
 
 /* 
 const TABOPTS = [
