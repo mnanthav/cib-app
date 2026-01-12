@@ -1,11 +1,14 @@
 {
   "name": "server",
   "version": "1.0.0",
-  "description": "Code{ing} Buddy; node.js server w/ Express.js framework - mongoDB database management",
+  "description": "Code{ing} Buddy; Node.js server w/ Express.js framework and mongoDB database integration.",
   "license": "ISC",
   "author": "Mya Nanthavongdouangsy",
   "type": "commonjs",
   "main": "index.cjs",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "test": "jest",
     "dev": "nodemon index.cjs",
