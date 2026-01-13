@@ -78,15 +78,16 @@ app.get('/api', (req, res) => {
 });
 app.get("/api/health", (req, res) => res.json({ ok: true }));
 //----------------------------------------- Models 
-app.use('/api/language', langRoutes);
-app.use('/api/taxonomy', taxonomyRoutes);
-app.use('/api/concept', conceptRoutes);
+app.use('/api/languages', langRoutes);
+app.use('/api/taxonomies', taxonomyRoutes);
+app.use('/api/concepts', conceptRoutes);
 //------------------------------------------------------------- ERROR HANDLING
 //----------------------------------------- 404 handler
 app.use((req, res) => {
   res.status(404).json({
-    error: "Endpoint not found ):"
-  })
+    error: "Endpoint not found ):",
+    message: "The requested API endpoint does not exist."
+  });
 });
 //----------------------------------------- Global error handler
 app.use((err, req, res, next) => {

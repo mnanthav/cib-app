@@ -19,27 +19,27 @@ const router = express.Router();
 //------------------------------------------------------------------
 //------------------------------------------------------------- ROUTES
 /*------------------------------------------------
-    @route    POST    /api/language/
+    @route    POST    /api/languages/
     @desc     Create a new programming language
 ------------------------------------------------*/
 router.post('/', createLanguage);
 /*------------------------------------------------
-    @route    GET     /api/language/all
+    @route    GET     /api/languages/list
     @desc     Get all programming languages
 ------------------------------------------------*/
-router.get('/all', getAllLanguages);
+router.get('/list', getAllLanguages);
 /*------------------------------------------------
-    @route    GET     /api/language/:slug
+    @route    GET     /api/languages/:slug
     @desc     Get a programming language by slug
 ------------------------------------------------*/
 router.get('/slug/:slug', getLanguage);
 /*------------------------------------------------
-    @route    PATCH     /api/language/:slug
+    @route    PATCH     /api/languages/:slug
     @desc     Update a programming language by slug
 ------------------------------------------------*/
 router.patch('/slug/:slug', updateLanguage);
 /*------------------------------------------------
-    @route    DELETE     /api/language/:slug
+    @route    DELETE     /api/languages/:slug
     @desc     Delete a programming language by slug
 ------------------------------------------------*/
 router.delete('/slug/:slug', deleteLanguage);
