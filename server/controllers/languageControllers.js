@@ -10,7 +10,7 @@ const Language = require('../models/languageModel');
 //------------------------------------------------------------------
 //------------------------------------------------------------- HELPERS
 const {
-    normalizeString,
+    formatString,
     handleSuccess,
     handleNotFound,
     catchError,
@@ -20,7 +20,7 @@ const {
 //------------------------------------------------------------- CONTROLLERS
 /*---------------------------- 
     CREATE a new language
-    POST => '/api/language/'
+    POST => '/api/languages/'
 ---------------------------- */
 const createLanguage = async (req, res) => {
     const langData = req.body;
@@ -28,30 +28,25 @@ const createLanguage = async (req, res) => {
     try {
         // create a new language document
         const lang = new Language(langData);
-
         // save to DB
         const savedLang = await lang.save();
 
         // success response
         return handleSuccess(
-            res,
-            201,
-            `Language '${savedLang.name}' created successfully (:`,
+            res, 201, `Language '${savedLang.name}' created successfully (:`,
             savedLang
         );
     } 
     catch (err) {
         console.log("Error in 'createLanguage()':", err);
         return catchError(
-            err,
-            res,
-            "Failed to create language ):"
+            err, res, "Failed to create language ):"
         );
     }
 };
 /*----------------------------
     GET ALL languages
-    GET => '/api/language/all'
+    GET => '/api/languages/list'
 ---------------------------- */
 const getAllLanguages = async (req, res) => {
     try {
@@ -60,71 +55,58 @@ const getAllLanguages = async (req, res) => {
 
         // success response
         return handleSuccess(
-            res,
-            200,
-            "All languages retrieved successfully (:",
+            res, 200, "All languages retrieved successfully (:",
             languages
         );
     } 
     catch (err) {
         console.log("Error in 'getAllLanguages()':", err);
         return catchError(
-            err,
-            res,
-            "Failed to retrieve languages ):"
+            err, res, "Failed to retrieve languages ):"
         );
     }
 };
 /*----------------------------
     GET a language by slug
-    GET => '/api/language/:slug'
+    GET => '/api/languages/:slug'
 ---------------------------- */
 const getLanguage = async (req, res) => {
-    const { slug } = req.params;
-
     try {
         // normalize slug
-        const slug = normalizeString(req.params.slug);
-
+        const slug = formatString(req.params.slug);
         // find language by slug
         const isLang = await Language.findOne({ slug });
         // if not found
         if (!isLang) {
             return handleNotFound(
-                res,
-                `Language with slug '${slug}' not found`
+                res, `Language with slug '${slug}' not found`
             );
         }
 
         // success response
         return handleSuccess(
-            res,
-            200,
-            `Language '${isLang.name}' retrieved successfully (:`,
+            res, 200, `Language '${isLang.name}' retrieved successfully (:`,
             isLang
         );
     } 
     catch (err) {
         console.log("Error in 'getLanguage()':", err);
         return catchError(
-            err,
-            res,
-            "Failed to retrieve language ):"
+            err, res, "Failed to retrieve language ):"
         );
     }
 };
 /*----------------------------
     UPDATE a language by slug
-    PATCH => '/api/language/:slug'
+    PATCH => '/api/languages/:slug'
 ---------------------------- */
 const updateLanguage = async (req, res) => {
-    const { slug } = req.params;
     // updated data from request body
     const updatedData = req.body;
 
     try {
         // normalize slug
-        const slug = normalizeString(req.params.slug);
+        const slug = formatString(req.params.slug);
 
         // find and update language by slug
         const updatedLang = await Language.findOneAndUpdate(
@@ -136,67 +118,54 @@ const updateLanguage = async (req, res) => {
         // if not found
         if (!updatedLang) {
             return handleNotFound(
-                res,
-                `Language with slug '${slug}' not found`
+                res, `Language with slug '${slug}' not found`
             );
         }
 
         // success response
         return handleSuccess(
-            res,
-            200,
-            `Language '${updatedLang.name}' updated successfully (:`,
+            res, 200, `Language '${updatedLang.name}' updated successfully (:`,
             updatedLang
         );
     } 
     catch (err) {
         console.log("Error in 'updateLanguage()':", err);
         return catchError(
-            err,
-            res,
-            "Failed to update language ):"
+            err, res, "Failed to update language ):"
         );
     }
 };
 /*----------------------------
     DELETE a language by slug
-    DELETE => '/api/language/:slug'
+    DELETE => '/api/languages/:slug'
 ---------------------------- */
 const deleteLanguage = async (req, res) => {
-    const { slug } = req.params;
-
     try {
         // normalize slug
-        const slug = normalizeString(req.params.slug);
+        const slug = formatString(req.params.slug);
 
         // find and delete language by slug
         const deletedLang = await Language.findOneAndDelete({ slug });
         // if not found
         if (!deletedLang) {
             return handleNotFound(
-                res,
-                `Language with slug '${slug}' not found`
+                res, `Language with slug '${slug}' not found`
             );
         }
 
         // success response
         return handleSuccess(
-            res,
-            200,
-            `Language '${deletedLang.name}' deleted successfully (:`,
+            res, 200, `Language '${deletedLang.name}' deleted successfully (:`,
             deletedLang
         );
     } 
     catch (err) {
         console.log("Error in 'deleteLanguage()':", err);
         return catchError(
-            err,
-            res,
-            "Failed to delete language ):"
+            err, res, "Failed to delete language ):"
         );
     }
 };
-//------------------------------------------------------------------
 //------------------------------------------------------------ EXPORT CONTROLLERS
 module.exports = {
     createLanguage,

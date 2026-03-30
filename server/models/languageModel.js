@@ -5,25 +5,15 @@
   -------------------------------------------------------------------------
   Packages:
 ===========================================================================*/
-//------------------------------------------------------------------
 //------------------------------------------------------------- IMPORTS
 const mongoose = require('mongoose');
 const Schema = mongoose.Schema;
 const validator = require('validator');
 const { LANG_ENUM } = require('../constants/enums');
-//------------------------------------------------------------------
 //------------------------------------------------------------- HELPERS
-const isArrUnique = (arr) => {
-  if (!Array.isArray(arr)) return arr;
-
-  const newArr = arr.map((item) => String(item).trim()).filter(Boolean);
-  const cleanedArr = newArr.map((item) => validator.escape(item));
-
-  return [...new Set(cleanedArr)];
-};
-//------------------------------------------------------------------
+const { validateUrl, dedupeArr } = require('../utils/modelHelpers');
 //------------------------------------------------------------- LEAF SCHEMAS
-// leaf-schema: creator
+//----------------------------------------------- [{creator}]
 const creatorSchema = new Schema({
     name: { // creator's full name
         type: String, trim: true, maxLength: 100,
@@ -31,10 +21,14 @@ const creatorSchema = new Schema({
     },
     refUrl: { // ex. GitHub profile, personal website, etc.
         type: String, trim: true, 
-        default: ''
+        default: '',
+        validate: {
+            validator: validateUrl,
+            message: `'refUrl' must be a valid URL that starts with 'https://'`
+        }
     }
 }, { _id: false });
-//-------------------------------
+//----------------------------------------------- {type}
 // leaf-schema: type
 const typeSchema = new Schema({
     sys: { // typing system
@@ -46,7 +40,7 @@ const typeSchema = new Schema({
         default: 'N/A'
     }
 }, { _id: false });
-//-------------------------------
+//----------------------------------------------- [{memory}]
 // leaf-schema: memory
 const memorySchema = new Schema({
     model: { // memory management model
@@ -57,43 +51,25 @@ const memorySchema = new Schema({
         type: Boolean, default: false
     }
 }, { _id: false });
-//-------------------------------
-// leaf-schema: use-case
-const useCaseSchema = new Schema({
-    title: { // use-case title
-        type: String, trim: true, maxLength: 100,
-        required: true
-    }, 
-    desc: { // use-case description
-        type: String, trim: true, maxLength: 300,
-        default: ''
-    }
-}, { _id: false });
-//-------------------------------
-// leaf-schema: feature
-const featSchema = new Schema({
-    title: { // feature title
+//----------------------------------------------- [{titleDesc}]
+// used for: paradigms, useCases, features, highlights
+const titleDescSchema = new Schema({
+    title: {
         type: String, trim: true, maxLength: 100,
         required: true
     },
-    desc: { // feature description
+    desc: {
         type: String, trim: true, maxLength: 300,
         default: ''
     }
 }, { _id: false });
-//-------------------------------
-// leaf-schema: highlight
-const hglSchema = new Schema({
-    title: { // highlight title
-        type: String, trim: true, maxLength: 100,
+//----------------------------------------------- [{tag}]
+const tagSchema = new Schema({
+    label: {
+        type: String, lowercase: true, trim: true, maxLength: 50,
         required: true
-    },
-    desc: { // highlight description
-        type: String, trim: true, maxLength: 300,
-        default: ''
     }
 }, { _id: false });
-//------------------------------------------------------------------
 //------------------------------------------------------------- ROOT SCHEMA (Language)
 
 const languageSchema = new Schema({
@@ -107,13 +83,19 @@ const languageSchema = new Schema({
     },
     officialUrl: { // official website
         type: String, trim: true,
-        default: ''
+        default: '',
+        validate: {
+            validator: validateUrl,
+            message: `'officialUrl' must be a valid URL that starts with 'https://'`
+        }
     },
     creators: { // allow multiple creators
-        type: [creatorSchema], default: []
+        type: [creatorSchema], 
+        default: []
     },
     year: { // year created/released
         type: Number, min: 1950, max: new Date().getFullYear(),
+        default: 1950,
         validate: {
             validator: Number.isInteger,
             message: 'Year must be an integer!!'
@@ -125,10 +107,12 @@ const languageSchema = new Schema({
 
     },
     typing: { // typing system
-        type: typeSchema, default: () => ({})
+        type: typeSchema, 
+        default: () => ({})
     },
     memory: { // memory management
-        type: memorySchema, default: () => ({})
+        type: memorySchema, 
+        default: () => ({})
     },
     compilation: { // compilation method
         type: String, enum: [ 'Compiled', 'Interpreted', 'Hybrid', 'N/A'],
@@ -139,46 +123,53 @@ const languageSchema = new Schema({
         default: 'N/A'
     },
     paradigms: { // programming paradigms
-        type: [String], default: []
+        type: [titleDescSchema], 
+        default: []
     },
     useCases: { // common use cases
-        type: [useCaseSchema], default: []
+        type: [titleDescSchema], 
+        default: []
     },
     features: { // notable features
-        type: [featSchema], default: []
+        type: [titleDescSchema], 
+        default: []
     },
     highlights: { // key highlights
-        type: [hglSchema], default: []
+        type: [titleDescSchema], 
+        default: []
     },
     tags: { // tags for searching/filtering
-        type: [String], default: []
+        type: [tagSchema], 
+        default: []
     }
-}, {
-    timestamps: true
-});
+}, 
+{ timestamps: true }
+);
 
 // normalize arrays (no duplicates, trimmed strings)
 languageSchema.pre('save', function (next) {
-    this.paradigms = isArrUnique(this.paradigms);
-    this.useCases = isArrUnique(this.useCases);
-    this.tags = isArrUnique(this.tags);
+    // dedupe object arrays based on keys
+    // this.creators = dedupeArr(this.creators, 'name');
+    this.paradigms = dedupeArr(this.paradigms, 'title');
+    this.useCases = dedupeArr(this.useCases, 'title');
+    this.features = dedupeArr(this.features, 'title');
+    this.highlights = dedupeArr(this.highlights, 'title');
+    this.tags = dedupeArr(this.tags, 'label');
+
     next();
 });
-//------------------------------------------------------------------
 //------------------------------------------------------------- INDEXES
-languageSchema.index( // tag-based queries
-  { tags: 1 }
-); 
-languageSchema.index({ // full-text search
-    name: 'text',
-    desc: 'text',
-    paradigms: 'text',
-    useCases: 'text',
-    features: 'text',
-    highlights: 'text', 
-    tags: 'text'
+//------------------------------------------- tag-based queries
+languageSchema.index({ 'tags.label': 1 }); 
+//------------------------------------------- full-text search
+languageSchema.index({ 
+    name: 'text', desc: 'text',
+    'paradigms.title': 'text', 'paradigms.desc': 'text',
+    'useCases.title': 'text', 'useCases.desc': 'text',
+    'features.title': 'text', 'features.desc': 'text',
+    'highlights.title': 'text', 'highlights.desc': 'text', 
+    'tags.label': 'text',
 }); 
-//------------------------------------------------------------------
 //------------------------------------------------------------ EXPORT MODEL
 let Language = mongoose.model('Language', languageSchema);
 module.exports = Language;

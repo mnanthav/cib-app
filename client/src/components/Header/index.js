@@ -111,7 +111,7 @@ function Header() {
                   <Col key={lang.code} xs={12} sm="auto">
                     <Dropdown as={ButtonGroup} className="w-100">
                       <Button
-                        as={NavLink} to={`/lang/${lang.code}/overview`}
+                        as={NavLink} to={`/languages/${lang.code}`}
                         variant={lang.variant}
                         className="w-100"
                       >
@@ -124,13 +124,13 @@ function Header() {
                       />
                       <Dropdown.Menu>
                         <Dropdown.Item 
-                          as={NavLink} to={`/lang/${lang.code}/quick-ref`}
+                          as={NavLink} to={`/languages/${lang.code}/quick-ref`}
                           disabled
                         >
                           Quick Reference
                         </Dropdown.Item>
                         <Dropdown.Item
-                          as={NavLink} to={`/lang/${lang.code}/quizzes`}
+                          as={NavLink} to={`/languages/${lang.code}/quizzes`}
                           disabled
                         >
                           Quizzes

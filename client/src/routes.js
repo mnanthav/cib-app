@@ -5,55 +5,33 @@
   -------------------------------------------------------------------------
   Packages:
 ===========================================================================*/
-//------------------------------------------------------------------
-// Imports:
-//------------------------------------------------------------------
+//------------------------------------------------------------- IMPORTS
 import Homepage from './pages/Home';
-// import About from './pages/About';
 //----------
-import CplusPlus from './pages/Languages/Cpps';
-// import Java from './pages/Languages/Javas';
-import JavaScript from './pages/Languages/Jses';
-import Python from './pages/Languages/Pys';
+import LanguageLayout from './pages/Languages/LangLayout';
 //----------
 import Comparison from './pages/Comparisons';
 import Resources from './pages/Resources';
-//------------------------------------------------------------------
-// Main component: 
-//------------------------------------------------------------------
+//------------------------------------------------------------- ROUTES
+// { path: '/', element: < /> },
 const routes = [
+    { path: '/', element: <Homepage /> },
+    //--------------------------------- static language routes
+    { path: '/languages/cpp', element: <LanguageLayout langSlug="cpp" /> },
+    { path: '/languages/js', element: <LanguageLayout langSlug="js" /> },
+    { path: '/languages/py', element: <LanguageLayout langSlug="py" /> },
+    //--------------------------------- comparison pages
     {
-        path: '/', component: <Homepage />,
-        exact: true
+        path: '/compare', element: <Comparison />
     },
-    //---------- language overview pages
+    
+    //--------------------------------- resources page
     {
-        path: '/lang/cpp/overview', component: <CplusPlus />
-    },
-    /*
-    {
-        path: '/lang/java/overview', component: <Java />
-    },
-    */
-    {
-        path: '/lang/js/overview', component: <JavaScript />
-    },
-    {
-        path: '/lang/py/overview', component: <Python />
-    },
-    //---------- comparison pages
-    {
-        path: '/compare', component: <Comparison />
-    },
-    //---------- resources page
-    {
-        path: '/resources', component: <Resources />
+        path: '/resources', element: <Resources />
     },
     //----------
 ];
-//------------------------------------------------------------------
-// Export:
-//------------------------------------------------------------------
+//------------------------------------------------------------- EXPORT routes[]
 export default routes;
 //===========================================================================
 
@@ -63,7 +41,8 @@ export default routes;
 // {/*  */}
 
 /*  */
-
+//--------------------------------- dynamic language routes
+    // { path: "/languages/:langSlug", element: <LanguageLayout /> },
 /* 
     //----------
     {

@@ -32,17 +32,17 @@ router.get('/list', getAllLanguages);
     @route    GET     /api/languages/:slug
     @desc     Get a programming language by slug
 ------------------------------------------------*/
-router.get('/slug/:slug', getLanguage);
+router.get('/:slug', getLanguage);
 /*------------------------------------------------
     @route    PATCH     /api/languages/:slug
     @desc     Update a programming language by slug
 ------------------------------------------------*/
-router.patch('/slug/:slug', updateLanguage);
+router.patch('/:slug', updateLanguage);
 /*------------------------------------------------
     @route    DELETE     /api/languages/:slug
     @desc     Delete a programming language by slug
 ------------------------------------------------*/
-router.delete('/slug/:slug', deleteLanguage);
+router.delete('/:slug', deleteLanguage);
 //------------------------------------------------------------------
 //------------------------------------------------------------ EXPORT
 module.exports = router;
