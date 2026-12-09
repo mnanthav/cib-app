@@ -5,12 +5,14 @@
   -------------------------------------------------------------------------
   Packages:
 ===========================================================================*/
+
 //------------------------------------------------------------- IMPORTS
+
 const Language = require('../models/languageModel');
-//------------------------------------------------------------------
+
 //------------------------------------------------------------- HELPERS
 const {
-    normalizeString,
+    formatString,
     handleSuccess,
     handleNotFound,
     catchError,
@@ -84,7 +86,7 @@ const getLanguage = async (req, res) => {
 
     try {
         // normalize slug
-        const slug = normalizeString(req.params.slug);
+        const slug = formatString(req.params.slug);
 
         // find language by slug
         const isLang = await Language.findOne({ slug });
@@ -124,7 +126,7 @@ const updateLanguage = async (req, res) => {
 
     try {
         // normalize slug
-        const slug = normalizeString(req.params.slug);
+        const slug = formatString(req.params.slug);
 
         // find and update language by slug
         const updatedLang = await Language.findOneAndUpdate(
@@ -167,7 +169,7 @@ const deleteLanguage = async (req, res) => {
 
     try {
         // normalize slug
-        const slug = normalizeString(req.params.slug);
+        const slug = formatString(req.params.slug);
 
         // find and delete language by slug
         const deletedLang = await Language.findOneAndDelete({ slug });
