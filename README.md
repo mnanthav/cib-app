@@ -5,7 +5,7 @@
 
 ---
 
-**Domain:** www.codeingbuddy.com
+**Domain:** 
 
 ---
 
