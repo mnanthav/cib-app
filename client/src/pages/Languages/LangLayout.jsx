@@ -27,6 +27,7 @@ import OverviewTab  from  './OverviewTab';
 
 
 const SERVER = process.env.REACT_APP_API_URL;
+
 //------------------------------------------------------------------
 //------------------------------------------------------------- MAIN (): 
 //------------------------------------------------------------------
@@ -56,15 +57,18 @@ function LanguageLayout(
     const encodedSlug = encodeURIComponent(langSlug);
 
     axios
-      .get(`${SERVER}/language/slug/${encodedSlug}`)
+      .get(`${SERVER}/languages/slug/${encodedSlug}`)
+
       .then((res) => {
         setLang(res?.data?.data ?? null);
       })
+
       .catch((err) => {
         console.log("Error fetching language data:", err);
         setError('Failed to load language data.');
         setLang(null);
       })
+
       .finally(() => {
       setIsLoading(false);
       });
