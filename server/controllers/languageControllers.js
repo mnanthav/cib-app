@@ -67,7 +67,7 @@ const getAllLanguages = async (req, res) => {
             "All languages retrieved successfully (:",
             languages
         );
-    } 
+    }      
     catch (err) {
         console.log("Error in 'getAllLanguages()':", err);
         return catchError(
