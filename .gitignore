@@ -22,3 +22,4 @@ yarn-error.log*
 # Environment variables
 /client/.env
 /server/.env
+/AGENTS.md
