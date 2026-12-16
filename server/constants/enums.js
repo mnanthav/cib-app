@@ -10,35 +10,46 @@
 ===========================================================================*/
 //------------------------------------------------------------------ LANG_ENUM
 // supported programming languages: 
-// cpp: C++, js: JavaScript, py: Python, 0: general/unspecified
+// 0: general/unspecified
+
 const LANG_ENUM = Object.freeze([
-  "cpp", "js", "py",
-  "0",
+    "cpp", 
+    "js", 
+    "py",
+    "java",
+    "0"
 ]);
 //------------------------------------------------------------------ LEVEL_ENUM
-// 1: beginner, 2: intermediate, 3: advanced, 0: general
+// Language learning difficulty and/or content levels:
+
 const LEVEL_ENUM = Object.freeze([
-  "1", "2", "3", 
-  "0",
+    "beginner", 
+    "intermediate", 
+    "advanced", 
+    "general"
 ]);
+
 //------------------------------------------------------------------ STATUS_ENUM
 const STATUS_ENUM = Object.freeze([
-  "draft", "wip", "ready", "archive",
-  "0",
+    "draft", 
+    "wip", 
+    "ready", 
+    "archive",
+    "0"
 ]);
 //------------------------------------------------------------------
 // major conceptual modules (top-level categories)
 const MODULE_ENUM = Object.freeze([
-  'general',
-  'syntax',
-  'data-types',
-  'control-flow',
-  'functions',
-  'oop',
-  'error-handling',
-  'modules-packages',
-  'io',
-  'standard-library',  
+    'general',
+    'syntax',
+    'data-types',
+    'control-flow',
+    'functions',
+    'oop',
+    'error-handling',
+    'modules-packages',
+    'io',
+    'standard-library',  
 ]);
 //------------------------------------------------------------------
 // submodules - components within a module (ex: 'primitives' inside 'data-types')
