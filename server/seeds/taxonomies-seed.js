@@ -1,43 +1,69 @@
-/*===========================================================================
-  File: ./server/seeds/taxonomies-seed.js
-  ---------
-  Created on: 2025-12-23
-  -------------------------------------------------------------------------
-  Desc: Seed runner for taxonomy collection (beginner, intermediate, advanced)
-  -------------------------------------------------------------------------
-  Packages:
-===========================================================================*/
-//------------------------------------------------------------- IMPORTS
+/*======================================================================================
+  PATH: ./server/seeds/
+  -> FILE: taxonomies-seed.js
+  -------------------------------------------------
+  DESCRIPTION: Seed runner for taxonomy collection (beginner, intermediate, advanced, general)
+
+  Command script: `npm run seed:taxonomies`
+======================================================================================*/
+
+//======================================================================================
+//---------------------------------------------------------------------------- [IMPORTS]
 const mongoose = require('mongoose');
-const minimist = require('minimist');
+
 require('dotenv').config({
-    path: require('path').join(__dirname, '..', '.env')
+    path: require('path')
+        .join(__dirname, '..', '.env')
 });
+console.log('MONGO_URI loaded?', Boolean(process.env.MONGO_URI));
+
 //------------------------------------------------
 const dbConnect = require('../config/db');
+
 const Taxonomy = require('../models/taxonomyModel');
-//------------------------------------------------------------- HELPERS
+
+
+//================================================================================
+//---------------------------------------------------------------------- [HELPERS]
 const exitSeedFnc = (msg) => {
-  console.log("Exiting Seed:", msg);
-  process.exit(1);
+  
+    // Caller will handle error and close DB connection
+    throw new Error(msg);
 };
+
 const normalizeString = (str) => {
-  return String(str ?? "").trim().toLowerCase();
+
+  return String(str ?? "")
+    .trim()
+    .toLowerCase();
 };
+
 const assertUnique = (items, getKey, context) => {
   const seen = new Set();
+
   for (const item of items) {
     const key = getKey(item);
-    if (!key) exitSeedFnc(`${context}: missing key`);
-    if (seen.has(key)) exitSeedFnc(`${context}: duplicate key '${key}'`);
+
+    if (!key) 
+        exitSeedFnc(`${context}: missing key`);
+
+    if (seen.has(key)) 
+        exitSeedFnc(`${context}: duplicate key '${key}'`);
+
     seen.add(key);
   }
 };
+
 const assertUniqueOrder = (items, context) => {
   const seen = new Set();
+
   for (const item of items) {
     const order = item?.order ?? 0;
-    if (seen.has(order)) die(`${context}: duplicate order '${order}'`);
+
+    if (seen.has(order)) {
+        exitSeedFnc(`${context}: duplicate order '${order}'`);
+    }
+
     seen.add(order);
   }
 };
@@ -134,86 +160,159 @@ const validateAll = (taxonomies) => {
     validateTaxonomy(taxonomy);
   }
 };
-//------------------------------------------------------------- SEED FUNCTION
+
+//======================================================================================
+//------------------------------------------------------------------------------- [MAIN]
+
+/**---------------------------------------------------------------- seedTaxonomies():
+ *  Validates and seeds missing taxonomy documents.
+ * 
+ *  Behavior:
+ *  - Each doc is identified by: langSlug + level
+ *  - Existing docs are preserved.
+----------------------------------------------------------------**/
 async function seedTaxonomies(
-  { mode = "reset", file = "0-taxonomies-beginner" } = {}
+  { 
+    mode = "upsert", 
+    file = "0-taxonomies-beginner" 
+  } = {}
 ) {
-  const mongoUri = process.env.MONGO_URI;
-  if (!mongoUri) {
-    exitSeedFnc("MONGO_URI not defined in .env");
-  }
-  // load specified taxonomy seed file dynamically
-  const seedPath = `./data/${file}`;
-  let taxonomies;
-  try {
-    taxonomies = require(seedPath);
-  } catch (err) {
-    exitSeedFnc(`Failed to load taxonomy seed file at '${seedPath}.js': ${err.message}`);
-  }
+    const testRun = process.argv.includes("--dry-run");
 
-  // Connect to MongoDB
-  console.log("SEED [Taxonomies]: Connecting to DB...");
-  await dbConnect(mongoUri);
+    try {
+        // Prevent unfamiliar seed mode
+        if (mode != "upsert") {
+            exitSeedFnc(`Unsupported seed mode: '${mode}'.`)
+        }
 
-  // Validate seed data
-  console.log(`SEED [Taxonomies]: Validating taxonomy seed data '${file}'...`);
-  validateAll(taxonomies);
+        // Load requested taxonomy seed file
+        const seedPath = `./data/${file}`;
+        const taxonomies = require(seedPath);
 
-  // Seed according to mode
-  if (mode === "reset") { // reset mode
-    // Delete all existing docs
-    console.log("SEED [Taxonomies]: Reset mode: deleting ALL existing taxonomy docs...");
-    await Taxonomy.deleteMany({});
+        // Run hierarchy validation helpers
+        validateAll(taxonomies);
 
-    // Insert seed data
-    console.log("SEED [Taxonomies]: Inserting taxonomy seed data...");
-    const inserted = await Taxonomy.insertMany(taxonomies, { ordered: true });
+        // Record validated docs
+        const validatedData = [];
 
-    // Success log
-    console.log(`SEED [Taxonomies]: Successfully seeded ${inserted.length} taxonomy docs (:`);
+        console.log('SEED [Taxonomies]: Validating seed data...');
 
-  } else if (mode === "upsert") { // upsert mode
-    // Upsert each taxonomy by langSlug + level
-    console.log("SEED [Taxonomies]: Upsert mode: updating/inserting taxonomy docs by (langSlug + level)...");
-    let count = 0;
+        // Iterate through each taxonomy with the model schema
+        for (const data of taxonomies) {
 
-    // for each taxonomy in the seed data
-    for (const taxonomy of taxonomies) {
-      // normalize keys
-      const langSlug = normalizeString(taxonomy.langSlug);
-      const level = normalizeString(taxonomy.level);
+            // Create instance of 'new' taxonomy doc
+            const taxonomy = new Taxonomy(data);
 
-      // upsert data by langSlug + level
-      await Taxonomy.findOneAndUpdate(
-        { langSlug, level },
-        { ...taxonomy, langSlug, level },
-        { upsert: true, new: true, runValidators: true }
-      );
+            // Call model validator
+            await taxonomy.validate();
 
-      count++;
+            // Doc -> JS object
+            const seedData = taxonomy.toObject();
+
+            // Remove DB generated fields
+            delete seedData._id;
+            delete seedData.__v;
+
+            // Push to array
+            validatedData.push(seedData);
+
+            console.log(
+                `Validated taxonomy: ${seedData.langSlug}/${seedData.level}`
+            );
+        }
+
+        // Test mode: exit before DB connection
+        if (testRun) {
+            console.log(
+                `TEST RUN: ${validatedData.length} taxonomies validated successfully.`
+            );
+
+            return;
+        }
+
+        // Start DB connection
+        console.log("SEED [Taxonomies]: Connecting to DB...")
+
+        await dbConnect();
+
+        // Initialize counters
+        let inserted = 0;
+        let skipped = 0;
+
+        // Iterate through validated taxonomies
+        for (const data of validatedData) {
+            
+            const result = await Taxonomy.updateOne(
+                // Check whether same `langSlug` and `level` pair exists
+                {
+                    langSlug: data.langSlug,
+                    level: data.level
+                },
+
+                // Insert if none exists
+                {
+                    $setOnInsert: data
+                },
+
+                {
+                    upsert: true,
+                    runValidators: true
+                }
+            );
+
+            if (result.upsertedCount > 0) {
+                inserted++;
+            } else {
+                skipped++;
+            }
+        }
+
+        console.log("========================================");
+        console.log(`Inserted: ${inserted} document(s).`);
+        console.log(`Skipped: ${skipped} existing document(s).`);
+        console.log("========================================");
+
+        console.log("SEED [Taxonomies]: Closing DB connection...");
+
+    } finally {
+
+        // Close DB connection
+        await mongoose.connection.close();
+
     }
-
-    console.log(`SEED [Taxonomies]: Successfully upserted ${count} taxonomy docs (:`);
-  } else {
-    exitSeedFnc(`SEED [Taxonomies]: Unknown seed mode '${mode}'. Use 'reset' or 'upsert'.`);
-  }
-
-  console.log("SEED [Taxonomies]: Closing DB connection...");
-  await mongoose.connection.close();
-  process.exit(0);
 }
-//------------------------------------------------------------------
-const modeArg = process.argv.find((mode) => mode.startsWith('--mode='));
-const fileArg = process.argv.find((file) => file.startsWith('--file='));
+//------------------------------------------------- [MAIN] seedTaxonomies() -> END
 
-const mode = modeArg ? modeArg.split("=")[1] : "reset";
+//================================================================================
+//--------------------------------------------------------------------- [CMD ARGS]
+const modeArg = process.argv.find(
+    (mode) => mode.startsWith('--mode=')
+);
+const fileArg = process.argv.find(
+    (file) => file.startsWith('--file=')
+);
+
+const mode = modeArg ? modeArg.split("=")[1] : "upsert";
 const file = fileArg ? fileArg.split("=")[1] : "0-taxonomies-beginner";
 
-//------------------------------------------------------------ EXECUTE SEED
-seedTaxonomies({ mode, file }).catch((err) => {
-  console.error("SEED [Taxonomies]: Failed during seeding:", err);
-  process.exit(1);
+//======================================================================================
+//----------------------------------------------------------------------- [EXECUTE SEED]
+seedTaxonomies(
+    { mode, file }
+).catch((err) => {
+  console.error(
+    "SEED [Taxonomies] failed:", 
+    err.message
+  );
+
+  // Exit process with failure
+  process.exitCode = 1;
 });
+
+//======================================================================================
+//------------------------------------------------------------------------------ [NOTES]
+/** NOTES:  
+----------------------------------------------------------------------------**/
 //===========================================================================
 
 //-----------------------------
