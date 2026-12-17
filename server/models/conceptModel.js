@@ -94,24 +94,24 @@ const syntaxSchema = new Schema({
 //===================================================== ELEMENTS
 const elementSchema = new Schema({
 
-    //------------------------------------------- : eSlug
-    eSlug: { 
+    //------------------------------------------- : elementSlug
+    elementSlug: { 
         type: String, 
         lowercase: true, 
         trim: true, 
         required: true 
     },
 
-    //------------------------------------------- : eTitle
-    eTitle: { 
+    //------------------------------------------- : title
+    title: { 
         type: String, 
         trim: true, 
         maxLength: 80, 
         default: "" 
     },
 
-    //------------------------------------------- : eOrder
-    eOrder: { 
+    //------------------------------------------- : order
+    order: { 
         type: Number, 
         default: 0 
     },
@@ -193,31 +193,31 @@ const conceptSchema = new Schema({
         required: true 
     },
 
-    //------------------------------------------------------ : mSlug
-    mSlug: { 
+    //------------------------------------------------------ : moduleSlug
+    moduleSlug: { 
         type: String, 
         lowercase: true, 
         trim: true, 
         required: true
     },
 
-    //------------------------------------------------------ : mTitle
-    mTitle: { 
+    //------------------------------------------------------ : moduleTitle
+    moduleTitle: { 
         type: String, 
         trim: true, 
         maxLength: 80, 
         default: "" 
     },
 
-    //------------------------------------------------------ : mOrder
-    mOrder: { 
+    //------------------------------------------------------ : moduleOrder
+    moduleOrder: { 
         type: Number, 
         default: 0 
 
     },
 
-    //------------------------------------------------------ : cSlug
-    cSlug: { 
+    //------------------------------------------------------ : componentSlug
+    componentSlug: { 
         type: String, 
         lowercase: true, 
         trim: true, 
@@ -225,8 +225,8 @@ const conceptSchema = new Schema({
 
     },
 
-    //------------------------------------------------------ : cTitle
-    cTitle: { 
+    //------------------------------------------------------ : componentTitle
+    componentTitle: { 
         type: String, 
         trim: true, 
         maxLength: 80, 
@@ -234,8 +234,8 @@ const conceptSchema = new Schema({
 
     },
 
-    //------------------------------------------------------ : cOrder
-    cOrder: { 
+    //------------------------------------------------------ : componentOrder
+    componentOrder: { 
         type: Number,
         default: 0 
 
@@ -285,7 +285,7 @@ conceptSchema.pre("validate", function () {
 
     // Extract slugs from each element
     const slugs = (this.elements || [])
-        .map(ele => ele.eSlug);
+        .map(ele => ele.elementSlug);
 
     // Remove duplicate slugs; different lengths denotes a duplicate
     if (slugs.length !== new Set(slugs).size) {
@@ -293,7 +293,7 @@ conceptSchema.pre("validate", function () {
         // Set elements field as invalid; mongoose will reject invalid doc
         this.invalidate(
             "elements",
-            "elements[].eSlug values must be unique within a concept!"
+            "elements[].elementSlug values must be unique within a concept!"
         );
     }
 });
@@ -307,8 +307,8 @@ conceptSchema.index(
     { 
         langSlug: 1, 
         level: 1, 
-        mSlug: 1, 
-        cSlug: 1 
+        moduleSlug: 1, 
+        componentSlug: 1 
     },
     { unique: true }
 );
@@ -317,7 +317,7 @@ conceptSchema.index(
     { 
         langSlug: 1, 
         level: 1, 
-        mSlug: 1 
+        moduleSlug: 1 
     }
 );
 

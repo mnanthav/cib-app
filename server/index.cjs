@@ -35,7 +35,7 @@ const dbConnect = require('./config/db')
 //------------------------------------------------ Model routes
 const langRoutes = require('./routes/languages.cjs');
 const taxonomyRoutes = require('./routes/taxonomies.cjs');
-const conceptRoutes = require('./routes/concepts.cjs');
+const conceptRoutes = require('./routes/conceptsV2.cjs');
 const translationRoutes  = require('./routes/translations.cjs');
 
 
