@@ -48,9 +48,68 @@ async function translateCode(
 }
 //----------------------------------- translateCode() -> END
 
+//================================================================================
+//--------------------------------------------------------------------- [CONCEPTS]
+
+/**---------------------------------------------------- getAllModules():
+ *  Fetches all current programming concept modules.
+ *  
+ *  Each module holds a group of concepts
+ *  - Used for organizing and filtering data
+----------------------------------------------------**/
+async function getAllModules() {
+
+    // Request all modules from API endpoint
+    const response = await api.get('/concepts/modules');
+
+    // Return modules data array
+    return response.data.data;
+}
+//----------------------------------- getAllModules() -> END
+
+/**---------------------------------------------------- getAllConcepts():
+ *  Fetches ALL created programming concepts.
+ * 
+ *  Filters (optional):
+ *  - moduleSlug: gather concepts of a specific module
+ *  - level: gather concepts by (difficulty) level
+----------------------------------------------------**/
+async function getAllConcepts(filters = {}) {
+
+    // Note: axios converts filters object -> URL query params
+    const response = await api.get('/concepts/list', {
+        params: filters
+    });
+
+    return response.data.data;
+}
+//----------------------------------- getAllConcepts() -> END
+
+/**---------------------------------------------------- getConcept():
+ *  Fetches ONE programming concept by slug.
+----------------------------------------------------**/
+async function getConcept(slug) {
+
+    // Encode slug -> URL-friendly
+    const encodedSlug = encodeURIComponent(slug);
+
+    const response = await api.get(
+        `/concepts/slug/${encodedSlug}`
+    );
+
+    return response.data.data;
+}
+//----------------------------------- getConcept() -> END
+
 //======================================================================================
 //----------------------------------------------------------------------------- [EXPORT]
-export { translateCode };
+export { 
+    translateCode,
+    getAllModules,
+    getAllConcepts,
+    getConcept
+};
+
 export default api;
 
 //======================================================================================
