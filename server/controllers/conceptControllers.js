@@ -22,12 +22,12 @@
   Concept doc shape:
     {
         langSlug, level, 
-        mSlug, mTitle, mOrder,
-        cSlug, cTitle, cOrder,
+        moduleSlug, moduleTitle, moduleOrder,
+        componentSlug, componentTitle, componentOrder,
         summary, status,
         tags: [{ name }],
         elements: [{
-            eSlug, eTitle, eOrder, 
+            elementSlug, title, order, 
             defn, [pseudocode], [pitfalls], notes, status,
             tags: [{ name }],
             syntax: [{
@@ -68,9 +68,9 @@ const formatSyntax = (syntaxArr) => (
 const formatElements = (elementArr) => (
     Array.isArray(elementArr)
         ? elementArr.map((e) => ({
-            eSlug: formatString(e.eleSlug),
-            eTitle: e.title || "",
-            eOrder: formatNumber(e.eOrder, 0),
+            elementSlug: formatString(e.elementSlug),
+            title: e.title || "",
+            order: formatNumber(e.order, 0),
             defn: e.defn || "",
             pseudocode: formatStrArray(e.pseudocode),
             pitfalls: formatStrArray(e.pitfalls),
@@ -96,12 +96,12 @@ const createConcept = async (req, res) => {
         const concept = {
             langSlug: formatString(data.langSlug),
             level: formatString(data.level),
-            mSlug: formatString(data.mSlug),
-            mTitle: data.mTitle || "",
-            mOrder: formatNumber(data.mOrder, 0),
-            cSlug: formatString(data.cSlug),
-            cTitle: data.cTitle || "",
-            cOrder: formatNumber(data.cOrder, 0),
+            moduleSlug: formatString(data.moduleSlug),
+            moduleTitle: data.moduleTitle || "",
+            moduleOrder: formatNumber(data.moduleOrder, 0),
+            componentSlug: formatString(data.componentSlug),
+            componentTitle: data.componentTitle || "",
+            componentOrder: formatNumber(data.componentOrder, 0),
             summary: data.summary || "",
             status: formatString(data.status, "0"),
             tags: formatTags(data.tags),
@@ -111,7 +111,7 @@ const createConcept = async (req, res) => {
         // Create and save new concept doc
         const newConcept = await Concept.create(concept);
         return handleSuccess(
-            res, 201, `Concept '${newConcept.cSlug}' created successfully (:`, 
+            res, 201, `Concept '${newConcept.componentSlug}' created successfully (:`, 
             newConcept
         );
     }
@@ -141,29 +141,29 @@ const getAllConcepts = async (req, res) => {
 };
 /*----------------------------------------------------------- 
     GET ONE concept by slugs (keys)
-    GET => '/api/concept/:langSlug/:level/:mSlug/:cSlug'
+    GET => '/api/concept/:langSlug/:level/:moduleSlug/:componentSlug'
 -----------------------------------------------------------*/
 const getConcept = async (req, res) => {
     // Normalize params
     const langSlug = formatString(req.params.langSlug);
     const level = formatString(req.params.level);
-    const mSlug = formatString(req.params.mSlug);
-    const cSlug = formatString(req.params.cSlug);
+    const moduleSlug = formatString(req.params.moduleSlug);
+    const componentSlug = formatString(req.params.componentSlug);
 
     try {
         // Find concept
         const isConcept = await Concept.findOne(
-            { langSlug, level, mSlug, cSlug }
+            { langSlug, level, moduleSlug, componentSlug }
         );
         if (!isConcept) { // If not found => error
             return handleNotFound( 
-                res, `Concept '${langSlug}/${level}/${mSlug}/${cSlug}' not found.`
+                res, `Concept '${langSlug}/${level}/${moduleSlug}/${componentSlug}' not found.`
             );
         }
 
         // Success response => return data
         return handleSuccess(
-            res, 200, `Concept '${cSlug}' retrieved successfully (:`, 
+            res, 200, `Concept '${componentSlug}' retrieved successfully (:`, 
             isConcept
         );
     } 
@@ -174,14 +174,14 @@ const getConcept = async (req, res) => {
 };
 /*----------------------------------------------------------- 
     UPDATE ONE concept by keys (slugs)
-    PUT => '/api/concept/:langSlug/:level/:mSlug/:cSlug'
+    PUT => '/api/concept/:langSlug/:level/:moduleSlug/:componentSlug'
 -----------------------------------------------------------*/
 const updateConcept = async (req, res) => {
     // Normalize params
     const langSlug = formatString(req.params.langSlug);
     const level = formatString(req.params.level);
-    const mSlug = formatString(req.params.mSlug);
-    const cSlug = formatString(req.params.cSlug);
+    const moduleSlug = formatString(req.params.moduleSlug);
+    const componentSlug = formatString(req.params.componentSlug);
 
     // retrieve updated data from request body
     const update = req.body || {};
@@ -189,11 +189,11 @@ const updateConcept = async (req, res) => {
     try {
         // Find concept with params
         const isConcept = await Concept.findOne(
-            { langSlug, level, mSlug, cSlug }
+            { langSlug, level, moduleSlug, componentSlug }
         );
         if (!isConcept) { // If not found => error
             return handleNotFound(
-                res, `Concept '${langSlug}/${level}/${mSlug}/${cSlug}' not found.`
+                res, `Concept '${langSlug}/${level}/${moduleSlug}/${componentSlug}' not found.`
             );
         }
 
@@ -202,14 +202,14 @@ const updateConcept = async (req, res) => {
         if (update.level) isConcept.level = formatString(update.level);
 
             // module updates
-        if (update.mSlug)  isConcept.mSlug = formatString(update.mSlug);
-        if (update.mTitle !== undefined) isConcept.mTitle = update.mTitle || "";
-        if (update.mOrder !== undefined) isConcept.mOrder = formatNumber(update.mOrder, 0);
+        if (update.moduleSlug)  isConcept.moduleSlug = formatString(update.moduleSlug);
+        if (update.moduleTitle !== undefined) isConcept.moduleTitle = update.moduleTitle || "";
+        if (update.moduleOrder !== undefined) isConcept.moduleOrder = formatNumber(update.moduleOrder, 0);
 
             // component updates
-        if (update.cSlug)  isConcept.cSlug = formatString(update.cSlug);
-        if (update.cTitle !== undefined) isConcept.cTitle = update.cTitle || "";
-        if (update.cOrder !== undefined) isConcept.cOrder = formatNumber(update.cOrder, 0);
+        if (update.componentSlug)  isConcept.componentSlug = formatString(update.componentSlug);
+        if (update.componentTitle !== undefined) isConcept.componentTitle = update.componentTitle || "";
+        if (update.componentOrder !== undefined) isConcept.componentOrder = formatNumber(update.componentOrder, 0);
 
         if (update.summary !== undefined) isConcept.summary = update.summary || "";
         if (update.status) isConcept.status = formatString(update.status, "0");
@@ -221,7 +221,7 @@ const updateConcept = async (req, res) => {
         // Update and save concept doc
         const savedConcept = await isConcept.save();
         return handleSuccess( // Success response => return data
-            res, 200, `Concept '${cSlug}' updated successfully (:`, 
+            res, 200, `Concept '${componentSlug}' updated successfully (:`, 
             savedConcept
         );
     } 
@@ -232,14 +232,14 @@ const updateConcept = async (req, res) => {
 };
 /*----------------------------------------------------------- 
     DELETE ONE concept by keys (slugs)
-    DELETE => '/api/concept/:langSlug/:level/:mSlug/:cSlug'
+    DELETE => '/api/concept/:langSlug/:level/:moduleSlug/:componentSlug'
 -----------------------------------------------------------*/
 const deleteConcept = async (req, res) => {
     // Normalize params
     const langSlug = formatString(req.params.langSlug);
     const level = formatString(req.params.level);
-    const mSlug = formatString(req.params.mSlug);
-    const cSlug = formatString(req.params.cSlug);
+    const moduleSlug = formatString(req.params.moduleSlug);
+    const componentSlug = formatString(req.params.componentSlug);
 
     try {
         // Find and delete concept doc
@@ -248,12 +248,12 @@ const deleteConcept = async (req, res) => {
         );
         if (!deletedConcept) { // If not found => error
             return handleNotFound(
-                res, `Concept '${langSlug}/${level}/${mSlug}/${cSlug}' not found.`
+                res, `Concept '${langSlug}/${level}/${moduleSlug}/${componentSlug}' not found.`
             );
         }
 
         return handleSuccess( // Success response => return data
-            res, 200, `Concept '${cSlug}' deleted successfully (:`, 
+            res, 200, `Concept '${componentSlug}' deleted successfully (:`, 
             deletedConcept
         );
     } 
@@ -266,7 +266,7 @@ const deleteConcept = async (req, res) => {
 /*----------------------------------------------------------- 
     GET ALL modules for a language+level
     GET => '/api/concept/:langSlug/:level/module/list'
-    Returns: [{ mSlug, mTitle, mOrder }]
+    Returns: [{ moduleSlug, moduleTitle, moduleOrder }]
 -----------------------------------------------------------*/
 const getModulesByLangLevel = async (req, res) => {
     // Normalize params
@@ -279,14 +279,14 @@ const getModulesByLangLevel = async (req, res) => {
             { $match: { langSlug, level } },
             {
                 $group: {
-                    _id: "$mSlug",
-                    mSlug: { $first: "$mSlug" },
-                    mTitle: { $first: "$mTitle" },
-                    mOrder: { $first: "$mOrder" },
+                    _id: "$moduleSlug",
+                    moduleSlug: { $first: "$moduleSlug" },
+                    moduleTitle: { $first: "$moduleTitle" },
+                    moduleOrder: { $first: "$moduleOrder" },
                 },
             },
-            { $sort: { mOrder: 1, mSlug: 1 } },
-            { $project: { _id: 0, mSlug: 1, mTitle: 1, mOrder: 1 } },
+            { $sort: { moduleOrder: 1, moduleSlug: 1 } },
+            { $project: { _id: 0, moduleSlug: 1, moduleTitle: 1, moduleOrder: 1 } },
         ]);
         if (!modules.length) { // If not found => error
             return handleNotFound(
@@ -306,49 +306,49 @@ const getModulesByLangLevel = async (req, res) => {
 };
 /*----------------------------------------------------------- 
     GET ALL concepts in a module (component list)
-    GET => '/api/concept/:langSlug/:level/module/:mSlug/component/list'
-    Returns: [{ cSlug, cTitle, cOrder, summary, status, tags, elementSlugs[] }]
+    GET => '/api/concept/:langSlug/:level/module/:moduleSlug/component/list'
+    Returns: [{ componentSlug, componentTitle, componentOrder, summary, status, tags, elementSlugs[] }]
 -----------------------------------------------------------*/
 const getConceptsFromModule = async (req, res) => {
     // Normalize params
     const langSlug = formatString(req.params.langSlug);
     const level = formatString(req.params.level);
-    const mSlug = formatString(req.params.mSlug);
+    const moduleSlug = formatString(req.params.moduleSlug);
 
     try {
         // Find module
         const module = await Concept.find(
-            { langSlug, level, mSlug },
+            { langSlug, level, moduleSlug },
             {
                 _id: 0,
-                cSlug: 1,
-                cTitle: 1,
-                cOrder: 1,
+                componentSlug: 1,
+                componentTitle: 1,
+                componentOrder: 1,
                 summary: 1,
                 status: 1,
                 tags: 1,
-                "elements.eSlug": 1,
+                "elements.elementSlug": 1,
             }
-        ).sort({ cOrder: 1, cSlug: 1 }).lean();
+        ).sort({ componentOrder: 1, componentSlug: 1 }).lean();
         if (!module.length) { // If not found => error
             return handleNotFound(
-                res, `Module '${langSlug}/${level}/${mSlug}' not found.`
+                res, `Module '${langSlug}/${level}/${moduleSlug}' not found.`
             );
         }
 
         // map module -> get components
         const components = module.map((comp) => ({
-            cSlug: comp.cSlug,
-            cTitle: comp.cTitle,
-            cOrder: comp.cOrder,
+            componentSlug: comp.componentSlug,
+            componentTitle: comp.componentTitle,
+            componentOrder: comp.componentOrder,
             summary: comp.summary,
             status: comp.status,
             tags: comp.tags,
-            elementSlugs: (comp.elements || []).map((ele) => ele.eSlug),
+            elementSlugs: (comp.elements || []).map((ele) => ele.elementSlug),
         }));
 
         return handleSuccess( // Success response => return data
-            res, 200, `Concept summaries for module '${mSlug}' retrieved successfully (:`, 
+            res, 200, `Concept summaries for module '${moduleSlug}' retrieved successfully (:`, 
             components
         );
     } 
@@ -359,28 +359,28 @@ const getConceptsFromModule = async (req, res) => {
 };
 /*----------------------------------------------------------- 
     GET ONE concept by 'component'
-    GET => '/api/concept/:langSlug/:level/module/:mSlug/component/:cSlug'
+    GET => '/api/concept/:langSlug/:level/module/:moduleSlug/component/:componentSlug'
 -----------------------------------------------------------*/
 const getConceptByComponent = async (req, res) => {
     // Normalize params
     const langSlug = formatString(req.params.langSlug);
     const level = formatString(req.params.level);
-    const mSlug = formatString(req.params.mSlug);
-    const cSlug = formatString(req.params.cSlug);
+    const moduleSlug = formatString(req.params.moduleSlug);
+    const componentSlug = formatString(req.params.componentSlug);
     
     try {
         // Find concept
         const isConcept = await Concept.findOne(
-            { langSlug, level, mSlug, cSlug }
+            { langSlug, level, moduleSlug, componentSlug }
         );
         if (!isConcept) { // If not found => error
             return handleNotFound(
-                res, `Concept '${langSlug}/${level}/${mSlug}/${cSlug}' not found.`,
+                res, `Concept '${langSlug}/${level}/${moduleSlug}/${componentSlug}' not found.`,
             );
         }
 
         return handleSuccess(
-            res, 200, `Concept '${cSlug}' retrieved successfully (:`,
+            res, 200, `Concept '${componentSlug}' retrieved successfully (:`,
             isConcept
         );
     } 
@@ -402,7 +402,7 @@ const getConceptsByLangLevel = async (req, res) => {
         // Find concepts
         const concepts = await Concept
             .find({ langSlug, level })
-            .sort({ mOrder: 1, cOrder: 1, mSlug: 1, cSlug: 1 });
+            .sort({ moduleOrder: 1, componentOrder: 1, moduleSlug: 1, componentSlug: 1 });
         if (!concepts.length) { // If not found => error
             return handleNotFound(
                 res, `No concepts found for '${langSlug}/${level}'.`,
