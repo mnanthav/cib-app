@@ -83,17 +83,24 @@ const seedLanguages = async () => {
 
         await dbConnect();
 
+        // Count inserted and skipped docs
         let inserted = 0;
         let skipped = 0;
 
+        // Iterate through validated languages
         for (const data of validatedData) {
 
             const result = await Language.updateOne(
+                
                 // Check whether slug already exists in DB
-                { slug: data.slug },
+                { 
+                    slug: data.slug 
+                },
 
                 // Insert data if the doc doesnt exist
-                { $setOnInsert: data },
+                { 
+                    $setOnInsert: data 
+                },
 
                 {
                     upsert: true,
@@ -113,8 +120,6 @@ const seedLanguages = async () => {
         console.log(`Skipped: ${skipped} existing document(s).`);
         console.log("========================================");
 
-        console.log("SEED [Languages]: Closing DB connection...");
-        
     } catch (err) {
         console.error("SEED [Languages] failed:", err.message);
 
@@ -124,6 +129,7 @@ const seedLanguages = async () => {
     } finally {
 
         // Close DB connection
+        console.log("SEED [Languages]: Closing DB connection...");
         await mongoose.connection.close();
     }
 };
