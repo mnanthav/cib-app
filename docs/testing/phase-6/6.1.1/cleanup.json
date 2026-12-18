@@ -1,9 +1,0 @@
-{
-  "utc": "2026-12-18T08:31:01.9710285Z",
-  "frontend_process_id": 42912,
-  "frontend_status": "stopped",
-  "backend_process_id": 32292,
-  "backend_status": "stopped",
-  "remaining_test_port_listeners": 0,
-  "application_source_modified": false
-}

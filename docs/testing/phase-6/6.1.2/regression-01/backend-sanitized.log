@@ -1,6 +1,0 @@
-2026-12-18T10:00:29.980193+00:00 Started server; pid=14016
-Server running at http://localhost:5514
-POST /api/translate
-POST /api/translate 502 50.764 ms - 67
-Database connection failed (details omitted).
-Child exited: 1
