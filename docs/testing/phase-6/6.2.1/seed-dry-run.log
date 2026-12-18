@@ -1,0 +1,30 @@
+
+> server@1.0.0 seed:concepts:v2
+> node ./seeds/concepts-v2-seed.js --dry-run
+
+SEED [Concepts V2]: Validating seed data...
+Validated concept: hello-world
+Validated concept: variables
+Validated concept: data-types
+Validated concept: constants
+Validated concept: operators
+Validated concept: if-else
+Validated concept: switch-match
+Validated concept: for-loops
+Validated concept: while-loops
+Validated concept: break-continue
+Validated concept: arrays-lists
+Validated concept: strings
+Validated concept: maps-dictionaries
+Validated concept: sets
+Validated concept: accessing-elements
+Validated concept: functions
+Validated concept: parameters
+Validated concept: return-values
+Validated concept: classes
+Validated concept: constructors
+========================================
+Validated concepts: 20
+Validated elements: 80
+========================================
+TEST RUN: Concept validation successful! (:

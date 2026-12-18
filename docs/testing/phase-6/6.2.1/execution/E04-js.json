@@ -1,0 +1,40 @@
+{
+  "test_id": "E04-js",
+  "module": "fundamentals",
+  "concept_slug": "constants",
+  "language": "js",
+  "original_codeInput": "const MAX_SCORE = 100;\nconsole.log(MAX_SCORE);",
+  "stored_codeOutput": "100",
+  "source_sha256": "d972ac93a75dfb934458333c38261428b4d4b756575d420d23f719155f4091ea",
+  "utc": "2026-12-18T11:34:03.718611+00:00",
+  "reviewed_before_execution": true,
+  "safety_review": "Read all 80 source fixtures before batch: declarations, bounded loops, standard collections, methods/classes and console output only. No file/network/process/dynamic execution or credentials.",
+  "standalone": true,
+  "wrapper": null,
+  "runtime_versions": {
+    "node": {
+      "command": [
+        "node.exe",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "v22.24.0\n",
+      "stderr": ""
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "node.exe",
+        "program.js"
+      ],
+      "exit_code": 0,
+      "stdout": "100\n",
+      "stderr": ""
+    }
+  ],
+  "execution_status": "PASS",
+  "actual_stdout": "100\n",
+  "output_status": "PASS",
+  "normalization": "CRLF/CR to LF; remove terminal LF characters only. Preserve spaces and internal blank lines; no unordered-output exceptions needed (sets print size only)."
+}

@@ -1,0 +1,60 @@
+{
+  "test_id": "E06-java",
+  "module": "control-flow",
+  "concept_slug": "if-else",
+  "language": "java",
+  "original_codeInput": "public class Main {\n    public static void main(String[] args) {\n        int age = 20;\n        if (age >= 18) {\n            System.out.println(\"Adult\");\n        } else {\n            System.out.println(\"Minor\");\n        }\n    }\n}",
+  "stored_codeOutput": "Adult",
+  "source_sha256": "aba406d0637de3c08c0f6550c69bde645d86c4a839a8f7a7a67e7cd81d1db22b",
+  "utc": "2026-12-18T11:34:06.640744+00:00",
+  "reviewed_before_execution": true,
+  "safety_review": "Read all 80 source fixtures before batch: declarations, bounded loops, standard collections, methods/classes and console output only. No file/network/process/dynamic execution or credentials.",
+  "standalone": true,
+  "wrapper": null,
+  "runtime_versions": {
+    "java": {
+      "command": [
+        "java.EXE",
+        "-version"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "java version \"15.0.1\" 2020-10-20\nJava(TM) SE Runtime Environment (build 15.0.1+9-18)\nJava HotSpot(TM) 64-Bit Server VM (build 15.0.1+9-18, mixed mode, sharing)\n"
+    },
+    "javac": {
+      "command": [
+        "javac.EXE",
+        "-version"
+      ],
+      "exit_code": 0,
+      "stdout": "javac 15.0.1\n",
+      "stderr": ""
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "javac.EXE",
+        "Main.java"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "java.EXE",
+        "-cp",
+        ".",
+        "Main"
+      ],
+      "exit_code": 0,
+      "stdout": "Adult\n",
+      "stderr": ""
+    }
+  ],
+  "execution_status": "PASS",
+  "actual_stdout": "Adult\n",
+  "output_status": "PASS",
+  "normalization": "CRLF/CR to LF; remove terminal LF characters only. Preserve spaces and internal blank lines; no unordered-output exceptions needed (sets print size only)."
+}

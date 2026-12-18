@@ -1,0 +1,64 @@
+{
+  "message": "Concept retrieved successfully (:",
+  "data": {
+    "_id": "6b235b4344fedc9732b0f4f8",
+    "slug": "sets",
+    "__v": 0,
+    "description": "Ever need to remove duplicates from a collection? Sets are perfect for storing values when we only care about having one of each!",
+    "elements": [
+      {
+        "langSlug": "cpp",
+        "slug": "capstone-final",
+        "title": "",
+        "order": 0,
+        "definition": "",
+        "codeInput": "#include <iostream>\n#include <set>\n\nint main() {\n    std::set<int> numbers = {1, 2, 2, 3};\n    std::cout << numbers.size();\n    return 0;\n}",
+        "codeOutput": "3",
+        "codeExplanation": "We tried putting four numbers into our set, but 2 appears twice! Since sets only store unique values, we end up with three elements.",
+        "notes": [],
+        "tags": []
+      },
+      {
+        "langSlug": "js",
+        "slug": "capstone-final",
+        "title": "",
+        "order": 0,
+        "definition": "",
+        "codeInput": "const numbers = new Set([1, 2, 2, 3]);\nconsole.log(numbers.size);",
+        "codeOutput": "3",
+        "codeExplanation": "We can give JS an array when creating a new Set, and it'll take care of the duplicates for us. Pretty convenient, huh?",
+        "notes": [],
+        "tags": []
+      },
+      {
+        "langSlug": "py",
+        "slug": "capstone-final",
+        "title": "",
+        "order": 0,
+        "definition": "",
+        "codeInput": "numbers = {1, 2, 2, 3}\nprint(len(numbers))",
+        "codeOutput": "3",
+        "codeExplanation": "Python uses curly braces here to create a set. Even though we included 2 twice, it only gets stored once!",
+        "notes": [],
+        "tags": []
+      },
+      {
+        "langSlug": "java",
+        "slug": "capstone-final",
+        "title": "",
+        "order": 0,
+        "definition": "",
+        "codeInput": "import java.util.HashSet;\n\npublic class Main {\n    public static void main(String[] args) {\n        HashSet<Integer> numbers = new HashSet<>();\n        numbers.add(1);\n        numbers.add(2);\n        numbers.add(2);\n        numbers.add(3);\n        System.out.println(numbers.size());\n    }\n}",
+        "codeOutput": "3",
+        "codeExplanation": "Java's HashSet ignores duplicate elements. Adding 2 a second time doesn't increase the size of our set.",
+        "notes": [],
+        "tags": []
+      }
+    ],
+    "level": "beginner",
+    "moduleSlug": "data-structures",
+    "order": 4,
+    "tags": [],
+    "title": "Sets"
+  }
+}

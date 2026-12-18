@@ -1,0 +1,181 @@
+{
+  "alerts": [],
+  "heading": "Compare Languages",
+  "sections": [
+    {
+      "concepts": [
+        {
+          "cards": [
+            {
+              "code": [
+                "#include <iostream>\n\nint main() {\n    std::cout << \"Hello World\" << std::endl;\n    return 0;\n}",
+                "Hello World"
+              ],
+              "explanation": "C++ uses std::cout to display something to the console. Think of << as sending whatever's on its right over to the console!",
+              "language": "C++",
+              "notes": [
+                "Don't forget to include the iostream header!",
+                "std::endl moves us onto the next line."
+              ],
+              "preStyle": [
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                },
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                }
+              ]
+            },
+            {
+              "code": [
+                "print(\"Hello World\")",
+                "Hello World"
+              ],
+              "explanation": "A single line of code?! Yep! Just use print() and put whatever you want to display inside the parentheses (':",
+              "language": "Python",
+              "notes": [],
+              "preStyle": [
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                },
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                }
+              ]
+            }
+          ],
+          "description": "Ah yes, Hello World! The beginning of every programmer's journey (-: Let's get our program to say something back to us!",
+          "title": "Hello World"
+        }
+      ],
+      "title": "Fundamentals"
+    }
+  ],
+  "selects": [
+    {
+      "id": "primaryLanguage",
+      "options": [
+        {
+          "disabled": false,
+          "label": "C++",
+          "value": "cpp"
+        },
+        {
+          "disabled": false,
+          "label": "Java",
+          "value": "java"
+        },
+        {
+          "disabled": false,
+          "label": "JavaScript",
+          "value": "js"
+        },
+        {
+          "disabled": true,
+          "label": "Python",
+          "value": "py"
+        }
+      ],
+      "value": "cpp"
+    },
+    {
+      "id": "secondLanguage",
+      "options": [
+        {
+          "disabled": true,
+          "label": "C++",
+          "value": "cpp"
+        },
+        {
+          "disabled": false,
+          "label": "Java",
+          "value": "java"
+        },
+        {
+          "disabled": false,
+          "label": "JavaScript",
+          "value": "js"
+        },
+        {
+          "disabled": false,
+          "label": "Python",
+          "value": "py"
+        }
+      ],
+      "value": "py"
+    },
+    {
+      "id": "selectedModule",
+      "options": [
+        {
+          "disabled": false,
+          "label": "All modules",
+          "value": "all"
+        },
+        {
+          "disabled": false,
+          "label": "Fundamentals",
+          "value": "fundamentals"
+        },
+        {
+          "disabled": false,
+          "label": "Control Flow",
+          "value": "control-flow"
+        },
+        {
+          "disabled": false,
+          "label": "Data Structures",
+          "value": "data-structures"
+        },
+        {
+          "disabled": false,
+          "label": "Functions & OOP",
+          "value": "functions-oop"
+        }
+      ],
+      "value": "fundamentals"
+    },
+    {
+      "id": "selectedConcept",
+      "options": [
+        {
+          "disabled": false,
+          "label": "All Concepts",
+          "value": "all"
+        },
+        {
+          "disabled": false,
+          "label": "Hello World",
+          "value": "hello-world"
+        },
+        {
+          "disabled": false,
+          "label": "Variables",
+          "value": "variables"
+        },
+        {
+          "disabled": false,
+          "label": "Data Types",
+          "value": "data-types"
+        },
+        {
+          "disabled": false,
+          "label": "Constants",
+          "value": "constants"
+        },
+        {
+          "disabled": false,
+          "label": "Operators",
+          "value": "operators"
+        }
+      ],
+      "value": "hello-world"
+    }
+  ],
+  "url": "http://localhost:3000/compare",
+  "utc": "2026-12-18T11:37:31.890Z"
+}

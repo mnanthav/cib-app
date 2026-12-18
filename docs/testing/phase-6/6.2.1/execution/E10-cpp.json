@@ -1,0 +1,51 @@
+{
+  "test_id": "E10-cpp",
+  "module": "control-flow",
+  "concept_slug": "break-continue",
+  "language": "cpp",
+  "original_codeInput": "#include <iostream>\n\nint main() {\n    for (int i = 1; i <= 5; i++) {\n        if (i == 2) continue;\n        if (i == 4) break;\n        std::cout << i << std::endl;\n    }\n    return 0;\n}",
+  "stored_codeOutput": "1\n3",
+  "source_sha256": "81694ed42b331c545581b3842492d5a4a70416be6a82fdc4e38bc3b660402243",
+  "utc": "2026-12-18T11:34:12.068696+00:00",
+  "reviewed_before_execution": true,
+  "safety_review": "Read all 80 source fixtures before batch: declarations, bounded loops, standard collections, methods/classes and console output only. No file/network/process/dynamic execution or credentials.",
+  "standalone": true,
+  "wrapper": null,
+  "runtime_versions": {
+    "g++": {
+      "command": [
+        "g++.EXE",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "g++.exe (MinGW.org GCC Build-2) 9.2.0\nCopyright (C) 2019 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "stderr": ""
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "g++.EXE",
+        "-std=c++17",
+        "program.cpp",
+        "-o",
+        "program.exe"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "program.exe"
+      ],
+      "exit_code": 0,
+      "stdout": "1\n3\n",
+      "stderr": ""
+    }
+  ],
+  "execution_status": "PASS",
+  "actual_stdout": "1\n3\n",
+  "output_status": "PASS",
+  "normalization": "CRLF/CR to LF; remove terminal LF characters only. Preserve spaces and internal blank lines; no unordered-output exceptions needed (sets print size only)."
+}

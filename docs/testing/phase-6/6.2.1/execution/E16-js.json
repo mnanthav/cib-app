@@ -1,0 +1,40 @@
+{
+  "test_id": "E16-js",
+  "module": "functions-oop",
+  "concept_slug": "functions",
+  "language": "js",
+  "original_codeInput": "function greet() {\n    console.log(\"Hello\");\n}\n\ngreet();",
+  "stored_codeOutput": "Hello",
+  "source_sha256": "5a1d57a307505331476c38e2c02897cfbb40705244aa5fe1dbaf363a873fa86f",
+  "utc": "2026-12-18T11:34:21.353046+00:00",
+  "reviewed_before_execution": true,
+  "safety_review": "Read all 80 source fixtures before batch: declarations, bounded loops, standard collections, methods/classes and console output only. No file/network/process/dynamic execution or credentials.",
+  "standalone": true,
+  "wrapper": null,
+  "runtime_versions": {
+    "node": {
+      "command": [
+        "node.exe",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "v22.24.0\n",
+      "stderr": ""
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "node.exe",
+        "program.js"
+      ],
+      "exit_code": 0,
+      "stdout": "Hello\n",
+      "stderr": ""
+    }
+  ],
+  "execution_status": "PASS",
+  "actual_stdout": "Hello\n",
+  "output_status": "PASS",
+  "normalization": "CRLF/CR to LF; remove terminal LF characters only. Preserve spaces and internal blank lines; no unordered-output exceptions needed (sets print size only)."
+}

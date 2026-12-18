@@ -1,0 +1,40 @@
+{
+  "test_id": "E05-js",
+  "module": "fundamentals",
+  "concept_slug": "operators",
+  "language": "js",
+  "original_codeInput": "let result = 10 + 5;\nconsole.log(result);",
+  "stored_codeOutput": "15",
+  "source_sha256": "1a442963f27cbc86936461972d579a422d88c431c522187a7c53ddf8aa64acb0",
+  "utc": "2026-12-18T11:34:05.075894+00:00",
+  "reviewed_before_execution": true,
+  "safety_review": "Read all 80 source fixtures before batch: declarations, bounded loops, standard collections, methods/classes and console output only. No file/network/process/dynamic execution or credentials.",
+  "standalone": true,
+  "wrapper": null,
+  "runtime_versions": {
+    "node": {
+      "command": [
+        "node.exe",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "v22.24.0\n",
+      "stderr": ""
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "node.exe",
+        "program.js"
+      ],
+      "exit_code": 0,
+      "stdout": "15\n",
+      "stderr": ""
+    }
+  ],
+  "execution_status": "PASS",
+  "actual_stdout": "15\n",
+  "output_status": "PASS",
+  "normalization": "CRLF/CR to LF; remove terminal LF characters only. Preserve spaces and internal blank lines; no unordered-output exceptions needed (sets print size only)."
+}

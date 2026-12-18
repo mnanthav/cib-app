@@ -1,0 +1,66 @@
+{
+  "message": "Concept retrieved successfully (:",
+  "data": {
+    "_id": "6b235b4344fedc9732b0f4ef",
+    "slug": "operators",
+    "__v": 0,
+    "description": "Need to do some math, compare values, or check whether something is true? Operators are here to help us do all that!",
+    "elements": [
+      {
+        "langSlug": "cpp",
+        "slug": "capstone-final",
+        "title": "",
+        "order": 0,
+        "definition": "",
+        "codeInput": "#include <iostream>\n\nint main() {\n    int result = 10 + 5;\n    std::cout << result;\n    return 0;\n}",
+        "codeOutput": "15",
+        "codeExplanation": "Nothing too crazy here! The + operator adds 10 and 5 together, and we store the result in a variable.",
+        "notes": [],
+        "tags": []
+      },
+      {
+        "langSlug": "js",
+        "slug": "capstone-final",
+        "title": "",
+        "order": 0,
+        "definition": "",
+        "codeInput": "let result = 10 + 5;\nconsole.log(result);",
+        "codeOutput": "15",
+        "codeExplanation": "JS uses + for addition too! Since both values are numbers, we get 15.",
+        "notes": [
+          "If we're working with strings, + can join them together instead."
+        ],
+        "tags": []
+      },
+      {
+        "langSlug": "py",
+        "slug": "capstone-final",
+        "title": "",
+        "order": 0,
+        "definition": "",
+        "codeInput": "result = 10 + 5\nprint(result)",
+        "codeOutput": "15",
+        "codeExplanation": "Python adds the two numbers together before assigning the result to our variable. Pretty straightforward, right?",
+        "notes": [],
+        "tags": []
+      },
+      {
+        "langSlug": "java",
+        "slug": "capstone-final",
+        "title": "",
+        "order": 0,
+        "definition": "",
+        "codeInput": "public class Main {\n    public static void main(String[] args) {\n        int result = 10 + 5;\n        System.out.println(result);\n    }\n}",
+        "codeOutput": "15",
+        "codeExplanation": "Java adds our two integers together and stores the answer in result. You're probably starting to notice some similarities between these languages!",
+        "notes": [],
+        "tags": []
+      }
+    ],
+    "level": "beginner",
+    "moduleSlug": "fundamentals",
+    "order": 5,
+    "tags": [],
+    "title": "Operators"
+  }
+}

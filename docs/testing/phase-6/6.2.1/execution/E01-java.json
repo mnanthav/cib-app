@@ -1,0 +1,60 @@
+{
+  "test_id": "E01-java",
+  "module": "fundamentals",
+  "concept_slug": "hello-world",
+  "language": "java",
+  "original_codeInput": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hello World\");\n    }\n}",
+  "stored_codeOutput": "Hello World",
+  "source_sha256": "0c64deb124b93068987cf292ea696eed4279677d6a671372d33c698fba808cd5",
+  "utc": "2026-12-18T11:33:59.669897+00:00",
+  "reviewed_before_execution": true,
+  "safety_review": "Read all 80 source fixtures before batch: declarations, bounded loops, standard collections, methods/classes and console output only. No file/network/process/dynamic execution or credentials.",
+  "standalone": true,
+  "wrapper": null,
+  "runtime_versions": {
+    "java": {
+      "command": [
+        "java.EXE",
+        "-version"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "java version \"15.0.1\" 2020-10-20\nJava(TM) SE Runtime Environment (build 15.0.1+9-18)\nJava HotSpot(TM) 64-Bit Server VM (build 15.0.1+9-18, mixed mode, sharing)\n"
+    },
+    "javac": {
+      "command": [
+        "javac.EXE",
+        "-version"
+      ],
+      "exit_code": 0,
+      "stdout": "javac 15.0.1\n",
+      "stderr": ""
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "javac.EXE",
+        "Main.java"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "java.EXE",
+        "-cp",
+        ".",
+        "Main"
+      ],
+      "exit_code": 0,
+      "stdout": "Hello World\n",
+      "stderr": ""
+    }
+  ],
+  "execution_status": "PASS",
+  "actual_stdout": "Hello World\n",
+  "output_status": "PASS",
+  "normalization": "CRLF/CR to LF; remove terminal LF characters only. Preserve spaces and internal blank lines; no unordered-output exceptions needed (sets print size only)."
+}

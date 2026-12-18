@@ -1,0 +1,66 @@
+{
+  "message": "Concept retrieved successfully (:",
+  "data": {
+    "_id": "6b235b4344fedc9732b0f4f0",
+    "slug": "if-else",
+    "__v": 0,
+    "description": "Our programs need to make decisions too! If something is true, do this. Otherwise, do something else. That's the idea behind if and else!",
+    "elements": [
+      {
+        "langSlug": "cpp",
+        "slug": "capstone-final",
+        "title": "",
+        "order": 0,
+        "definition": "",
+        "codeInput": "#include <iostream>\n\nint main() {\n    int age = 20;\n    if (age >= 18) {\n        std::cout << \"Adult\";\n    } else {\n        std::cout << \"Minor\";\n    }\n    return 0;\n}",
+        "codeOutput": "Adult",
+        "codeExplanation": "We're asking C++ whether age is at least 18. Since 20 is greater than 18, the first block runs and the else block gets skipped.",
+        "notes": [],
+        "tags": []
+      },
+      {
+        "langSlug": "js",
+        "slug": "capstone-final",
+        "title": "",
+        "order": 0,
+        "definition": "",
+        "codeInput": "let age = 20;\nif (age >= 18) {\n    console.log(\"Adult\");\n} else {\n    console.log(\"Minor\");\n}",
+        "codeOutput": "Adult",
+        "codeExplanation": "If our condition is true, JS runs the first block. Otherwise, it runs the else block. Only one of these two blocks will execute!",
+        "notes": [],
+        "tags": []
+      },
+      {
+        "langSlug": "py",
+        "slug": "capstone-final",
+        "title": "",
+        "order": 0,
+        "definition": "",
+        "codeInput": "age = 20\nif age >= 18:\n    print(\"Adult\")\nelse:\n    print(\"Minor\")",
+        "codeOutput": "Adult",
+        "codeExplanation": "Notice what's missing? No curly braces! Python uses indentation to figure out which lines belong to each block.",
+        "notes": [
+          "Need more conditions? Python uses elif instead of else if."
+        ],
+        "tags": []
+      },
+      {
+        "langSlug": "java",
+        "slug": "capstone-final",
+        "title": "",
+        "order": 0,
+        "definition": "",
+        "codeInput": "public class Main {\n    public static void main(String[] args) {\n        int age = 20;\n        if (age >= 18) {\n            System.out.println(\"Adult\");\n        } else {\n            System.out.println(\"Minor\");\n        }\n    }\n}",
+        "codeOutput": "Adult",
+        "codeExplanation": "Java checks the condition inside our parentheses and decides which block to execute. Looks a lot like C++ and JS, doesn't it?",
+        "notes": [],
+        "tags": []
+      }
+    ],
+    "level": "beginner",
+    "moduleSlug": "control-flow",
+    "order": 1,
+    "tags": [],
+    "title": "If / Else"
+  }
+}

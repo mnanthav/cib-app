@@ -1,0 +1,40 @@
+{
+  "test_id": "E10-js",
+  "module": "control-flow",
+  "concept_slug": "break-continue",
+  "language": "js",
+  "original_codeInput": "for (let i = 1; i <= 5; i++) {\n    if (i === 2) continue;\n    if (i === 4) break;\n    console.log(i);\n}",
+  "stored_codeOutput": "1\n3",
+  "source_sha256": "3ad4447ffa72a691d85b991c71ee0d2a1230f155a9649fff4869ee3a91de547e",
+  "utc": "2026-12-18T11:34:12.642658+00:00",
+  "reviewed_before_execution": true,
+  "safety_review": "Read all 80 source fixtures before batch: declarations, bounded loops, standard collections, methods/classes and console output only. No file/network/process/dynamic execution or credentials.",
+  "standalone": true,
+  "wrapper": null,
+  "runtime_versions": {
+    "node": {
+      "command": [
+        "node.exe",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "v22.24.0\n",
+      "stderr": ""
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "node.exe",
+        "program.js"
+      ],
+      "exit_code": 0,
+      "stdout": "1\n3\n",
+      "stderr": ""
+    }
+  ],
+  "execution_status": "PASS",
+  "actual_stdout": "1\n3\n",
+  "output_status": "PASS",
+  "normalization": "CRLF/CR to LF; remove terminal LF characters only. Preserve spaces and internal blank lines; no unordered-output exceptions needed (sets print size only)."
+}

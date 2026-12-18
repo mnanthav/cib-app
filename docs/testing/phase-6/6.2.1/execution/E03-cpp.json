@@ -1,0 +1,51 @@
+{
+  "test_id": "E03-cpp",
+  "module": "fundamentals",
+  "concept_slug": "data-types",
+  "language": "cpp",
+  "original_codeInput": "#include <iostream>\n#include <string>\n\nint main() {\n    int age = 25;\n    double price = 9.99;\n    std::string name = \"Alex\";\n    bool active = true;\n    std::cout << name << \" \" << age;\n    return 0;\n}",
+  "stored_codeOutput": "Alex 25",
+  "source_sha256": "b896f9dfec01740e551ee7b2624de47e6ce1b3690cd3ad32aae24b4bb986a1d2",
+  "utc": "2026-12-18T11:34:01.696357+00:00",
+  "reviewed_before_execution": true,
+  "safety_review": "Read all 80 source fixtures before batch: declarations, bounded loops, standard collections, methods/classes and console output only. No file/network/process/dynamic execution or credentials.",
+  "standalone": true,
+  "wrapper": null,
+  "runtime_versions": {
+    "g++": {
+      "command": [
+        "g++.EXE",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "g++.exe (MinGW.org GCC Build-2) 9.2.0\nCopyright (C) 2019 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "stderr": ""
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "g++.EXE",
+        "-std=c++17",
+        "program.cpp",
+        "-o",
+        "program.exe"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "program.exe"
+      ],
+      "exit_code": 0,
+      "stdout": "Alex 25",
+      "stderr": ""
+    }
+  ],
+  "execution_status": "PASS",
+  "actual_stdout": "Alex 25",
+  "output_status": "PASS",
+  "normalization": "CRLF/CR to LF; remove terminal LF characters only. Preserve spaces and internal blank lines; no unordered-output exceptions needed (sets print size only)."
+}

@@ -1,0 +1,40 @@
+{
+  "test_id": "E15-js",
+  "module": "data-structures",
+  "concept_slug": "accessing-elements",
+  "language": "js",
+  "original_codeInput": "let numbers = [10, 20, 30];\nconsole.log(numbers[1]);",
+  "stored_codeOutput": "20",
+  "source_sha256": "ef0d0370e100bb213e8b1cb8b34d0e76ec15500ab8dfe657301c04039577d181",
+  "utc": "2026-12-18T11:34:19.980905+00:00",
+  "reviewed_before_execution": true,
+  "safety_review": "Read all 80 source fixtures before batch: declarations, bounded loops, standard collections, methods/classes and console output only. No file/network/process/dynamic execution or credentials.",
+  "standalone": true,
+  "wrapper": null,
+  "runtime_versions": {
+    "node": {
+      "command": [
+        "node.exe",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "v22.24.0\n",
+      "stderr": ""
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "node.exe",
+        "program.js"
+      ],
+      "exit_code": 0,
+      "stdout": "20\n",
+      "stderr": ""
+    }
+  ],
+  "execution_status": "PASS",
+  "actual_stdout": "20\n",
+  "output_status": "PASS",
+  "normalization": "CRLF/CR to LF; remove terminal LF characters only. Preserve spaces and internal blank lines; no unordered-output exceptions needed (sets print size only)."
+}

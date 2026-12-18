@@ -1,0 +1,64 @@
+{
+  "message": "Concept retrieved successfully (:",
+  "data": {
+    "_id": "6b235b4344fedc9732b0f4fb",
+    "slug": "parameters",
+    "__v": 0,
+    "description": "Our functions are reusable now, but wouldn't it be nice if we could give them different information each time? Parameters let us do just that!",
+    "elements": [
+      {
+        "langSlug": "cpp",
+        "slug": "capstone-final",
+        "title": "",
+        "order": 0,
+        "definition": "",
+        "codeInput": "#include <iostream>\n#include <string>\n\nvoid greet(std::string name) {\n    std::cout << \"Hello \" << name;\n}\n\nint main() {\n    greet(\"Alex\");\n    return 0;\n}",
+        "codeOutput": "Hello Alex",
+        "codeExplanation": "name is our parameter, and Alex is the argument we're passing into it. Try changing Alex to your own name and see what happens!",
+        "notes": [],
+        "tags": []
+      },
+      {
+        "langSlug": "js",
+        "slug": "capstone-final",
+        "title": "",
+        "order": 0,
+        "definition": "",
+        "codeInput": "function greet(name) {\n    console.log(\"Hello \" + name);\n}\n\ngreet(\"Alex\");",
+        "codeOutput": "Hello Alex",
+        "codeExplanation": "Instead of always saying the same thing, greet() can now receive someone's name and use it to create a personalized message.",
+        "notes": [],
+        "tags": []
+      },
+      {
+        "langSlug": "py",
+        "slug": "capstone-final",
+        "title": "",
+        "order": 0,
+        "definition": "",
+        "codeInput": "def greet(name):\n    print(\"Hello \" + name)\n\ngreet(\"Alex\")",
+        "codeOutput": "Hello Alex",
+        "codeExplanation": "We put our parameter inside the function's parentheses. When we call greet(), the argument we provide becomes available through name!",
+        "notes": [],
+        "tags": []
+      },
+      {
+        "langSlug": "java",
+        "slug": "capstone-final",
+        "title": "",
+        "order": 0,
+        "definition": "",
+        "codeInput": "public class Main {\n    static void greet(String name) {\n        System.out.println(\"Hello \" + name);\n    }\n\n    public static void main(String[] args) {\n        greet(\"Alex\");\n    }\n}",
+        "codeOutput": "Hello Alex",
+        "codeExplanation": "Just like C++, Java wants us to specify our parameter's type. Here we're telling greet() that it should receive a String.",
+        "notes": [],
+        "tags": []
+      }
+    ],
+    "level": "beginner",
+    "moduleSlug": "functions-oop",
+    "order": 2,
+    "tags": [],
+    "title": "Parameters"
+  }
+}

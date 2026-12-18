@@ -1,0 +1,40 @@
+{
+  "test_id": "E14-js",
+  "module": "data-structures",
+  "concept_slug": "sets",
+  "language": "js",
+  "original_codeInput": "const numbers = new Set([1, 2, 2, 3]);\nconsole.log(numbers.size);",
+  "stored_codeOutput": "3",
+  "source_sha256": "16956474cf0d9fa18efd4ed6a716297a7d6984a240762bc981c4da9bf1a085fa",
+  "utc": "2026-12-18T11:34:18.551568+00:00",
+  "reviewed_before_execution": true,
+  "safety_review": "Read all 80 source fixtures before batch: declarations, bounded loops, standard collections, methods/classes and console output only. No file/network/process/dynamic execution or credentials.",
+  "standalone": true,
+  "wrapper": null,
+  "runtime_versions": {
+    "node": {
+      "command": [
+        "node.exe",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "v22.24.0\n",
+      "stderr": ""
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "node.exe",
+        "program.js"
+      ],
+      "exit_code": 0,
+      "stdout": "3\n",
+      "stderr": ""
+    }
+  ],
+  "execution_status": "PASS",
+  "actual_stdout": "3\n",
+  "output_status": "PASS",
+  "normalization": "CRLF/CR to LF; remove terminal LF characters only. Preserve spaces and internal blank lines; no unordered-output exceptions needed (sets print size only)."
+}

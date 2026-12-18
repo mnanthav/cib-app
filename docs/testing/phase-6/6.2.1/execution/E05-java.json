@@ -1,0 +1,60 @@
+{
+  "test_id": "E05-java",
+  "module": "fundamentals",
+  "concept_slug": "operators",
+  "language": "java",
+  "original_codeInput": "public class Main {\n    public static void main(String[] args) {\n        int result = 10 + 5;\n        System.out.println(result);\n    }\n}",
+  "stored_codeOutput": "15",
+  "source_sha256": "bce44fc3a468a2c725278a1137338e4749bf03a8a9be095642f5bff77ec8eb03",
+  "utc": "2026-12-18T11:34:05.248800+00:00",
+  "reviewed_before_execution": true,
+  "safety_review": "Read all 80 source fixtures before batch: declarations, bounded loops, standard collections, methods/classes and console output only. No file/network/process/dynamic execution or credentials.",
+  "standalone": true,
+  "wrapper": null,
+  "runtime_versions": {
+    "java": {
+      "command": [
+        "java.EXE",
+        "-version"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "java version \"15.0.1\" 2020-10-20\nJava(TM) SE Runtime Environment (build 15.0.1+9-18)\nJava HotSpot(TM) 64-Bit Server VM (build 15.0.1+9-18, mixed mode, sharing)\n"
+    },
+    "javac": {
+      "command": [
+        "javac.EXE",
+        "-version"
+      ],
+      "exit_code": 0,
+      "stdout": "javac 15.0.1\n",
+      "stderr": ""
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "javac.EXE",
+        "Main.java"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "java.EXE",
+        "-cp",
+        ".",
+        "Main"
+      ],
+      "exit_code": 0,
+      "stdout": "15\n",
+      "stderr": ""
+    }
+  ],
+  "execution_status": "PASS",
+  "actual_stdout": "15\n",
+  "output_status": "PASS",
+  "normalization": "CRLF/CR to LF; remove terminal LF characters only. Preserve spaces and internal blank lines; no unordered-output exceptions needed (sets print size only)."
+}

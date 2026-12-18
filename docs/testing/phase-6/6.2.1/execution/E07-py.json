@@ -1,0 +1,41 @@
+{
+  "test_id": "E07-py",
+  "module": "control-flow",
+  "concept_slug": "switch-match",
+  "language": "py",
+  "original_codeInput": "day = 1\nmatch day:\n    case 1:\n        print(\"Monday\")\n    case _:\n        print(\"Other day\")",
+  "stored_codeOutput": "Monday",
+  "source_sha256": "c12624a984c8d2a8ac21574caa5f18870cf423d38379e5046359afcc13992e02",
+  "utc": "2026-12-18T11:34:07.946487+00:00",
+  "reviewed_before_execution": true,
+  "safety_review": "Read all 80 source fixtures before batch: declarations, bounded loops, standard collections, methods/classes and console output only. No file/network/process/dynamic execution or credentials.",
+  "standalone": true,
+  "wrapper": null,
+  "runtime_versions": {
+    "python": {
+      "command": [
+        "python.EXE",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Python 3.14.3\n",
+      "stderr": ""
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "python.EXE",
+        "-I",
+        "program.py"
+      ],
+      "exit_code": 0,
+      "stdout": "Monday\n",
+      "stderr": ""
+    }
+  ],
+  "execution_status": "PASS",
+  "actual_stdout": "Monday\n",
+  "output_status": "PASS",
+  "normalization": "CRLF/CR to LF; remove terminal LF characters only. Preserve spaces and internal blank lines; no unordered-output exceptions needed (sets print size only)."
+}

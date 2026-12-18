@@ -1,0 +1,51 @@
+{
+  "test_id": "E16-cpp",
+  "module": "functions-oop",
+  "concept_slug": "functions",
+  "language": "cpp",
+  "original_codeInput": "#include <iostream>\n\nvoid greet() {\n    std::cout << \"Hello\";\n}\n\nint main() {\n    greet();\n    return 0;\n}",
+  "stored_codeOutput": "Hello",
+  "source_sha256": "7534ee1283e9a45215beb54cc28ffc2d289bb266ddda62afff1ac1b2d56f33df",
+  "utc": "2026-12-18T11:34:20.784265+00:00",
+  "reviewed_before_execution": true,
+  "safety_review": "Read all 80 source fixtures before batch: declarations, bounded loops, standard collections, methods/classes and console output only. No file/network/process/dynamic execution or credentials.",
+  "standalone": true,
+  "wrapper": null,
+  "runtime_versions": {
+    "g++": {
+      "command": [
+        "g++.EXE",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "g++.exe (MinGW.org GCC Build-2) 9.2.0\nCopyright (C) 2019 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "stderr": ""
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "g++.EXE",
+        "-std=c++17",
+        "program.cpp",
+        "-o",
+        "program.exe"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "program.exe"
+      ],
+      "exit_code": 0,
+      "stdout": "Hello",
+      "stderr": ""
+    }
+  ],
+  "execution_status": "PASS",
+  "actual_stdout": "Hello",
+  "output_status": "PASS",
+  "normalization": "CRLF/CR to LF; remove terminal LF characters only. Preserve spaces and internal blank lines; no unordered-output exceptions needed (sets print size only)."
+}

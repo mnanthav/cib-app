@@ -1,0 +1,136 @@
+{
+  "alerts": [],
+  "heading": "C++ Quick Reference",
+  "sections": [
+    {
+      "concepts": [
+        {
+          "cards": [
+            {
+              "code": [
+                "#include <iostream>\n#include <string>\n\nint main() {\n    int age = 25;\n    double price = 9.99;\n    std::string name = \"Alex\";\n    bool active = true;\n    std::cout << name << \" \" << age;\n    return 0;\n}",
+                "Alex 25"
+              ],
+              "explanation": "int is for whole numbers, double is for decimal numbers, string is for text, and bool is for true or false values. Each type has its own job!",
+              "language": "C++",
+              "notes": [
+                "std::string comes from the string header.",
+                "These aren't the only data types C++ has to offer."
+              ],
+              "preStyle": [
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                },
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                }
+              ]
+            }
+          ],
+          "description": "Numbers, words, true, false... our programs deal with all kinds of stuff! Data types help us understand what kind of data we're working with.",
+          "title": "Data Types"
+        }
+      ],
+      "title": "Fundamentals"
+    }
+  ],
+  "selects": [
+    {
+      "id": "langSlug",
+      "options": [
+        {
+          "disabled": false,
+          "label": "C++",
+          "value": "cpp"
+        },
+        {
+          "disabled": false,
+          "label": "Java",
+          "value": "java"
+        },
+        {
+          "disabled": false,
+          "label": "JavaScript",
+          "value": "js"
+        },
+        {
+          "disabled": false,
+          "label": "Python",
+          "value": "py"
+        }
+      ],
+      "value": "cpp"
+    },
+    {
+      "id": "selectedModule",
+      "options": [
+        {
+          "disabled": false,
+          "label": "All Modules",
+          "value": "all"
+        },
+        {
+          "disabled": false,
+          "label": "Fundamentals",
+          "value": "fundamentals"
+        },
+        {
+          "disabled": false,
+          "label": "Control Flow",
+          "value": "control-flow"
+        },
+        {
+          "disabled": false,
+          "label": "Data Structures",
+          "value": "data-structures"
+        },
+        {
+          "disabled": false,
+          "label": "Functions & OOP",
+          "value": "functions-oop"
+        }
+      ],
+      "value": "fundamentals"
+    },
+    {
+      "id": "selectedConcept",
+      "options": [
+        {
+          "disabled": false,
+          "label": "All Concepts",
+          "value": "all"
+        },
+        {
+          "disabled": false,
+          "label": "Hello World",
+          "value": "hello-world"
+        },
+        {
+          "disabled": false,
+          "label": "Variables",
+          "value": "variables"
+        },
+        {
+          "disabled": false,
+          "label": "Data Types",
+          "value": "data-types"
+        },
+        {
+          "disabled": false,
+          "label": "Constants",
+          "value": "constants"
+        },
+        {
+          "disabled": false,
+          "label": "Operators",
+          "value": "operators"
+        }
+      ],
+      "value": "data-types"
+    }
+  ],
+  "url": "http://localhost:3000/lang/cpp/quick-ref",
+  "utc": "2026-12-18T11:37:58.087Z"
+}

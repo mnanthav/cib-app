@@ -1,0 +1,41 @@
+{
+  "test_id": "E13-py",
+  "module": "data-structures",
+  "concept_slug": "maps-dictionaries",
+  "language": "py",
+  "original_codeInput": "scores = {\"Alex\": 100}\nprint(scores[\"Alex\"])",
+  "stored_codeOutput": "100",
+  "source_sha256": "1f29c7c112a5a88c9f7529ce51c2c977ec255d8b8c8f426fbdd07bf732c43b25",
+  "utc": "2026-12-18T11:34:17.114216+00:00",
+  "reviewed_before_execution": true,
+  "safety_review": "Read all 80 source fixtures before batch: declarations, bounded loops, standard collections, methods/classes and console output only. No file/network/process/dynamic execution or credentials.",
+  "standalone": true,
+  "wrapper": null,
+  "runtime_versions": {
+    "python": {
+      "command": [
+        "python.EXE",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Python 3.14.3\n",
+      "stderr": ""
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "python.EXE",
+        "-I",
+        "program.py"
+      ],
+      "exit_code": 0,
+      "stdout": "100\n",
+      "stderr": ""
+    }
+  ],
+  "execution_status": "PASS",
+  "actual_stdout": "100\n",
+  "output_status": "PASS",
+  "normalization": "CRLF/CR to LF; remove terminal LF characters only. Preserve spaces and internal blank lines; no unordered-output exceptions needed (sets print size only)."
+}

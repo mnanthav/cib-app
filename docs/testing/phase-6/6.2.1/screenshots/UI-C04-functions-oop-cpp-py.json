@@ -1,0 +1,178 @@
+{
+  "alerts": [],
+  "heading": "Compare Languages",
+  "sections": [
+    {
+      "concepts": [
+        {
+          "cards": [
+            {
+              "code": [
+                "#include <iostream>\n#include <string>\n\nclass Dog {\npublic:\n    std::string name;\n\n    Dog(std::string dogName) {\n        name = dogName;\n    }\n};\n\nint main() {\n    Dog dog(\"Max\");\n    std::cout << dog.name;\n    return 0;\n}",
+                "Max"
+              ],
+              "explanation": "Notice how our constructor has the same name as the class? When we create a Dog, its constructor receives a name and stores it inside the object.",
+              "language": "C++",
+              "notes": [],
+              "preStyle": [
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                },
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                }
+              ]
+            },
+            {
+              "code": [
+                "class Dog:\n    def __init__(self, name):\n        self.name = name\n\ndog = Dog(\"Max\")\nprint(dog.name)",
+                "Max"
+              ],
+              "explanation": "Python uses __init__() to set up an object after it's created. We give our dog a name and store it using self.name. Welcome to the family, Max!",
+              "language": "Python",
+              "notes": [],
+              "preStyle": [
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                },
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                }
+              ]
+            }
+          ],
+          "description": "Our dogs can bark now, but they deserve their own names too! Constructors help us set up an object's starting information when we create it.",
+          "title": "Constructors"
+        }
+      ],
+      "title": "Functions & OOP"
+    }
+  ],
+  "selects": [
+    {
+      "id": "primaryLanguage",
+      "options": [
+        {
+          "disabled": false,
+          "label": "C++",
+          "value": "cpp"
+        },
+        {
+          "disabled": false,
+          "label": "Java",
+          "value": "java"
+        },
+        {
+          "disabled": false,
+          "label": "JavaScript",
+          "value": "js"
+        },
+        {
+          "disabled": true,
+          "label": "Python",
+          "value": "py"
+        }
+      ],
+      "value": "cpp"
+    },
+    {
+      "id": "secondLanguage",
+      "options": [
+        {
+          "disabled": true,
+          "label": "C++",
+          "value": "cpp"
+        },
+        {
+          "disabled": false,
+          "label": "Java",
+          "value": "java"
+        },
+        {
+          "disabled": false,
+          "label": "JavaScript",
+          "value": "js"
+        },
+        {
+          "disabled": false,
+          "label": "Python",
+          "value": "py"
+        }
+      ],
+      "value": "py"
+    },
+    {
+      "id": "selectedModule",
+      "options": [
+        {
+          "disabled": false,
+          "label": "All modules",
+          "value": "all"
+        },
+        {
+          "disabled": false,
+          "label": "Fundamentals",
+          "value": "fundamentals"
+        },
+        {
+          "disabled": false,
+          "label": "Control Flow",
+          "value": "control-flow"
+        },
+        {
+          "disabled": false,
+          "label": "Data Structures",
+          "value": "data-structures"
+        },
+        {
+          "disabled": false,
+          "label": "Functions & OOP",
+          "value": "functions-oop"
+        }
+      ],
+      "value": "functions-oop"
+    },
+    {
+      "id": "selectedConcept",
+      "options": [
+        {
+          "disabled": false,
+          "label": "All Concepts",
+          "value": "all"
+        },
+        {
+          "disabled": false,
+          "label": "Functions",
+          "value": "functions"
+        },
+        {
+          "disabled": false,
+          "label": "Parameters",
+          "value": "parameters"
+        },
+        {
+          "disabled": false,
+          "label": "Return Values",
+          "value": "return-values"
+        },
+        {
+          "disabled": false,
+          "label": "Classes",
+          "value": "classes"
+        },
+        {
+          "disabled": false,
+          "label": "Constructors",
+          "value": "constructors"
+        }
+      ],
+      "value": "constructors"
+    }
+  ],
+  "url": "http://localhost:3000/compare",
+  "utc": "2026-12-18T11:37:49.991Z"
+}

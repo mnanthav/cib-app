@@ -1,0 +1,40 @@
+{
+  "test_id": "E09-js",
+  "module": "control-flow",
+  "concept_slug": "while-loops",
+  "language": "js",
+  "original_codeInput": "let i = 1;\nwhile (i <= 3) {\n    console.log(i);\n    i++;\n}",
+  "stored_codeOutput": "1\n2\n3",
+  "source_sha256": "bf97f88cbe1fe3324ffd062ede08705f97c6b52d12df4fa001c0400320e969da",
+  "utc": "2026-12-18T11:34:10.644905+00:00",
+  "reviewed_before_execution": true,
+  "safety_review": "Read all 80 source fixtures before batch: declarations, bounded loops, standard collections, methods/classes and console output only. No file/network/process/dynamic execution or credentials.",
+  "standalone": true,
+  "wrapper": null,
+  "runtime_versions": {
+    "node": {
+      "command": [
+        "node.exe",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "v22.24.0\n",
+      "stderr": ""
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "node.exe",
+        "program.js"
+      ],
+      "exit_code": 0,
+      "stdout": "1\n2\n3\n",
+      "stderr": ""
+    }
+  ],
+  "execution_status": "PASS",
+  "actual_stdout": "1\n2\n3\n",
+  "output_status": "PASS",
+  "normalization": "CRLF/CR to LF; remove terminal LF characters only. Preserve spaces and internal blank lines; no unordered-output exceptions needed (sets print size only)."
+}
