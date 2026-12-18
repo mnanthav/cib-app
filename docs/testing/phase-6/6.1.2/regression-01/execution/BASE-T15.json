@@ -1,0 +1,22 @@
+{
+  "test_id": "BASE-T15",
+  "language": "js",
+  "source": "inputs\\T15.js",
+  "source_sha256": "097a75371d48cd9f065b41d8680c4e549731923d0b4a6902f116bd17a89db884",
+  "reviewed_before_execution": true,
+  "utc": "2026-12-18T10:00:30.123549+00:00",
+  "commands": [
+    {
+      "command": [
+        "node.exe",
+        "program.js"
+      ],
+      "exit_code": 0,
+      "stdout": "different\ntruthy\n",
+      "stderr": ""
+    }
+  ],
+  "expected_stdout": "different\ntruthy\n",
+  "actual_stdout": "different\ntruthy\n",
+  "status": "PASS"
+}

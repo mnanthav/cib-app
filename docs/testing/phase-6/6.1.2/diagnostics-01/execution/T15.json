@@ -1,0 +1,23 @@
+{
+  "test_id": "T15",
+  "language": "py",
+  "source": "outputs\\T15.py",
+  "source_sha256": "ca5a494e28d8fd1ca4d98fef48ee4a98b2d14d8b1f81dfad5be3ae18e4a5c652",
+  "reviewed_before_execution": true,
+  "utc": "2026-12-18T10:32:25.735890+00:00",
+  "commands": [
+    {
+      "command": [
+        "python.EXE",
+        "-I",
+        "program.py"
+      ],
+      "exit_code": 0,
+      "stdout": "different\ntruthy\n",
+      "stderr": ""
+    }
+  ],
+  "expected_stdout": "different\ntruthy\n",
+  "actual_stdout": "different\ntruthy\n",
+  "status": "PASS"
+}

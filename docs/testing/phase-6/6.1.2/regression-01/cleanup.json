@@ -1,0 +1,19 @@
+{
+  "utc": "2026-12-18T10:03:32.9665576Z",
+  "processes": [
+    {
+      "area": "server",
+      "pid": 14016,
+      "was_running": false,
+      "running_after": false,
+      "action": "Stopped verified test-started node process if still running"
+    },
+    {
+      "area": "client",
+      "pid": 40264,
+      "was_running": true,
+      "running_after": false,
+      "action": "Stopped verified test-started node process if still running"
+    }
+  ]
+}

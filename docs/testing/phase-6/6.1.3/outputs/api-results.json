@@ -1,0 +1,473 @@
+[
+  {
+    "id": "V01",
+    "utc": "2026-12-18T10:56:24.634Z",
+    "expectedHTTP": 200,
+    "actualHTTP": 200,
+    "request": {
+      "contentType": "application/json",
+      "body": {
+        "sourceLanguage": "js",
+        "targetLanguage": "py",
+        "code": "console.log(\"Hello, World!\");"
+      }
+    },
+    "response": {
+      "success": true,
+      "mode": "mock",
+      "data": {
+        "sourceLanguage": "js",
+        "targetLanguage": "py",
+        "status": "translated",
+        "translatedCode": "print(\"Hello, World!\")",
+        "explanation": "Python uses `print()` instead of `console.log()` to display output.",
+        "warnings": []
+      }
+    },
+    "checks": {
+      "http": true,
+      "json": true,
+      "success": true,
+      "health": true,
+      "noSensitiveDetails": true,
+      "structure": true
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "V02",
+    "utc": "2026-12-18T10:56:24.643Z",
+    "expectedHTTP": 400,
+    "actualHTTP": 400,
+    "request": {
+      "contentType": "application/json",
+      "body": {
+        "sourceLanguage": "js",
+        "targetLanguage": "js",
+        "code": "console.log(\"Hello, World!\");"
+      }
+    },
+    "response": {
+      "success": false,
+      "message": "Select two different programming languages."
+    },
+    "checks": {
+      "http": true,
+      "json": true,
+      "success": true,
+      "health": true,
+      "noSensitiveDetails": true,
+      "message": true
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "V03",
+    "utc": "2026-12-18T10:56:24.649Z",
+    "expectedHTTP": 400,
+    "actualHTTP": 400,
+    "request": {
+      "contentType": "application/json",
+      "body": {
+        "sourceLanguage": "ruby",
+        "targetLanguage": "py",
+        "code": "console.log(\"Hello, World!\");"
+      }
+    },
+    "response": {
+      "success": false,
+      "message": "Unsupported programming language."
+    },
+    "checks": {
+      "http": true,
+      "json": true,
+      "success": true,
+      "health": true,
+      "noSensitiveDetails": true,
+      "message": true
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "V04",
+    "utc": "2026-12-18T10:56:24.654Z",
+    "expectedHTTP": 400,
+    "actualHTTP": 400,
+    "request": {
+      "contentType": "application/json",
+      "body": {
+        "sourceLanguage": "js",
+        "targetLanguage": "ruby",
+        "code": "console.log(\"Hello, World!\");"
+      }
+    },
+    "response": {
+      "success": false,
+      "message": "Unsupported programming language."
+    },
+    "checks": {
+      "http": true,
+      "json": true,
+      "success": true,
+      "health": true,
+      "noSensitiveDetails": true,
+      "message": true
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "V05",
+    "utc": "2026-12-18T10:56:24.662Z",
+    "expectedHTTP": 400,
+    "actualHTTP": 400,
+    "request": {
+      "contentType": "application/json",
+      "body": {
+        "sourceLanguage": "js",
+        "targetLanguage": "py",
+        "code": ""
+      }
+    },
+    "response": {
+      "success": false,
+      "message": "Source code cannot be empty."
+    },
+    "checks": {
+      "http": true,
+      "json": true,
+      "success": true,
+      "health": true,
+      "noSensitiveDetails": true,
+      "message": true
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "V06",
+    "utc": "2026-12-18T10:56:24.668Z",
+    "expectedHTTP": 400,
+    "actualHTTP": 400,
+    "request": {
+      "contentType": "application/json",
+      "body": {
+        "sourceLanguage": "js",
+        "targetLanguage": "py",
+        "code": " \t\r\n  "
+      }
+    },
+    "response": {
+      "success": false,
+      "message": "Source code cannot be empty."
+    },
+    "checks": {
+      "http": true,
+      "json": true,
+      "success": true,
+      "health": true,
+      "noSensitiveDetails": true,
+      "message": true
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "V07-sourceLanguage",
+    "utc": "2026-12-18T10:56:24.673Z",
+    "expectedHTTP": 400,
+    "actualHTTP": 400,
+    "request": {
+      "contentType": "application/json",
+      "body": {
+        "targetLanguage": "py",
+        "code": "console.log(\"Hello, World!\");"
+      }
+    },
+    "response": {
+      "success": false,
+      "message": "Source language, target language, and code are required and must be strings."
+    },
+    "checks": {
+      "http": true,
+      "json": true,
+      "success": true,
+      "health": true,
+      "noSensitiveDetails": true,
+      "message": true
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "V07-targetLanguage",
+    "utc": "2026-12-18T10:56:24.678Z",
+    "expectedHTTP": 400,
+    "actualHTTP": 400,
+    "request": {
+      "contentType": "application/json",
+      "body": {
+        "sourceLanguage": "js",
+        "code": "console.log(\"Hello, World!\");"
+      }
+    },
+    "response": {
+      "success": false,
+      "message": "Source language, target language, and code are required and must be strings."
+    },
+    "checks": {
+      "http": true,
+      "json": true,
+      "success": true,
+      "health": true,
+      "noSensitiveDetails": true,
+      "message": true
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "V07-code",
+    "utc": "2026-12-18T10:56:24.682Z",
+    "expectedHTTP": 400,
+    "actualHTTP": 400,
+    "request": {
+      "contentType": "application/json",
+      "body": {
+        "sourceLanguage": "js",
+        "targetLanguage": "py"
+      }
+    },
+    "response": {
+      "success": false,
+      "message": "Source language, target language, and code are required and must be strings."
+    },
+    "checks": {
+      "http": true,
+      "json": true,
+      "success": true,
+      "health": true,
+      "noSensitiveDetails": true,
+      "message": true
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "V08-sourceLanguage",
+    "utc": "2026-12-18T10:56:24.687Z",
+    "expectedHTTP": 400,
+    "actualHTTP": 400,
+    "request": {
+      "contentType": "application/json",
+      "body": {
+        "sourceLanguage": 12,
+        "targetLanguage": "py",
+        "code": "console.log(\"Hello, World!\");"
+      }
+    },
+    "response": {
+      "success": false,
+      "message": "Source language, target language, and code are required and must be strings."
+    },
+    "checks": {
+      "http": true,
+      "json": true,
+      "success": true,
+      "health": true,
+      "noSensitiveDetails": true,
+      "message": true
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "V08-targetLanguage",
+    "utc": "2026-12-18T10:56:24.690Z",
+    "expectedHTTP": 400,
+    "actualHTTP": 400,
+    "request": {
+      "contentType": "application/json",
+      "body": {
+        "sourceLanguage": "js",
+        "targetLanguage": [],
+        "code": "console.log(\"Hello, World!\");"
+      }
+    },
+    "response": {
+      "success": false,
+      "message": "Source language, target language, and code are required and must be strings."
+    },
+    "checks": {
+      "http": true,
+      "json": true,
+      "success": true,
+      "health": true,
+      "noSensitiveDetails": true,
+      "message": true
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "V08-code",
+    "utc": "2026-12-18T10:56:24.695Z",
+    "expectedHTTP": 400,
+    "actualHTTP": 400,
+    "request": {
+      "contentType": "application/json",
+      "body": {
+        "sourceLanguage": "js",
+        "targetLanguage": "py",
+        "code": {}
+      }
+    },
+    "response": {
+      "success": false,
+      "message": "Source language, target language, and code are required and must be strings."
+    },
+    "checks": {
+      "http": true,
+      "json": true,
+      "success": true,
+      "health": true,
+      "noSensitiveDetails": true,
+      "message": true
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "V09",
+    "utc": "2026-12-18T10:56:24.699Z",
+    "expectedHTTP": 200,
+    "actualHTTP": 200,
+    "request": {
+      "contentType": "application/json",
+      "body": {
+        "sourceLanguage": "js",
+        "targetLanguage": "py",
+        "code": "console.log(\"Hello, World!\");                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   "
+      }
+    },
+    "response": {
+      "success": true,
+      "mode": "mock",
+      "data": {
+        "sourceLanguage": "js",
+        "targetLanguage": "py",
+        "status": "translated",
+        "translatedCode": "print(\"Hello, World!\")",
+        "explanation": "Python uses `print()` instead of `console.log()` to display output.",
+        "warnings": []
+      }
+    },
+    "checks": {
+      "http": true,
+      "json": true,
+      "success": true,
+      "health": true,
+      "noSensitiveDetails": true,
+      "structure": true
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "V10",
+    "utc": "2026-12-18T10:56:24.704Z",
+    "expectedHTTP": 400,
+    "actualHTTP": 400,
+    "request": {
+      "contentType": "application/json",
+      "body": {
+        "sourceLanguage": "js",
+        "targetLanguage": "py",
+        "code": "console.log(\"Hello, World!\");                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    "
+      }
+    },
+    "response": {
+      "success": false,
+      "message": "Code cannot exceed 4000 characters."
+    },
+    "checks": {
+      "http": true,
+      "json": true,
+      "success": true,
+      "health": true,
+      "noSensitiveDetails": true,
+      "message": true
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "V11",
+    "utc": "2026-12-18T10:56:24.708Z",
+    "expectedHTTP": 400,
+    "actualHTTP": 400,
+    "request": {
+      "contentType": "application/json",
+      "body": "{\"sourceLanguage\":\"js\","
+    },
+    "response": {
+      "success": false,
+      "message": "Request body contains invalid JSON."
+    },
+    "checks": {
+      "http": true,
+      "json": true,
+      "success": true,
+      "health": true,
+      "noSensitiveDetails": true,
+      "message": true
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "V12",
+    "utc": "2026-12-18T10:56:24.712Z",
+    "expectedHTTP": 415,
+    "actualHTTP": 415,
+    "request": {
+      "contentType": "text/plain",
+      "body": {
+        "sourceLanguage": "js",
+        "targetLanguage": "py",
+        "code": "console.log(\"Hello, World!\");"
+      }
+    },
+    "response": {
+      "success": false,
+      "message": "Request must contain JSON data."
+    },
+    "checks": {
+      "http": true,
+      "json": true,
+      "success": true,
+      "health": true,
+      "noSensitiveDetails": true,
+      "message": true
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "V13",
+    "utc": "2026-12-18T10:56:24.716Z",
+    "expectedHTTP": 422,
+    "actualHTTP": 422,
+    "request": {
+      "contentType": "application/json",
+      "body": {
+        "sourceLanguage": "js",
+        "targetLanguage": "py",
+        "code": "console.log(42);"
+      }
+    },
+    "response": {
+      "success": false,
+      "mode": "mock",
+      "message": "Mock mode only provides test for (js -> py) hello world output",
+      "warnings": []
+    },
+    "checks": {
+      "http": true,
+      "json": true,
+      "success": true,
+      "health": true,
+      "noSensitiveDetails": true,
+      "message": true,
+      "warnings": true
+    },
+    "status": "PASS"
+  }
+]

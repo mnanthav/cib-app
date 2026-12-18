@@ -1,0 +1,28 @@
+{
+  "testId": "T18",
+  "utc": "2026-12-18T08:40:20.979Z",
+  "areas": [
+    {
+      "clientHeight": 300,
+      "id": "sourceCode",
+      "scrollHeight": 300,
+      "scrollTop": 0
+    },
+    {
+      "clientHeight": 300,
+      "id": "translatedCode",
+      "scrollHeight": 492,
+      "scrollTop": 0
+    }
+  ],
+  "explanation": "This uses a vector for the JavaScript array and range-based for loop for iteration. JavaScript's strict equality check compares the remainder to the number 0. C++ needs a matching numeric type; this version converts each value to int, which changes the behavior for fractional numbers such as 2.5.",
+  "mode": "Live",
+  "sourceCode": "function sumEven(numbers) {\n    let total = 0;\n    for (const number of numbers) {\n        if (number % 2 === 0) { total += number; }\n    }\n    return total;\n}\nconst numbers = [2.5, 4, 6];\nconsole.log(sumEven(numbers));\n",
+  "sourceLanguage": "js",
+  "targetLanguage": "cpp",
+  "text": "Code{ing} Buddy;\nCode Translator\n\nTranslate code into another programming language and learn how it works!\n\nSource Language\nC++\nJava\nJavaScript\nPython\nTarget Language\nC++\nJava\nJavaScript\nPython\nCode:\n220 / 4000 characters\nTranslated Code\nTranstate Code\nTranslation complete!\nExplanation Live\n\nThis uses a vector for the JavaScript array and range-based for loop for iteration. JavaScript's strict equality check compares the remainder to the number 0. C++ needs a matching numeric type; this version converts each value to int, which changes the behavior for fractional numbers such as 2.5.\n\nWarnings\nThe translation above does not preserve behavior for fractional inputs: JavaScript checks whether the original number is evenly divisible by 2, while the C++ code truncates it to int first. Use a floating-point total and test std::fmod(number, 2.0) == 0.0 to preserve the original behavior.\n\nAI-generated translations may contain errors. Please review and test the translated code yourself before using it!\n\nIcons by Icons8\n\nCreated by Mya Nanthavongdouangsy\nSenior Capstone Project 2026 • California State University, Fullerton\nThank you to Dr. Bruce McKenzie and Dr. Lidia Morrison for making this project possible!",
+  "translatedCode": "#include <iostream>\n#include <vector>\n\nint sumEven(const std::vector<double>& numbers) {\n    int total = 0;\n    for (const double number : numbers) {\n        if (static_cast<int>(number) % 2 == 0) {\n            total += static_cast<int>(number);\n        }\n    }\n    return total;\n}\n\nint main() {\n    const std::vector<double> numbers = {2.5, 4, 6};\n    std::cout << sumEven(numbers) << '\\n';\n    return 0;\n}",
+  "warnings": [
+    "The translation above does not preserve behavior for fractional inputs: JavaScript checks whether the original number is evenly divisible by 2, while the C++ code truncates it to int first. Use a floating-point total and test std::fmod(number, 2.0) == 0.0 to preserve the original behavior."
+  ]
+}

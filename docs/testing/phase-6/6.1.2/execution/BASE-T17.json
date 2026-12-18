@@ -1,0 +1,33 @@
+{
+  "test_id": "BASE-T17",
+  "language": "java",
+  "source": "inputs\\Main.java",
+  "source_sha256": "97d7429a5a3260ac2de68ea7c4491c1a48d12bb11143468b69189f46dc101b4a",
+  "reviewed_before_execution": true,
+  "utc": "2026-12-18T08:38:30.329767+00:00",
+  "commands": [
+    {
+      "command": [
+        "javac.EXE",
+        "Main.java"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "java.EXE",
+        "-cp",
+        ".",
+        "Main"
+      ],
+      "exit_code": 0,
+      "stdout": "-2147483648\n",
+      "stderr": ""
+    }
+  ],
+  "expected_stdout": "-2147483648\n",
+  "actual_stdout": "-2147483648\n",
+  "status": "PASS"
+}

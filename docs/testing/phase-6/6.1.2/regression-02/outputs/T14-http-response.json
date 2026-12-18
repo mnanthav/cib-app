@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-18T10:40:43.353Z",
+  "testId": "T14",
+  "httpStatus": 200,
+  "body": {
+    "success": true,
+    "mode": "live",
+    "data": {
+      "sourceLanguage": "py",
+      "targetLanguage": "java",
+      "status": "translated",
+      "translatedCode": "public class Main {\n    public static void main(String[] args) {\n        int a = -7;\n        int b = 3;\n\n        int quotient = Math.floorDiv(a, b);\n        int remainder = a - quotient * b;\n\n        System.out.println(quotient);\n        System.out.println(remainder);\n    }\n}",
+      "explanation": "CiB used `Math.floorDiv` because Python’s `//` rounds down, while Java’s `/` truncates toward zero. The remainder is calculated from that floor-based quotient so it matches Python’s `%`. The output is `-3` followed by `2`.",
+      "warnings": []
+    }
+  }
+}

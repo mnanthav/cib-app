@@ -1,0 +1,22 @@
+{
+  "test_id": "BASE-T18",
+  "language": "js",
+  "source": "inputs\\T18.js",
+  "source_sha256": "695a52dd4a5092e7c74b83b70b0baec390be76ecefb300001bb9b1c76309cc9d",
+  "reviewed_before_execution": true,
+  "utc": "2026-12-18T08:38:31.113436+00:00",
+  "commands": [
+    {
+      "command": [
+        "node.exe",
+        "program.js"
+      ],
+      "exit_code": 0,
+      "stdout": "10\n",
+      "stderr": ""
+    }
+  ],
+  "expected_stdout": "10\n",
+  "actual_stdout": "10\n",
+  "status": "PASS"
+}

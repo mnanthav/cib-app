@@ -1,0 +1,26 @@
+{
+  "testId": "T13",
+  "utc": "2026-12-18T08:39:18.316Z",
+  "areas": [
+    {
+      "clientHeight": 300,
+      "id": "sourceCode",
+      "scrollHeight": 300,
+      "scrollTop": 0
+    },
+    {
+      "clientHeight": 300,
+      "id": "translatedCode",
+      "scrollHeight": 300,
+      "scrollTop": 0
+    }
+  ],
+  "explanation": "C++ integer division truncates toward zero, so this prints -2 and -1. Python's // rounds down for negative results, so the translation computes the quotient explicitly and derives the remainder to match C++ behavior.",
+  "mode": "Live",
+  "sourceCode": "#include <iostream>\n\nint main() {\n    int a = -7;\n    int b = 3;\n    std::cout << a / b << '\\n';\n    std::cout << a % b << '\\n';\n    return 0;\n}\n",
+  "sourceLanguage": "cpp",
+  "targetLanguage": "py",
+  "text": "Code{ing} Buddy;\nCode Translator\n\nTranslate code into another programming language and learn how it works!\n\nSource Language\nC++\nJava\nJavaScript\nPython\nTarget Language\nC++\nJava\nJavaScript\nPython\nCode:\n145 / 4000 characters\nTranslated Code\nTranstate Code\nTranslation complete!\nExplanation Live\n\nC++ integer division truncates toward zero, so this prints -2 and -1. Python's // rounds down for negative results, so the translation computes the quotient explicitly and derives the remainder to match C++ behavior.\n\nAI-generated translations may contain errors. Please review and test the translated code yourself before using it!\n\nIcons by Icons8\n\nCreated by Mya Nanthavongdouangsy\nSenior Capstone Project 2026 • California State University, Fullerton\nThank you to Dr. Bruce McKenzie and Dr. Lidia Morrison for making this project possible!",
+  "translatedCode": "a = -7\nb = 3\n\n# C++ integer division truncates toward zero, unlike Python's //.\nquotient = abs(a) // abs(b)\nif (a < 0) != (b < 0):\n    quotient = -quotient\n\nremainder = a - quotient * b\nprint(quotient)\nprint(remainder)",
+  "warnings": []
+}

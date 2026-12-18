@@ -1,0 +1,23 @@
+{
+  "test_id": "T17",
+  "language": "py",
+  "source": "outputs\\T17.py",
+  "source_sha256": "456daa489dbc9cf032a9be1ed6063a65fb328c2d730a5ed46ab6368f1cec1d77",
+  "reviewed_before_execution": true,
+  "utc": "2026-12-18T08:40:16.375045+00:00",
+  "commands": [
+    {
+      "command": [
+        "python.EXE",
+        "-I",
+        "program.py"
+      ],
+      "exit_code": 0,
+      "stdout": "-2147483648\n",
+      "stderr": ""
+    }
+  ],
+  "expected_stdout": "-2147483648\n",
+  "actual_stdout": "-2147483648\n",
+  "status": "PASS"
+}

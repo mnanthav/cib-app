@@ -1,0 +1,23 @@
+{
+  "test_id": "T09",
+  "language": "py",
+  "source": "outputs\\T09.py",
+  "source_sha256": "2b4df825ef118292fbd1913f5f06ce4a84583e0146cd05c42b27f927014edb5b",
+  "reviewed_before_execution": true,
+  "utc": "2026-12-18T10:42:05.899489+00:00",
+  "commands": [
+    {
+      "command": [
+        "python.EXE",
+        "-I",
+        "program.py"
+      ],
+      "exit_code": 0,
+      "stdout": "12\n",
+      "stderr": ""
+    }
+  ],
+  "expected_stdout": "12\n",
+  "actual_stdout": "12\n",
+  "status": "PASS"
+}

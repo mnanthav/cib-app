@@ -1,0 +1,14 @@
+[
+  {
+    "clientHeight": 300,
+    "id": "sourceCode",
+    "scrollHeight": 300,
+    "scrollTop": 0
+  },
+  {
+    "clientHeight": 300,
+    "id": "translatedCode",
+    "scrollHeight": 468,
+    "scrollTop": 168
+  }
+]

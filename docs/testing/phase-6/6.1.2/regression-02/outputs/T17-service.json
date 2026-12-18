@@ -1,0 +1,15 @@
+{
+  "utc": "2026-12-18T10:41:16.342Z",
+  "testId": "T17",
+  "attempt": 5,
+  "mode": "live",
+  "sourceLanguage": "java",
+  "targetLanguage": "py",
+  "sourceCode": "public class Main {\n    public static void main(String[] args) {\n        int number = Integer.MAX_VALUE;\n        number++;\n        System.out.println(number);\n    }\n}\n",
+  "result": {
+    "status": "translated",
+    "translatedCode": "number = 2**31 - 1\nnumber = (number + 1) & 0xFFFFFFFF\nif number >= 2**31:\n    number -= 2**32\nprint(number)",
+    "explanation": "Java `int` uses signed 32-bit arithmetic, so incrementing its maximum value wraps around to `-2147483648`. Python integers can grow without a fixed limit, so CiB uses a bit mask and a signed-range adjustment to preserve Java’s wraparound behavior.",
+    "warnings": []
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "X03",
+  "kind": "SIMULATED HTTP/UI fixture",
+  "utc": "2026-12-18T10:59:21.383Z",
+  "expected": "SIMULATED HTTP 502: generic service alert; form enabled",
+  "actual": {
+    "alerts": [
+      "The translation service encountered an error ): Check the server."
+    ],
+    "explanation": "",
+    "inlineCode": [],
+    "loading": false,
+    "sourceDisabled": false,
+    "sourceLanguage": "js",
+    "sourceLength": 29,
+    "status": "",
+    "targetLanguage": "py",
+    "text": "Code{ing} Buddy;\n🔎\n☀️\n🌙\nLogin/Register\nC++\nJavaScript\nPython\nJava\nProjects\nForum\nCompare Languages\nTranslate Code\nCode Translator\n\nTranslate code into another programming language and learn how it works!\n\nThe translation service encountered an error ): Check the server.\nSource Language\nC++\nJava\nJavaScript\nPython\nTarget Language\nC++\nJava\nJavaScript\nPython\nCode:\n29 / 4000 characters\nTranslated Code\nTranstate Code\n\nAI-generated translations may contain errors. Please review and test the translated code yourself before using it!\n\nIcons by Icons8\n\nCreated by Mya Nanthavongdouangsy\nSenior Capstone Project 2026 • California State University, Fullerton\nThank you to Dr. Bruce McKenzie and Dr. Lidia Morrison for making this project possible!",
+    "translatedCode": ""
+  },
+  "apiResponsesBefore": 22,
+  "apiResponsesAfter": 22,
+  "apiResponseDelta": 0,
+  "screenshot": "screenshots/X03.jpg"
+}

@@ -1,0 +1,9 @@
+{
+  "kind": "SIMULATED HTTP fixture",
+  "scenario": "X04",
+  "httpStatus": 503,
+  "body": {
+    "success": false,
+    "message": "AI usage limit reached. Check API usage or billing."
+  }
+}

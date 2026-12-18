@@ -1,0 +1,21 @@
+{
+  "testId": "T07",
+  "utc": "2026-12-18T08:26:33.987Z",
+  "areas": [
+    {
+      "clientHeight": 300,
+      "id": "sourceCode",
+      "scrollHeight": 300
+    },
+    {
+      "clientHeight": 300,
+      "id": "translatedCode",
+      "scrollHeight": 468
+    }
+  ],
+  "sourceCode": "function sumEven(numbers) {\n    let total = 0;\n    for (const number of numbers) {\n        if (number % 2 === 0) { total += number; }\n    }\n    return total;\n}\nconst numbers = [1, 2, 3, 4, 5, 6];\nconsole.log(sumEven(numbers));\n",
+  "sourceLanguage": "js",
+  "targetLanguage": "cpp",
+  "text": "Code{ing} Buddy;\n🔎\n☀️\n🌙\nLogin/Register\nC++\nJavaScript\nPython\nJava\nProjects\nForum\nCompare Languages\nTranslate Code\nCode Translator\n\nTranslate code into another programming language and learn how it works!\n\nSource Language\nC++\nJava\nJavaScript\nPython\nTarget Language\nC++\nJava\nJavaScript\nPython\nCode:\n227 / 4000 characters\nTranslated Code\nTranstate Code\nTranslation complete!\nExplanation Live\n\nThis uses a vector for the JavaScript array and a range-based for loop. The program prints 12. JavaScript numbers can be fractional, but this translation casts each value to int for the parity check; that matches the intended behavior for the integer values in the example.\n\nWarnings\nThe cast to int can change behavior for fractional values. If the input is guaranteed to contain integers, use std::vector<int> and avoid the cast.\n\nAI-generated translations may contain errors. Please review and test the translated code yourself before using it!\n\nIcons by Icons8\n\nCreated by Mya Nanthavongdouangsy\nSenior Capstone Project 2026 • California State University, Fullerton\nThank you to Dr. Bruce McKenzie and Dr. Lidia Morrison for making this project possible!",
+  "translatedCode": "#include <iostream>\n#include <vector>\n\n double sumEven(const std::vector<double>& numbers) {\n    double total = 0;\n    for (double number : numbers) {\n        if (static_cast<int>(number) % 2 == 0) {\n            total += number;\n        }\n    }\n    return total;\n}\n\nint main() {\n    const std::vector<double> numbers = {1, 2, 3, 4, 5, 6};\n    std::cout << sumEven(numbers) << '\\n';\n    return 0;\n}"
+}

@@ -1,0 +1,26 @@
+{
+  "testId": "T17",
+  "utc": "2026-12-18T08:40:10.846Z",
+  "areas": [
+    {
+      "clientHeight": 300,
+      "id": "sourceCode",
+      "scrollHeight": 300,
+      "scrollTop": 0
+    },
+    {
+      "clientHeight": 300,
+      "id": "translatedCode",
+      "scrollHeight": 300,
+      "scrollTop": 0
+    }
+  ],
+  "explanation": "Java's int is a signed 32-bit value, so incrementing Integer.MAX_VALUE wraps to -2147483648. Python integers grow without overflow, so this code explicitly reproduces Java's 32-bit wraparound.",
+  "mode": "Live",
+  "sourceCode": "public class Main {\n    public static void main(String[] args) {\n        int number = Integer.MAX_VALUE;\n        number++;\n        System.out.println(number);\n    }\n}\n",
+  "sourceLanguage": "java",
+  "targetLanguage": "py",
+  "text": "Code{ing} Buddy;\nCode Translator\n\nTranslate code into another programming language and learn how it works!\n\nSource Language\nC++\nJava\nJavaScript\nPython\nTarget Language\nC++\nJava\nJavaScript\nPython\nCode:\n167 / 4000 characters\nTranslated Code\nTranstate Code\nTranslation complete!\nExplanation Live\n\nJava's int is a signed 32-bit value, so incrementing Integer.MAX_VALUE wraps to -2147483648. Python integers grow without overflow, so this code explicitly reproduces Java's 32-bit wraparound.\n\nAI-generated translations may contain errors. Please review and test the translated code yourself before using it!\n\nIcons by Icons8\n\nCreated by Mya Nanthavongdouangsy\nSenior Capstone Project 2026 • California State University, Fullerton\nThank you to Dr. Bruce McKenzie and Dr. Lidia Morrison for making this project possible!",
+  "translatedCode": "number = 2**31 - 1\nnumber = (number + 1) & 0xFFFFFFFF\nif number >= 2**31:\n    number -= 2**32\nprint(number)",
+  "warnings": []
+}

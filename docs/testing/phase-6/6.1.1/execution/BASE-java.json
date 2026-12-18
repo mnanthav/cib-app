@@ -1,0 +1,32 @@
+{
+  "test_id": "BASE-java",
+  "language": "java",
+  "source": "inputs\\Main.java",
+  "reviewed_before_execution": true,
+  "utc": "2026-12-18T08:23:34.399576+00:00",
+  "commands": [
+    {
+      "command": [
+        "javac.EXE",
+        "Main.java"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "java.EXE",
+        "-cp",
+        ".",
+        "Main"
+      ],
+      "exit_code": 0,
+      "stdout": "12\n",
+      "stderr": ""
+    }
+  ],
+  "expected_stdout": "12\n",
+  "actual_stdout": "12\n",
+  "status": "PASS"
+}

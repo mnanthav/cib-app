@@ -1,0 +1,33 @@
+{
+  "test_id": "T14",
+  "language": "java",
+  "source": "outputs\\T14.java",
+  "source_sha256": "7aa8dfe71ce62776fb9139fdd0b14699169409cb81c55608f5b6aa765cc4fee5",
+  "reviewed_before_execution": true,
+  "utc": "2026-12-18T10:40:49.771596+00:00",
+  "commands": [
+    {
+      "command": [
+        "javac.EXE",
+        "Main.java"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "java.EXE",
+        "-cp",
+        ".",
+        "Main"
+      ],
+      "exit_code": 0,
+      "stdout": "-3\n2\n",
+      "stderr": ""
+    }
+  ],
+  "expected_stdout": "-3\n2\n",
+  "actual_stdout": "-3\n2\n",
+  "status": "PASS"
+}

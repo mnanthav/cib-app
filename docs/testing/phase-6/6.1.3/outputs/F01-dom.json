@@ -1,0 +1,25 @@
+{
+  "id": "F01",
+  "kind": "ACTUAL browser integration",
+  "utc": "2026-12-18T10:56:53.649Z",
+  "expected": "Different-language alert, no API request, enabled form",
+  "actual": {
+    "alerts": [
+      "Select two different programming languages."
+    ],
+    "explanation": "",
+    "inlineCode": [],
+    "loading": true,
+    "sourceDisabled": false,
+    "sourceLanguage": "js",
+    "sourceLength": 29,
+    "status": "",
+    "targetLanguage": "js",
+    "text": "Code{ing} Buddy;\n🔎\n☀️\n🌙\nLogin/Register\nC++\nJavaScript\nPython\nJava\nProjects\nForum\nCompare Languages\nTranslate Code\nCode Translator\n\nTranslate code into another programming language and learn how it works!\n\nSelect two different programming languages.\nSource Language\nC++\nJava\nJavaScript\nPython\nTarget Language\nC++\nJava\nJavaScript\nPython\nCode:\n29 / 4000 characters\nTranslated Code\nTranstate Code\n\nAI-generated translations may contain errors. Please review and test the translated code yourself before using it!\n\nIcons by Icons8\n\nCreated by Mya Nanthavongdouangsy\nSenior Capstone Project 2026 • California State University, Fullerton\nThank you to Dr. Bruce McKenzie and Dr. Lidia Morrison for making this project possible!",
+    "translatedCode": ""
+  },
+  "apiResponsesBefore": 17,
+  "apiResponsesAfter": 17,
+  "apiResponseDelta": 0,
+  "screenshot": "screenshots/F01.jpg"
+}

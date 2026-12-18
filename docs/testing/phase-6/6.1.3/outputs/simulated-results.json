@@ -1,0 +1,155 @@
+[
+  {
+    "id": "S01",
+    "kind": "SIMULATED controller test",
+    "input": {
+      "mode": "mock",
+      "errorName": "Error",
+      "errorStatus": 500
+    },
+    "expected": {
+      "http": 502,
+      "message": "Translation failed. Please try again."
+    },
+    "actual": {
+      "http": 502,
+      "body": {
+        "success": false,
+        "message": "Translation failed. Please try again."
+      },
+      "serviceCalls": 1
+    },
+    "checks": {
+      "status": true,
+      "message": true,
+      "success": true,
+      "serviceCalls": true,
+      "noRawError": true
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "S02",
+    "kind": "SIMULATED controller test",
+    "input": {
+      "mode": "mock",
+      "errorName": "Error",
+      "errorStatus": 429
+    },
+    "expected": {
+      "http": 503,
+      "message": "AI usage limit reached. Check API usage or billing."
+    },
+    "actual": {
+      "http": 503,
+      "body": {
+        "success": false,
+        "message": "AI usage limit reached. Check API usage or billing."
+      },
+      "serviceCalls": 1
+    },
+    "checks": {
+      "status": true,
+      "message": true,
+      "success": true,
+      "serviceCalls": true,
+      "noRawError": true
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "S03",
+    "kind": "SIMULATED controller test",
+    "input": {
+      "mode": "mock",
+      "errorName": "APIConnectionTimeoutError"
+    },
+    "expected": {
+      "http": 502,
+      "message": "Translation failed. Please try again."
+    },
+    "actual": {
+      "http": 502,
+      "body": {
+        "success": false,
+        "message": "Translation failed. Please try again."
+      },
+      "serviceCalls": 1
+    },
+    "checks": {
+      "status": true,
+      "message": true,
+      "success": true,
+      "serviceCalls": true,
+      "noRawError": true
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "S04",
+    "kind": "SIMULATED controller test",
+    "input": {
+      "mode": "(missing)",
+      "errorName": "Error"
+    },
+    "expected": {
+      "http": 503,
+      "message": "Translation mode is not configured."
+    },
+    "actual": {
+      "http": 503,
+      "body": {
+        "success": false,
+        "message": "Translation mode is not configured."
+      },
+      "serviceCalls": 0
+    },
+    "checks": {
+      "status": true,
+      "message": true,
+      "success": true,
+      "serviceCalls": true,
+      "noRawError": true
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "S05",
+    "kind": "SIMULATED controller test",
+    "input": {
+      "mode": "invalid-qa-mode",
+      "errorName": "Error"
+    },
+    "expected": {
+      "http": 503,
+      "message": "Translation mode is not configured."
+    },
+    "actual": {
+      "http": 503,
+      "body": {
+        "success": false,
+        "message": "Translation mode is not configured."
+      },
+      "serviceCalls": 0
+    },
+    "checks": {
+      "status": true,
+      "message": true,
+      "success": true,
+      "serviceCalls": true,
+      "noRawError": true
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "S06",
+    "kind": "SIMULATED service timeout propagation",
+    "input": "Injected in-memory client throws timeout; no SDK instantiation",
+    "expected": "APIConnectionTimeoutError propagated once",
+    "actual": {
+      "caught": "APIConnectionTimeoutError",
+      "simulatedClientCalls": 1
+    },
+    "status": "PASS"
+  }
+]

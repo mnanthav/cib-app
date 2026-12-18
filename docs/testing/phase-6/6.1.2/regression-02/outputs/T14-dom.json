@@ -1,0 +1,56 @@
+{
+  "alerts": [],
+  "explanationHTML": "CiB used <code>Math.floorDiv</code> because Python’s <code>//</code> rounds down, while Java’s <code>/</code> truncates toward zero. The remainder is calculated from that floor-based quotient so it matches Python’s <code>%</code>. The output is <code>-3</code> followed by <code>2</code>.",
+  "explanationInnerText": "CiB used Math.floorDiv because Python’s // rounds down, while Java’s / truncates toward zero. The remainder is calculated from that floor-based quotient so it matches Python’s %. The output is -3 followed by 2.",
+  "explanationTextContent": "CiB used Math.floorDiv because Python’s // rounds down, while Java’s / truncates toward zero. The remainder is calculated from that floor-based quotient so it matches Python’s %. The output is -3 followed by 2.",
+  "inlineCode": [
+    {
+      "tagName": "CODE",
+      "textContent": "Math.floorDiv"
+    },
+    {
+      "tagName": "CODE",
+      "textContent": "//"
+    },
+    {
+      "tagName": "CODE",
+      "textContent": "/"
+    },
+    {
+      "tagName": "CODE",
+      "textContent": "%"
+    },
+    {
+      "tagName": "CODE",
+      "textContent": "-3"
+    },
+    {
+      "tagName": "CODE",
+      "textContent": "2"
+    }
+  ],
+  "mode": "Live",
+  "sourceCode": "a = -7\nb = 3\nprint(a // b)\nprint(a % b)\n",
+  "sourceLanguage": "py",
+  "targetLanguage": "java",
+  "text": "Code{ing} Buddy;\n🔎\n☀️\n🌙\nLogin/Register\nC++\nJavaScript\nPython\nJava\nProjects\nForum\nCompare Languages\nTranslate Code\nCode Translator\n\nTranslate code into another programming language and learn how it works!\n\nSource Language\nC++\nJava\nJavaScript\nPython\nTarget Language\nC++\nJava\nJavaScript\nPython\nCode:\n40 / 4000 characters\nTranslated Code\nTranstate Code\nTranslation complete!\nExplanation Live\n\nCiB used Math.floorDiv because Python’s // rounds down, while Java’s / truncates toward zero. The remainder is calculated from that floor-based quotient so it matches Python’s %. The output is -3 followed by 2.\n\nAI-generated translations may contain errors. Please review and test the translated code yourself before using it!\n\nIcons by Icons8\n\nCreated by Mya Nanthavongdouangsy\nSenior Capstone Project 2026 • California State University, Fullerton\nThank you to Dr. Bruce McKenzie and Dr. Lidia Morrison for making this project possible!",
+  "textareas": [
+    {
+      "clientHeight": 300,
+      "id": "sourceCode",
+      "scrollHeight": 300,
+      "scrollTop": 0
+    },
+    {
+      "clientHeight": 300,
+      "id": "translatedCode",
+      "scrollHeight": 300,
+      "scrollTop": 0
+    }
+  ],
+  "translatedCode": "public class Main {\n    public static void main(String[] args) {\n        int a = -7;\n        int b = 3;\n\n        int quotient = Math.floorDiv(a, b);\n        int remainder = a - quotient * b;\n\n        System.out.println(quotient);\n        System.out.println(remainder);\n    }\n}",
+  "url": "http://localhost:3000/translate",
+  "utc": "2026-12-18T10:40:43.555Z",
+  "warnings": [],
+  "whiteSpace": "pre-wrap"
+}

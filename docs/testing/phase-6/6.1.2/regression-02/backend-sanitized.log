@@ -1,0 +1,44 @@
+2026-12-18T10:37:53.088716+00:00 Started server; pid=40924
+QA_DIAGNOSTIC {"utc":"2026-12-18T10:37:53.153Z","kind":"backend-process-start","node":"v22.24.0","pid":40924}
+QA_DIAGNOSTIC {"utc":"2026-12-18T10:37:54.810Z","kind":"mongodb-connection-start"}
+Server running at http://localhost:5514
+QA_DIAGNOSTIC {"utc":"2026-12-18T10:37:55.369Z","kind":"mongodb-connected","readyState":1}
+Database connection established (host omitted).
+GET /api/health
+GET /api/health 200 2.181 ms - 11
+POST /api/translate
+QA_DIAGNOSTIC {"utc":"2026-12-18T10:38:54.080Z","kind":"translation-start","testId":"T18","attempt":1}
+Translator token usage: { input: 810, output: 362 }
+QA_DIAGNOSTIC {"utc":"2026-12-18T10:38:58.505Z","kind":"translation-returned","testId":"T18","status":"translated"}
+POST /api/translate 200 4426.704 ms - 880
+POST /api/translate
+QA_DIAGNOSTIC {"utc":"2026-12-18T10:39:38.796Z","kind":"translation-start","testId":"T13","attempt":2}
+Translator token usage: { input: 796, output: 275 }
+QA_DIAGNOSTIC {"utc":"2026-12-18T10:39:41.472Z","kind":"translation-returned","testId":"T13","status":"translated"}
+POST /api/translate 200 2677.047 ms - 659
+POST /api/translate
+QA_DIAGNOSTIC {"utc":"2026-12-18T10:40:41.624Z","kind":"translation-start","testId":"T14","attempt":3}
+Translator token usage: { input: 753, output: 157 }
+QA_DIAGNOSTIC {"utc":"2026-12-18T10:40:43.353Z","kind":"translation-returned","testId":"T14","status":"translated"}
+POST /api/translate 200 1730.704 ms - 673
+POST /api/translate
+QA_DIAGNOSTIC {"utc":"2026-12-18T10:40:59.355Z","kind":"translation-start","testId":"T16","attempt":4}
+Translator token usage: { input: 751, output: 189 }
+QA_DIAGNOSTIC {"utc":"2026-12-18T10:41:01.835Z","kind":"translation-returned","testId":"T16","status":"translated"}
+POST /api/translate 200 2480.392 ms - 527
+POST /api/translate
+QA_DIAGNOSTIC {"utc":"2026-12-18T10:41:14.217Z","kind":"translation-start","testId":"T17","attempt":5}
+Translator token usage: { input: 773, output: 216 }
+QA_DIAGNOSTIC {"utc":"2026-12-18T10:41:16.343Z","kind":"translation-returned","testId":"T17","status":"translated"}
+POST /api/translate 200 2126.876 ms - 518
+POST /api/translate
+QA_DIAGNOSTIC {"utc":"2026-12-18T10:41:27.954Z","kind":"translation-start","testId":"T07","attempt":6}
+Translator token usage: { input: 817, output: 416 }
+QA_DIAGNOSTIC {"utc":"2026-12-18T10:41:32.021Z","kind":"translation-returned","testId":"T07","status":"translated"}
+POST /api/translate 200 4067.979 ms - 975
+POST /api/translate
+QA_DIAGNOSTIC {"utc":"2026-12-18T10:41:48.110Z","kind":"translation-start","testId":"T09","attempt":7}
+Translator token usage: { input: 816, output: 256 }
+QA_DIAGNOSTIC {"utc":"2026-12-18T10:41:51.269Z","kind":"translation-returned","testId":"T09","status":"translated"}
+POST /api/translate 200 3159.634 ms - 732
+2026-12-18T10:42:29.112268+00:00 server child exited: 1

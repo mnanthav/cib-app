@@ -1,0 +1,22 @@
+{
+  "test_id": "BASE-T09",
+  "language": "js",
+  "source": "inputs\\T09.js",
+  "source_sha256": "c1498633e5242393fab281afeab4a260aa6db55512ebf59c9417575f2f13b45a",
+  "reviewed_before_execution": true,
+  "utc": "2026-12-18T10:39:33.215984+00:00",
+  "commands": [
+    {
+      "command": [
+        "node.exe",
+        "program.js"
+      ],
+      "exit_code": 0,
+      "stdout": "12\n",
+      "stderr": ""
+    }
+  ],
+  "expected_stdout": "12\n",
+  "actual_stdout": "12\n",
+  "status": "PASS"
+}

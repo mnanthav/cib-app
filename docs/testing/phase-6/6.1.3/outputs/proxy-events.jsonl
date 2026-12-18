@@ -1,0 +1,13 @@
+{"utc":"2026-12-18T10:58:57.119Z","kind":"proxy-start","pid":37940}
+{"utc":"2026-12-18T10:59:13.650Z","kind":"fixture-request","scenario":"X01"}
+{"utc":"2026-12-18T10:59:13.652Z","kind":"fixture-response","scenario":"X01","status":200}
+{"utc":"2026-12-18T10:59:20.436Z","kind":"fixture-request","scenario":"X02"}
+{"utc":"2026-12-18T10:59:20.437Z","kind":"fixture-response","scenario":"X02","status":422}
+{"utc":"2026-12-18T10:59:20.977Z","kind":"fixture-request","scenario":"X03"}
+{"utc":"2026-12-18T10:59:20.978Z","kind":"fixture-response","scenario":"X03","status":502}
+{"utc":"2026-12-18T10:59:29.166Z","kind":"fixture-request","scenario":"X04"}
+{"utc":"2026-12-18T10:59:29.167Z","kind":"fixture-response","scenario":"X04","status":503}
+{"utc":"2026-12-18T10:59:29.692Z","kind":"fixture-request","scenario":"X05"}
+{"utc":"2026-12-18T11:00:29.999Z","kind":"fixture-request","scenario":"X06"}
+{"utc":"2026-12-18T11:00:29.999Z","kind":"fixture-response","scenario":"X06","status":200}
+{"utc":"2026-12-18T11:00:34.707Z","kind":"fixture-response","scenario":"X05","status":200}

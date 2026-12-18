@@ -1,0 +1,77 @@
+{
+  "utc": "2026-12-18T10:00:20.011249+00:00",
+  "settings": {
+    "server": {
+      "MONGO_URI_entry_present": true,
+      "PORT": "5514",
+      "CLIENT_URL": "http://localhost:3000",
+      "NODE_ENV": "development",
+      "OPENAI_API_KEY_entry_present": true,
+      "OPENAI_MODEL": "gpt-6-luna",
+      "TRANSLATION_MODE": "live"
+    },
+    "client": {
+      "HOST": "127.0.0.1",
+      "BROWSER": "none",
+      "REACT_APP_API_URL": "http://127.0.0.1:5514/api"
+    }
+  },
+  "tools": {
+    "node": "v22.24.0",
+    "python": "Python 3.14.3",
+    "g++": "g++ (MinGW.org GCC Build-2) 9.2.0",
+    "javac": "javac 15.0.1",
+    "java": "java version \"15.0.1\" 2020-10-20"
+  },
+  "packages": {
+    "client/react": {
+      "installed": "19.1.1",
+      "locked": "19.1.1",
+      "match": true
+    },
+    "client/react-dom": {
+      "installed": "19.1.1",
+      "locked": "19.1.1",
+      "match": true
+    },
+    "client/react-router-dom": {
+      "installed": "7.18.7",
+      "locked": "7.18.7",
+      "match": true
+    },
+    "client/axios": {
+      "installed": "1.22.0",
+      "locked": "1.22.0",
+      "match": true
+    },
+    "client/react-scripts": {
+      "installed": "5.0.1",
+      "locked": "5.0.1",
+      "match": true
+    },
+    "server/express": {
+      "installed": "5.2.0",
+      "locked": "5.2.0",
+      "match": true
+    },
+    "server/openai": {
+      "installed": "7.72.0",
+      "locked": "7.72.0",
+      "match": true
+    },
+    "server/mongoose": {
+      "installed": "9.13.4",
+      "locked": "9.13.4",
+      "match": true
+    }
+  },
+  "commit": "1decbc710470c6ebcf4f9a6c88ea0ad66af94e03",
+  "branch": "capstone-final",
+  "initial_git_status": " M client/src/pages/Translations/index.jsx\n M server/services/translationService.js\n?? docs/testing/\n",
+  "timeline_found": false,
+  "reasoning_effort": "low",
+  "sdk_retries": 0,
+  "api_timeout_ms": 45000,
+  "client_timeout_ms": 60000,
+  "max_output_tokens": 2000
+}

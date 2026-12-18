@@ -1,0 +1,32 @@
+{
+  "test_id": "T10",
+  "language": "cpp",
+  "source": "outputs\\T10.cpp",
+  "reviewed_before_execution": true,
+  "utc": "2026-12-18T08:27:36.632635+00:00",
+  "commands": [
+    {
+      "command": [
+        "g++.EXE",
+        "-std=c++17",
+        "program.cpp",
+        "-o",
+        "program.exe"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "program.exe"
+      ],
+      "exit_code": 0,
+      "stdout": "12\n",
+      "stderr": ""
+    }
+  ],
+  "expected_stdout": "12\n",
+  "actual_stdout": "12\n",
+  "status": "PASS"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "X05",
+  "kind": "SIMULATED HTTP/UI fixture",
+  "utc": "2026-12-18T11:00:29.960Z",
+  "expected": "SIMULATED delayed server: existing 60-second Axios timeout clears loading and enables form",
+  "actual": {
+    "alerts": [
+      "Translation timed out ): Please try again."
+    ],
+    "explanation": "",
+    "inlineCode": [],
+    "loading": false,
+    "sourceDisabled": false,
+    "sourceLanguage": "js",
+    "sourceLength": 29,
+    "status": "",
+    "targetLanguage": "py",
+    "text": "Code{ing} Buddy;\n🔎\n☀️\n🌙\nLogin/Register\nC++\nJavaScript\nPython\nJava\nProjects\nForum\nCompare Languages\nTranslate Code\nCode Translator\n\nTranslate code into another programming language and learn how it works!\n\nTranslation timed out ): Please try again.\nSource Language\nC++\nJava\nJavaScript\nPython\nTarget Language\nC++\nJava\nJavaScript\nPython\nCode:\n29 / 4000 characters\nTranslated Code\nTranstate Code\n\nAI-generated translations may contain errors. Please review and test the translated code yourself before using it!\n\nIcons by Icons8\n\nCreated by Mya Nanthavongdouangsy\nSenior Capstone Project 2026 • California State University, Fullerton\nThank you to Dr. Bruce McKenzie and Dr. Lidia Morrison for making this project possible!",
+    "translatedCode": ""
+  },
+  "apiResponsesBefore": 22,
+  "apiResponsesAfter": 22,
+  "apiResponseDelta": 0,
+  "screenshot": "screenshots/X05.jpg"
+}

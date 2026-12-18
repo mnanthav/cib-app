@@ -182,6 +182,30 @@ function Translation() {
     }
     //--------------------------------- handleSubmit() -> END
 
+    /**---------------------------------------------------- formatInlineCode:
+     *  Converts text inside backticks (ex. `text`)
+     *  -> inline code elements
+    ----------------------------------------------------**/
+    function formatInlineCode(text) {
+
+
+        // Seperate text without backticks
+        return text.split(/(`[^`]+`)/g).map((part, index) => {
+
+            // Find and return enclosed text as code element
+            if (part.startsWith('`') && part.endsWith('`')) {
+                return (
+                    <code key={index}>
+                        {part.slice(1, -1)}
+                    </code>
+                );
+            }
+
+            // Return regular text
+            return part;
+        });
+    }
+
     //==================================================================== MAIN RENDER
     return (
         <Container className="py-4 mb-5">
@@ -205,7 +229,7 @@ function Translation() {
                             <ul className="mb-0">
                                 {errorWarnings.map((warning, index) => (
                                     <li key={index}>
-                                        {warning}
+                                        {formatInlineCode(warning)}
                                     </li>
                                 ))}
                             </ul>
@@ -359,7 +383,7 @@ function Translation() {
                     <p
                         style={{ whiteSpace: 'pre-wrap' }}
                     >
-                        {result.data.explanation}
+                        {formatInlineCode(result.data.explanation)}
                     </p>
                     
                     {result.data.warnings?.length > 0 && (
@@ -370,7 +394,7 @@ function Translation() {
                             <ul className="mb-0">
                                 {result.data.warnings.map((warning, index) => (
                                     <li key={index}>
-                                        {warning}
+                                        {formatInlineCode(warning)}
                                     </li>
                                 ))}
                             </ul>

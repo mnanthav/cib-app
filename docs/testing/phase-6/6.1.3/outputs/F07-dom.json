@@ -1,0 +1,25 @@
+{
+  "id": "F07",
+  "kind": "ACTUAL browser integration",
+  "utc": "2026-12-18T10:57:39.705Z",
+  "expected": "Unsupported mock message; cleared loading; enabled form",
+  "actual": {
+    "alerts": [
+      "Mock mode only provides test for (js -> py) hello world output"
+    ],
+    "explanation": "",
+    "inlineCode": [],
+    "loading": false,
+    "sourceDisabled": false,
+    "sourceLanguage": "js",
+    "sourceLength": 16,
+    "status": "",
+    "targetLanguage": "py",
+    "text": "Code{ing} Buddy;\n🔎\n☀️\n🌙\nLogin/Register\nC++\nJavaScript\nPython\nJava\nProjects\nForum\nCompare Languages\nTranslate Code\nCode Translator\n\nTranslate code into another programming language and learn how it works!\n\nMock mode only provides test for (js -> py) hello world output\nSource Language\nC++\nJava\nJavaScript\nPython\nTarget Language\nC++\nJava\nJavaScript\nPython\nCode:\n16 / 4000 characters\nTranslated Code\nTranstate Code\n\nAI-generated translations may contain errors. Please review and test the translated code yourself before using it!\n\nIcons by Icons8\n\nCreated by Mya Nanthavongdouangsy\nSenior Capstone Project 2026 • California State University, Fullerton\nThank you to Dr. Bruce McKenzie and Dr. Lidia Morrison for making this project possible!",
+    "translatedCode": ""
+  },
+  "apiResponsesBefore": 20,
+  "apiResponsesAfter": 21,
+  "apiResponseDelta": 1,
+  "screenshot": "screenshots/F07.jpg"
+}

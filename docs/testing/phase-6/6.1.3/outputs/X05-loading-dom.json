@@ -1,0 +1,23 @@
+{
+  "id": "X05-loading",
+  "kind": "SIMULATED HTTP/UI fixture",
+  "utc": "2026-12-18T10:59:30.127Z",
+  "expected": "SIMULATED delayed server: loading visible; input controls disabled",
+  "actual": {
+    "alerts": [],
+    "explanation": "",
+    "inlineCode": [],
+    "loading": true,
+    "sourceDisabled": true,
+    "sourceLanguage": "js",
+    "sourceLength": 29,
+    "status": "Translation in progress",
+    "targetLanguage": "py",
+    "text": "Code{ing} Buddy;\n🔎\n☀️\n🌙\nLogin/Register\nC++\nJavaScript\nPython\nJava\nProjects\nForum\nCompare Languages\nTranslate Code\nCode Translator\n\nTranslate code into another programming language and learn how it works!\n\nSource Language\nC++\nJava\nJavaScript\nPython\nTarget Language\nC++\nJava\nJavaScript\nPython\nCode:\n29 / 4000 characters\nTranslated Code\n Translating...\nTranslation in progress\n\nAI-generated translations may contain errors. Please review and test the translated code yourself before using it!\n\nIcons by Icons8\n\nCreated by Mya Nanthavongdouangsy\nSenior Capstone Project 2026 • California State University, Fullerton\nThank you to Dr. Bruce McKenzie and Dr. Lidia Morrison for making this project possible!",
+    "translatedCode": ""
+  },
+  "apiResponsesBefore": 22,
+  "apiResponsesAfter": 22,
+  "apiResponseDelta": 0,
+  "screenshot": "screenshots/X05-loading.jpg"
+}
