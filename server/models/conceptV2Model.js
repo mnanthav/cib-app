@@ -167,7 +167,7 @@ const conceptSchema = new Schema({
         trim: true
     },
 
-    //------------------------------------------------------ : Display order
+    //------------------------------------------------------ : order
     order: {
         type: Number,
         required: true,
