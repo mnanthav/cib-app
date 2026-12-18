@@ -7,6 +7,8 @@
 
 //======================================================================================
 //---------------------------------------------------------------------------- [IMPORTS]
+const { createHash, timingSafeEqual } = require("node:crypto");
+
 const {
 	LANGUAGES,
 	MAX_CODE_LENGTH
@@ -56,22 +58,59 @@ function isLanguageValid(value) {
 ----------------------------------------------------**/
 async function translate(req, res) {
 
-    // Temp restrict translation -> local dev
-    // - Deployment access controls handled seperately
-    if (
+    //========================================================== TRANSLATION ACCESS
+
+    // Require access code for production
+    const requiresAccessCode =
         process.env.NODE_ENV !== "development" ||
-        process.env.VERCEL
-    ) {
-        return res.status(503).json({
-            success: false,
-            message: "Translation is currently unavailable."
-        });
+        Boolean(process.env.VERCEL);
+
+    if (requiresAccessCode) {
+
+        // Fetch deployment configs
+        const enabled = process.env.TRANSLATION_ENABLED;
+        const accessCode = process.env.TRANSLATION_ACCESS_CODE;
+
+        // Disable translations if:
+        // - intentionally disabled or no access code
+        if (
+            enabled !== "true" ||
+            !accessCode
+        ) {
+            return res.status(503).json({
+                success: false,
+                message: "Translation is currently unavailable."
+            });
+        }
+
+        // REQ access code from user
+        const submittedCode = req.get("X-CiB-Access-Code") || "";
+
+        // Hash both codes so `timingSafeEqual` can compare accurately
+        const expectedHash = createHash("sha256")
+            .update(accessCode)
+            .digest();
+
+        const submittedHash = createHash("sha256")
+            .update(submittedCode)
+            .digest();
+
+        // Reject unauthorized users (no translator)
+        if (
+            !submittedCode ||
+            !timingSafeEqual(expectedHash, submittedHash)
+        ) {
+            return res.status(403).json({
+                success: false,
+                message: "Enter a valid access code to translate."
+            });
+        }
     }
 
     // Get translation mode
     const mode = process.env.TRANSLATION_MODE;
 
-    // Ensure `mode` is configured before processing request
+    // Ensure `mode` is configured
     if (
         mode !== "mock" &&
         mode !== "live"
