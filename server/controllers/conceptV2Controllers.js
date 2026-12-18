@@ -144,7 +144,6 @@ const getConcept = async (req, res) => {
 
         // Error if no concept is found
         if (!concept) {
-
             return handleNotFound(
                 res,
                 `Concept '${slug}' not found ):`

@@ -24,7 +24,7 @@ const conceptsData = [
                 codeInput: '#include <iostream>\n\nint main() {\n    std::cout << "Hello World" << std::endl;\n    return 0;\n}',
                 codeOutput: "Hello World",
                 codeExplanation: "C++ uses std::cout to display something to the console. Think of << as sending whatever's on its right over to the console!",
-                notes: [
+                notes: [ 
                     "Don't forget to include the iostream header!",
                     "std::endl moves us onto the next line."
                 ]

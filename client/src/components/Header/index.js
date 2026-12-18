@@ -1,5 +1,5 @@
 /*======================================================================================
-  PATH: ./client/src/components/Header
+  PATH: ./client/src/components/Header/
   -> FILE: index.js
   -------------------------------------------------
   DESCRIPTION: 
@@ -112,7 +112,8 @@ function Header() {
                   <Col key={lang.code} xs={12} sm="auto">
                     <Dropdown as={ButtonGroup} className="w-100">
                       <Button
-                        as={NavLink} to={`/lang/${lang.code}/overview`}
+                        as={NavLink} 
+                        to={`/lang/${lang.code}/overview`}
                         variant={lang.variant}
                         className="w-100"
                       >
@@ -125,13 +126,15 @@ function Header() {
                       />
                       <Dropdown.Menu>
                         <Dropdown.Item 
-                          as={NavLink} to={`/lang/${lang.code}/quick-ref`}
+                          as={NavLink} 
+                          to={`/lang/${lang.code}/quick-ref`}
                           disabled
                         >
                           Quick Reference
                         </Dropdown.Item>
                         <Dropdown.Item
-                          as={NavLink} to={`/lang/${lang.code}/quizzes`}
+                          as={NavLink} 
+                          to={`/lang/${lang.code}/quizzes`}
                           disabled
                         >
                           Quizzes
@@ -142,7 +145,8 @@ function Header() {
                 ))}
                 <Col xs={12} sm="auto">
                   <Nav.Link
-                    as={Link} to="/projects"
+                    as={Link} 
+                    to="/projects"
                     className="px-2"
                     disabled
                   >
@@ -151,26 +155,29 @@ function Header() {
                 </Col>
                 <Col xs={12} sm="auto">
                   <Nav.Link
-                    as={Link} to="/forum"
+                    as={Link} 
+                    to="/forum"
                     className="px-2"
                     disabled
                   >
                     Forum
                   </Nav.Link>
                 </Col>
+                {/**--------------------------------- comparisons */}
                 <Col xs={12} sm="auto">
                   <Nav.Link
-                    as={Link} to="/compare"
+                    as={Link} 
+                    to="/compare"
                     className="px-2"
-                    disabled
                   >
                     Compare Languages
                   </Nav.Link>
                 </Col>
-                {/**--------------------------------- translator */}
+                {/**--------------------------------- translations */}
                 <Col xs={12} sm="auto">
                     <Nav.Link
-                        as={NavLink} to="/translate"
+                        as={NavLink} 
+                        to="/translate"
                         className="px-2"
                     >
                         Translate Code
@@ -184,10 +191,11 @@ function Header() {
     </Navbar>
   );
 };
-//------------------------------------------------------------------
-// Export:
-//------------------------------------------------------------------
+
+//======================================================================================
+//----------------------------------------------------------------------------- [EXPORT]
 export default Header;
+
 //===========================================================================
 
 //-----------------------------
