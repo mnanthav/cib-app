@@ -128,7 +128,6 @@ function Header() {
                         <Dropdown.Item 
                           as={NavLink} 
                           to={`/lang/${lang.code}/quick-ref`}
-                          disabled
                         >
                           Quick Reference
                         </Dropdown.Item>
