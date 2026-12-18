@@ -1,0 +1,40 @@
+{
+  "test_id": "E06-js",
+  "module": "control-flow",
+  "concept_slug": "if-else",
+  "language": "js",
+  "original_codeInput": "let age = 20;\nif (age >= 18) {\n    console.log(\"Adult\");\n} else {\n    console.log(\"Minor\");\n}",
+  "stored_codeOutput": "Adult",
+  "source_sha256": "b03f313316e71580694ce4a77a239fabdb5d6f2152f06cb9f431d98e8ed8d340",
+  "utc": "2026-12-18T11:34:06.465989+00:00",
+  "reviewed_before_execution": true,
+  "safety_review": "Read all 80 source fixtures before batch: declarations, bounded loops, standard collections, methods/classes and console output only. No file/network/process/dynamic execution or credentials.",
+  "standalone": true,
+  "wrapper": null,
+  "runtime_versions": {
+    "node": {
+      "command": [
+        "node.exe",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "v22.24.0\n",
+      "stderr": ""
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "node.exe",
+        "program.js"
+      ],
+      "exit_code": 0,
+      "stdout": "Adult\n",
+      "stderr": ""
+    }
+  ],
+  "execution_status": "PASS",
+  "actual_stdout": "Adult\n",
+  "output_status": "PASS",
+  "normalization": "CRLF/CR to LF; remove terminal LF characters only. Preserve spaces and internal blank lines; no unordered-output exceptions needed (sets print size only)."
+}

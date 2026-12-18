@@ -1,0 +1,323 @@
+{
+  "utc": "2026-12-18T11:36:48.963Z",
+  "connected": {
+    "utc": "2026-12-18T11:36:07.408Z",
+    "readyState": 1,
+    "autoIndex": false,
+    "autoCreate": false
+  },
+  "counts": {
+    "seed": 20,
+    "database": 20,
+    "api_list": 20
+  },
+  "modules_match": true,
+  "extra_database_slugs": [],
+  "extra_api_slugs": [],
+  "results": [
+    {
+      "slug": "hello-world",
+      "status": "PASS",
+      "differences": {
+        "seed_database": [],
+        "database_api_list": [],
+        "database_api_slug": []
+      }
+    },
+    {
+      "slug": "variables",
+      "status": "PASS",
+      "differences": {
+        "seed_database": [],
+        "database_api_list": [],
+        "database_api_slug": []
+      }
+    },
+    {
+      "slug": "data-types",
+      "status": "PASS",
+      "differences": {
+        "seed_database": [],
+        "database_api_list": [],
+        "database_api_slug": []
+      }
+    },
+    {
+      "slug": "constants",
+      "status": "PASS",
+      "differences": {
+        "seed_database": [],
+        "database_api_list": [],
+        "database_api_slug": []
+      }
+    },
+    {
+      "slug": "operators",
+      "status": "PASS",
+      "differences": {
+        "seed_database": [],
+        "database_api_list": [],
+        "database_api_slug": []
+      }
+    },
+    {
+      "slug": "if-else",
+      "status": "PASS",
+      "differences": {
+        "seed_database": [],
+        "database_api_list": [],
+        "database_api_slug": []
+      }
+    },
+    {
+      "slug": "switch-match",
+      "status": "PASS",
+      "differences": {
+        "seed_database": [],
+        "database_api_list": [],
+        "database_api_slug": []
+      }
+    },
+    {
+      "slug": "for-loops",
+      "status": "PASS",
+      "differences": {
+        "seed_database": [],
+        "database_api_list": [],
+        "database_api_slug": []
+      }
+    },
+    {
+      "slug": "while-loops",
+      "status": "PASS",
+      "differences": {
+        "seed_database": [],
+        "database_api_list": [],
+        "database_api_slug": []
+      }
+    },
+    {
+      "slug": "break-continue",
+      "status": "PASS",
+      "differences": {
+        "seed_database": [],
+        "database_api_list": [],
+        "database_api_slug": []
+      }
+    },
+    {
+      "slug": "arrays-lists",
+      "status": "PASS",
+      "differences": {
+        "seed_database": [],
+        "database_api_list": [],
+        "database_api_slug": []
+      }
+    },
+    {
+      "slug": "strings",
+      "status": "PASS",
+      "differences": {
+        "seed_database": [],
+        "database_api_list": [],
+        "database_api_slug": []
+      }
+    },
+    {
+      "slug": "maps-dictionaries",
+      "status": "PASS",
+      "differences": {
+        "seed_database": [],
+        "database_api_list": [],
+        "database_api_slug": []
+      }
+    },
+    {
+      "slug": "sets",
+      "status": "PASS",
+      "differences": {
+        "seed_database": [],
+        "database_api_list": [],
+        "database_api_slug": []
+      }
+    },
+    {
+      "slug": "accessing-elements",
+      "status": "PASS",
+      "differences": {
+        "seed_database": [],
+        "database_api_list": [],
+        "database_api_slug": []
+      }
+    },
+    {
+      "slug": "functions",
+      "status": "PASS",
+      "differences": {
+        "seed_database": [],
+        "database_api_list": [],
+        "database_api_slug": []
+      }
+    },
+    {
+      "slug": "parameters",
+      "status": "PASS",
+      "differences": {
+        "seed_database": [],
+        "database_api_list": [],
+        "database_api_slug": []
+      }
+    },
+    {
+      "slug": "return-values",
+      "status": "PASS",
+      "differences": {
+        "seed_database": [],
+        "database_api_list": [],
+        "database_api_slug": []
+      }
+    },
+    {
+      "slug": "classes",
+      "status": "PASS",
+      "differences": {
+        "seed_database": [],
+        "database_api_list": [],
+        "database_api_slug": []
+      }
+    },
+    {
+      "slug": "constructors",
+      "status": "PASS",
+      "differences": {
+        "seed_database": [],
+        "database_api_list": [],
+        "database_api_slug": []
+      }
+    }
+  ],
+  "requests": [
+    {
+      "route": "GET /api/health",
+      "status": 200,
+      "utc": "2026-12-18T11:36:48.008Z"
+    },
+    {
+      "route": "GET /api/concepts/modules",
+      "status": 200,
+      "utc": "2026-12-18T11:36:48.013Z"
+    },
+    {
+      "route": "GET /api/concepts/list",
+      "status": 200,
+      "utc": "2026-12-18T11:36:48.111Z"
+    },
+    {
+      "route": "GET /api/concepts/slug/hello-world",
+      "status": 200,
+      "utc": "2026-12-18T11:36:48.153Z"
+    },
+    {
+      "route": "GET /api/concepts/slug/variables",
+      "status": 200,
+      "utc": "2026-12-18T11:36:48.206Z"
+    },
+    {
+      "route": "GET /api/concepts/slug/data-types",
+      "status": 200,
+      "utc": "2026-12-18T11:36:48.248Z"
+    },
+    {
+      "route": "GET /api/concepts/slug/constants",
+      "status": 200,
+      "utc": "2026-12-18T11:36:48.290Z"
+    },
+    {
+      "route": "GET /api/concepts/slug/operators",
+      "status": 200,
+      "utc": "2026-12-18T11:36:48.332Z"
+    },
+    {
+      "route": "GET /api/concepts/slug/if-else",
+      "status": 200,
+      "utc": "2026-12-18T11:36:48.378Z"
+    },
+    {
+      "route": "GET /api/concepts/slug/switch-match",
+      "status": 200,
+      "utc": "2026-12-18T11:36:48.415Z"
+    },
+    {
+      "route": "GET /api/concepts/slug/for-loops",
+      "status": 200,
+      "utc": "2026-12-18T11:36:48.458Z"
+    },
+    {
+      "route": "GET /api/concepts/slug/while-loops",
+      "status": 200,
+      "utc": "2026-12-18T11:36:48.503Z"
+    },
+    {
+      "route": "GET /api/concepts/slug/break-continue",
+      "status": 200,
+      "utc": "2026-12-18T11:36:48.544Z"
+    },
+    {
+      "route": "GET /api/concepts/slug/arrays-lists",
+      "status": 200,
+      "utc": "2026-12-18T11:36:48.586Z"
+    },
+    {
+      "route": "GET /api/concepts/slug/strings",
+      "status": 200,
+      "utc": "2026-12-18T11:36:48.630Z"
+    },
+    {
+      "route": "GET /api/concepts/slug/maps-dictionaries",
+      "status": 200,
+      "utc": "2026-12-18T11:36:48.671Z"
+    },
+    {
+      "route": "GET /api/concepts/slug/sets",
+      "status": 200,
+      "utc": "2026-12-18T11:36:48.713Z"
+    },
+    {
+      "route": "GET /api/concepts/slug/accessing-elements",
+      "status": 200,
+      "utc": "2026-12-18T11:36:48.754Z"
+    },
+    {
+      "route": "GET /api/concepts/slug/functions",
+      "status": 200,
+      "utc": "2026-12-18T11:36:48.796Z"
+    },
+    {
+      "route": "GET /api/concepts/slug/parameters",
+      "status": 200,
+      "utc": "2026-12-18T11:36:48.837Z"
+    },
+    {
+      "route": "GET /api/concepts/slug/return-values",
+      "status": 200,
+      "utc": "2026-12-18T11:36:48.880Z"
+    },
+    {
+      "route": "GET /api/concepts/slug/classes",
+      "status": 200,
+      "utc": "2026-12-18T11:36:48.921Z"
+    },
+    {
+      "route": "GET /api/concepts/slug/constructors",
+      "status": 200,
+      "utc": "2026-12-18T11:36:48.963Z"
+    }
+  ],
+  "metadata_excluded": [
+    "_id",
+    "__v",
+    "createdAt",
+    "updatedAt"
+  ],
+  "defaults": "Compare to schema-normalized local seed; optional schema defaults are explicit, no silent trimming or output normalization in database comparisons."
+}

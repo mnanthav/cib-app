@@ -1,0 +1,64 @@
+{
+  "message": "Concept retrieved successfully (:",
+  "data": {
+    "_id": "6b235b4344fedc9732b0f4fe",
+    "slug": "constructors",
+    "__v": 0,
+    "description": "Our dogs can bark now, but they deserve their own names too! Constructors help us set up an object's starting information when we create it.",
+    "elements": [
+      {
+        "langSlug": "cpp",
+        "slug": "capstone-final",
+        "title": "",
+        "order": 0,
+        "definition": "",
+        "codeInput": "#include <iostream>\n#include <string>\n\nclass Dog {\npublic:\n    std::string name;\n\n    Dog(std::string dogName) {\n        name = dogName;\n    }\n};\n\nint main() {\n    Dog dog(\"Max\");\n    std::cout << dog.name;\n    return 0;\n}",
+        "codeOutput": "Max",
+        "codeExplanation": "Notice how our constructor has the same name as the class? When we create a Dog, its constructor receives a name and stores it inside the object.",
+        "notes": [],
+        "tags": []
+      },
+      {
+        "langSlug": "js",
+        "slug": "capstone-final",
+        "title": "",
+        "order": 0,
+        "definition": "",
+        "codeInput": "class Dog {\n    constructor(name) {\n        this.name = name;\n    }\n}\n\nconst dog = new Dog(\"Max\");\nconsole.log(dog.name);",
+        "codeOutput": "Max",
+        "codeExplanation": "JS has a special constructor method that runs when we use new. this.name refers to the property belonging to our specific dog.",
+        "notes": [],
+        "tags": []
+      },
+      {
+        "langSlug": "py",
+        "slug": "capstone-final",
+        "title": "",
+        "order": 0,
+        "definition": "",
+        "codeInput": "class Dog:\n    def __init__(self, name):\n        self.name = name\n\ndog = Dog(\"Max\")\nprint(dog.name)",
+        "codeOutput": "Max",
+        "codeExplanation": "Python uses __init__() to set up an object after it's created. We give our dog a name and store it using self.name. Welcome to the family, Max!",
+        "notes": [],
+        "tags": []
+      },
+      {
+        "langSlug": "java",
+        "slug": "capstone-final",
+        "title": "",
+        "order": 0,
+        "definition": "",
+        "codeInput": "class Dog {\n    String name;\n\n    Dog(String name) {\n        this.name = name;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Dog dog = new Dog(\"Max\");\n        System.out.println(dog.name);\n    }\n}",
+        "codeOutput": "Max",
+        "codeExplanation": "Java's constructor shares the class name, just like C++. this.name refers to the object's property, while name refers to the parameter we received.",
+        "notes": [],
+        "tags": []
+      }
+    ],
+    "level": "beginner",
+    "moduleSlug": "functions-oop",
+    "order": 5,
+    "tags": [],
+    "title": "Constructors"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "test_id": "E18-js",
+  "module": "functions-oop",
+  "concept_slug": "return-values",
+  "language": "js",
+  "original_codeInput": "function add(a, b) {\n    return a + b;\n}\n\nconsole.log(add(5, 3));",
+  "stored_codeOutput": "8",
+  "source_sha256": "c1bbfaeef713bc559aa9c187cf4b7fcd65bde9fe9f043ed685ef47ddb0421b17",
+  "utc": "2026-12-18T11:34:24.219905+00:00",
+  "reviewed_before_execution": true,
+  "safety_review": "Read all 80 source fixtures before batch: declarations, bounded loops, standard collections, methods/classes and console output only. No file/network/process/dynamic execution or credentials.",
+  "standalone": true,
+  "wrapper": null,
+  "runtime_versions": {
+    "node": {
+      "command": [
+        "node.exe",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "v22.24.0\n",
+      "stderr": ""
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "node.exe",
+        "program.js"
+      ],
+      "exit_code": 0,
+      "stdout": "8\n",
+      "stderr": ""
+    }
+  ],
+  "execution_status": "PASS",
+  "actual_stdout": "8\n",
+  "output_status": "PASS",
+  "normalization": "CRLF/CR to LF; remove terminal LF characters only. Preserve spaces and internal blank lines; no unordered-output exceptions needed (sets print size only)."
+}

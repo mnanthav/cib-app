@@ -1,0 +1,60 @@
+{
+  "test_id": "E17-java",
+  "module": "functions-oop",
+  "concept_slug": "parameters",
+  "language": "java",
+  "original_codeInput": "public class Main {\n    static void greet(String name) {\n        System.out.println(\"Hello \" + name);\n    }\n\n    public static void main(String[] args) {\n        greet(\"Alex\");\n    }\n}",
+  "stored_codeOutput": "Hello Alex",
+  "source_sha256": "e0c7e543a5260b1acb8f0e69c7a31cd55154583f785caa9b6da98d790ed3b727",
+  "utc": "2026-12-18T11:34:22.978591+00:00",
+  "reviewed_before_execution": true,
+  "safety_review": "Read all 80 source fixtures before batch: declarations, bounded loops, standard collections, methods/classes and console output only. No file/network/process/dynamic execution or credentials.",
+  "standalone": true,
+  "wrapper": null,
+  "runtime_versions": {
+    "java": {
+      "command": [
+        "java.EXE",
+        "-version"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "java version \"15.0.1\" 2020-10-20\nJava(TM) SE Runtime Environment (build 15.0.1+9-18)\nJava HotSpot(TM) 64-Bit Server VM (build 15.0.1+9-18, mixed mode, sharing)\n"
+    },
+    "javac": {
+      "command": [
+        "javac.EXE",
+        "-version"
+      ],
+      "exit_code": 0,
+      "stdout": "javac 15.0.1\n",
+      "stderr": ""
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "javac.EXE",
+        "Main.java"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "java.EXE",
+        "-cp",
+        ".",
+        "Main"
+      ],
+      "exit_code": 0,
+      "stdout": "Hello Alex\n",
+      "stderr": ""
+    }
+  ],
+  "execution_status": "PASS",
+  "actual_stdout": "Hello Alex\n",
+  "output_status": "PASS",
+  "normalization": "CRLF/CR to LF; remove terminal LF characters only. Preserve spaces and internal blank lines; no unordered-output exceptions needed (sets print size only)."
+}

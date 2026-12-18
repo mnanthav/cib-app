@@ -1,0 +1,60 @@
+{
+  "test_id": "E20-java",
+  "module": "functions-oop",
+  "concept_slug": "constructors",
+  "language": "java",
+  "original_codeInput": "class Dog {\n    String name;\n\n    Dog(String name) {\n        this.name = name;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Dog dog = new Dog(\"Max\");\n        System.out.println(dog.name);\n    }\n}",
+  "stored_codeOutput": "Max",
+  "source_sha256": "63c8d8eda137ec12a97620e2ce260fe2b91b9cefa5a2f74de9a0f7c37ec3fca1",
+  "utc": "2026-12-18T11:34:27.185155+00:00",
+  "reviewed_before_execution": true,
+  "safety_review": "Read all 80 source fixtures before batch: declarations, bounded loops, standard collections, methods/classes and console output only. No file/network/process/dynamic execution or credentials.",
+  "standalone": true,
+  "wrapper": null,
+  "runtime_versions": {
+    "java": {
+      "command": [
+        "java.EXE",
+        "-version"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "java version \"15.0.1\" 2020-10-20\nJava(TM) SE Runtime Environment (build 15.0.1+9-18)\nJava HotSpot(TM) 64-Bit Server VM (build 15.0.1+9-18, mixed mode, sharing)\n"
+    },
+    "javac": {
+      "command": [
+        "javac.EXE",
+        "-version"
+      ],
+      "exit_code": 0,
+      "stdout": "javac 15.0.1\n",
+      "stderr": ""
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "javac.EXE",
+        "Main.java"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "java.EXE",
+        "-cp",
+        ".",
+        "Main"
+      ],
+      "exit_code": 0,
+      "stdout": "Max\n",
+      "stderr": ""
+    }
+  ],
+  "execution_status": "PASS",
+  "actual_stdout": "Max\n",
+  "output_status": "PASS",
+  "normalization": "CRLF/CR to LF; remove terminal LF characters only. Preserve spaces and internal blank lines; no unordered-output exceptions needed (sets print size only)."
+}

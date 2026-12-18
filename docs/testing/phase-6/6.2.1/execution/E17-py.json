@@ -1,0 +1,41 @@
+{
+  "test_id": "E17-py",
+  "module": "functions-oop",
+  "concept_slug": "parameters",
+  "language": "py",
+  "original_codeInput": "def greet(name):\n    print(\"Hello \" + name)\n\ngreet(\"Alex\")",
+  "stored_codeOutput": "Hello Alex",
+  "source_sha256": "6d7254efa3dbd6737cf2a375bd0ec5b127d202c947d5dd8b01be7a3cf9bfdc5a",
+  "utc": "2026-12-18T11:34:22.903896+00:00",
+  "reviewed_before_execution": true,
+  "safety_review": "Read all 80 source fixtures before batch: declarations, bounded loops, standard collections, methods/classes and console output only. No file/network/process/dynamic execution or credentials.",
+  "standalone": true,
+  "wrapper": null,
+  "runtime_versions": {
+    "python": {
+      "command": [
+        "python.EXE",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Python 3.14.3\n",
+      "stderr": ""
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "python.EXE",
+        "-I",
+        "program.py"
+      ],
+      "exit_code": 0,
+      "stdout": "Hello Alex\n",
+      "stderr": ""
+    }
+  ],
+  "execution_status": "PASS",
+  "actual_stdout": "Hello Alex\n",
+  "output_status": "PASS",
+  "normalization": "CRLF/CR to LF; remove terminal LF characters only. Preserve spaces and internal blank lines; no unordered-output exceptions needed (sets print size only)."
+}

@@ -1,0 +1,66 @@
+{
+  "message": "Concept retrieved successfully (:",
+  "data": {
+    "_id": "6b235b4344fedc9732b0f4f6",
+    "slug": "strings",
+    "__v": 0,
+    "description": "Names, messages, usernames, and even everything CiB is saying right now! Strings allow our programs to work with text.",
+    "elements": [
+      {
+        "langSlug": "cpp",
+        "slug": "capstone-final",
+        "title": "",
+        "order": 0,
+        "definition": "",
+        "codeInput": "#include <iostream>\n#include <string>\n\nint main() {\n    std::string name = \"Alex\";\n    std::cout << name.length();\n    return 0;\n}",
+        "codeOutput": "4",
+        "codeExplanation": "We store Alex inside a string and call length() to see how long it is. Since our example contains four letters, we get 4!",
+        "notes": [],
+        "tags": []
+      },
+      {
+        "langSlug": "js",
+        "slug": "capstone-final",
+        "title": "",
+        "order": 0,
+        "definition": "",
+        "codeInput": "let name = \"Alex\";\nconsole.log(name.length);",
+        "codeOutput": "4",
+        "codeExplanation": "JS gives us a handy length property to check the length of a string. Notice that we're not using parentheses this time!",
+        "notes": [
+          "length is a property in JavaScript, not a method."
+        ],
+        "tags": []
+      },
+      {
+        "langSlug": "py",
+        "slug": "capstone-final",
+        "title": "",
+        "order": 0,
+        "definition": "",
+        "codeInput": "name = \"Alex\"\nprint(len(name))",
+        "codeOutput": "4",
+        "codeExplanation": "Instead of using name.length, Python has a built-in function called len(). Give it our string and it'll tell us its length!",
+        "notes": [],
+        "tags": []
+      },
+      {
+        "langSlug": "java",
+        "slug": "capstone-final",
+        "title": "",
+        "order": 0,
+        "definition": "",
+        "codeInput": "public class Main {\n    public static void main(String[] args) {\n        String name = \"Alex\";\n        System.out.println(name.length());\n    }\n}",
+        "codeOutput": "4",
+        "codeExplanation": "Java uses the String class for text. Just like our C++ example, length() gives us the length of the string.",
+        "notes": [],
+        "tags": []
+      }
+    ],
+    "level": "beginner",
+    "moduleSlug": "data-structures",
+    "order": 2,
+    "tags": [],
+    "title": "Strings"
+  }
+}

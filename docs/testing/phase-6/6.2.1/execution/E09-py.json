@@ -1,0 +1,41 @@
+{
+  "test_id": "E09-py",
+  "module": "control-flow",
+  "concept_slug": "while-loops",
+  "language": "py",
+  "original_codeInput": "i = 1\nwhile i <= 3:\n    print(i)\n    i += 1",
+  "stored_codeOutput": "1\n2\n3",
+  "source_sha256": "652ad0188325cac24b706b1cb208075bea6658b27d3532f5381ba3fd0be7c111",
+  "utc": "2026-12-18T11:34:11.294677+00:00",
+  "reviewed_before_execution": true,
+  "safety_review": "Read all 80 source fixtures before batch: declarations, bounded loops, standard collections, methods/classes and console output only. No file/network/process/dynamic execution or credentials.",
+  "standalone": true,
+  "wrapper": null,
+  "runtime_versions": {
+    "python": {
+      "command": [
+        "python.EXE",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Python 3.14.3\n",
+      "stderr": ""
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "python.EXE",
+        "-I",
+        "program.py"
+      ],
+      "exit_code": 0,
+      "stdout": "1\n2\n3\n",
+      "stderr": ""
+    }
+  ],
+  "execution_status": "PASS",
+  "actual_stdout": "1\n2\n3\n",
+  "output_status": "PASS",
+  "normalization": "CRLF/CR to LF; remove terminal LF characters only. Preserve spaces and internal blank lines; no unordered-output exceptions needed (sets print size only)."
+}

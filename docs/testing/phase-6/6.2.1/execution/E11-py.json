@@ -1,0 +1,41 @@
+{
+  "test_id": "E11-py",
+  "module": "data-structures",
+  "concept_slug": "arrays-lists",
+  "language": "py",
+  "original_codeInput": "numbers = [10, 20, 30]\nfor number in numbers:\n    print(number)",
+  "stored_codeOutput": "10\n20\n30",
+  "source_sha256": "ef7074948d335c40315507aa0fed4ea18f934427edc9e5a12a83e99b5ba7a393",
+  "utc": "2026-12-18T11:34:14.113403+00:00",
+  "reviewed_before_execution": true,
+  "safety_review": "Read all 80 source fixtures before batch: declarations, bounded loops, standard collections, methods/classes and console output only. No file/network/process/dynamic execution or credentials.",
+  "standalone": true,
+  "wrapper": null,
+  "runtime_versions": {
+    "python": {
+      "command": [
+        "python.EXE",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Python 3.14.3\n",
+      "stderr": ""
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "python.EXE",
+        "-I",
+        "program.py"
+      ],
+      "exit_code": 0,
+      "stdout": "10\n20\n30\n",
+      "stderr": ""
+    }
+  ],
+  "execution_status": "PASS",
+  "actual_stdout": "10\n20\n30\n",
+  "output_status": "PASS",
+  "normalization": "CRLF/CR to LF; remove terminal LF characters only. Preserve spaces and internal blank lines; no unordered-output exceptions needed (sets print size only)."
+}

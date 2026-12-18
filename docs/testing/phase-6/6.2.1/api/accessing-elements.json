@@ -1,0 +1,68 @@
+{
+  "message": "Concept retrieved successfully (:",
+  "data": {
+    "_id": "6b235b4344fedc9732b0f4f9",
+    "slug": "accessing-elements",
+    "__v": 0,
+    "description": "We've learned how to store a bunch of values together, but how do we grab a specific one? Let's talk about indexing!",
+    "elements": [
+      {
+        "langSlug": "cpp",
+        "slug": "capstone-final",
+        "title": "",
+        "order": 0,
+        "definition": "",
+        "codeInput": "#include <iostream>\n\nint main() {\n    int numbers[] = {10, 20, 30};\n    std::cout << numbers[1];\n    return 0;\n}",
+        "codeOutput": "20",
+        "codeExplanation": "Wait, why did we get 20 instead of 10? Arrays start counting from 0! That means index 1 is actually our second element.",
+        "notes": [
+          "Be careful not to access an index outside the array."
+        ],
+        "tags": []
+      },
+      {
+        "langSlug": "js",
+        "slug": "capstone-final",
+        "title": "",
+        "order": 0,
+        "definition": "",
+        "codeInput": "let numbers = [10, 20, 30];\nconsole.log(numbers[1]);",
+        "codeOutput": "20",
+        "codeExplanation": "JS arrays also start counting from zero. numbers[0] gives us 10, and numbers[1] gives us 20!",
+        "notes": [],
+        "tags": []
+      },
+      {
+        "langSlug": "py",
+        "slug": "capstone-final",
+        "title": "",
+        "order": 0,
+        "definition": "",
+        "codeInput": "numbers = [10, 20, 30]\nprint(numbers[1])",
+        "codeOutput": "20",
+        "codeExplanation": "Python lists use zero-based indexing too! Here's something cool though: Python also lets us use negative indices to count backwards from the end.",
+        "notes": [
+          "Try numbers[-1] to get the last element!"
+        ],
+        "tags": []
+      },
+      {
+        "langSlug": "java",
+        "slug": "capstone-final",
+        "title": "",
+        "order": 0,
+        "definition": "",
+        "codeInput": "public class Main {\n    public static void main(String[] args) {\n        int[] numbers = {10, 20, 30};\n        System.out.println(numbers[1]);\n    }\n}",
+        "codeOutput": "20",
+        "codeExplanation": "Java follows the same zero-based indexing rule. Once you get used to counting from zero, accessing elements becomes second nature!",
+        "notes": [],
+        "tags": []
+      }
+    ],
+    "level": "beginner",
+    "moduleSlug": "data-structures",
+    "order": 5,
+    "tags": [],
+    "title": "Accessing Elements"
+  }
+}

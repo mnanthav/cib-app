@@ -1,0 +1,51 @@
+{
+  "test_id": "E11-cpp",
+  "module": "data-structures",
+  "concept_slug": "arrays-lists",
+  "language": "cpp",
+  "original_codeInput": "#include <iostream>\n\nint main() {\n    int numbers[] = {10, 20, 30};\n    for (int number : numbers) {\n        std::cout << number << std::endl;\n    }\n    return 0;\n}",
+  "stored_codeOutput": "10\n20\n30",
+  "source_sha256": "a266fb39a000549d44cc4d97a987489f8250c562b5aefa6c9de14626256e8467",
+  "utc": "2026-12-18T11:34:13.450292+00:00",
+  "reviewed_before_execution": true,
+  "safety_review": "Read all 80 source fixtures before batch: declarations, bounded loops, standard collections, methods/classes and console output only. No file/network/process/dynamic execution or credentials.",
+  "standalone": true,
+  "wrapper": null,
+  "runtime_versions": {
+    "g++": {
+      "command": [
+        "g++.EXE",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "g++.exe (MinGW.org GCC Build-2) 9.2.0\nCopyright (C) 2019 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "stderr": ""
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "g++.EXE",
+        "-std=c++17",
+        "program.cpp",
+        "-o",
+        "program.exe"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "program.exe"
+      ],
+      "exit_code": 0,
+      "stdout": "10\n20\n30\n",
+      "stderr": ""
+    }
+  ],
+  "execution_status": "PASS",
+  "actual_stdout": "10\n20\n30\n",
+  "output_status": "PASS",
+  "normalization": "CRLF/CR to LF; remove terminal LF characters only. Preserve spaces and internal blank lines; no unordered-output exceptions needed (sets print size only)."
+}

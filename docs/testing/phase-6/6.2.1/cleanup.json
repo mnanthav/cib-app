@@ -1,0 +1,21 @@
+{
+  "utc": "2026-12-18T11:39:27.4465340Z",
+  "processes": [
+    {
+      "area": "server",
+      "pid": 41108,
+      "verifiedPath": null,
+      "taskkillExitCode": 0,
+      "output": "SUCCESS: The process with PID 24520 (child process of PID 41108) has been terminated.\nSUCCESS: The process with PID 41108 (child process of PID 38536) has been terminated.",
+      "remaining": false
+    },
+    {
+      "area": "client",
+      "pid": 35200,
+      "verifiedPath": null,
+      "taskkillExitCode": 0,
+      "output": "SUCCESS: The process with PID 40652 (child process of PID 35200) has been terminated.\nSUCCESS: The process with PID 35200 (child process of PID 30048) has been terminated.",
+      "remaining": false
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "alerts": [],
+  "heading": "Java Quick Reference",
+  "sections": [
+    {
+      "concepts": [
+        {
+          "cards": [
+            {
+              "code": [
+                "public class Main {\n    public static void main(String[] args) {\n        for (int i = 1; i <= 3; i++) {\n            System.out.println(i);\n        }\n    }\n}",
+                "1\n2\n3"
+              ],
+              "explanation": "Just like C++, Java's traditional for loop tells us where to start, when to stop, and how to move towards that stopping point.",
+              "language": "Java",
+              "notes": [],
+              "preStyle": [
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                },
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                }
+              ]
+            }
+          ],
+          "description": "Imagine having to write the same line of code 100 times... yeah, no thanks. For loops let us repeat our code without all that extra work!",
+          "title": "For Loops"
+        }
+      ],
+      "title": "Control Flow"
+    }
+  ],
+  "selects": [
+    {
+      "id": "langSlug",
+      "options": [
+        {
+          "disabled": false,
+          "label": "C++",
+          "value": "cpp"
+        },
+        {
+          "disabled": false,
+          "label": "Java",
+          "value": "java"
+        },
+        {
+          "disabled": false,
+          "label": "JavaScript",
+          "value": "js"
+        },
+        {
+          "disabled": false,
+          "label": "Python",
+          "value": "py"
+        }
+      ],
+      "value": "java"
+    },
+    {
+      "id": "selectedModule",
+      "options": [
+        {
+          "disabled": false,
+          "label": "All Modules",
+          "value": "all"
+        },
+        {
+          "disabled": false,
+          "label": "Fundamentals",
+          "value": "fundamentals"
+        },
+        {
+          "disabled": false,
+          "label": "Control Flow",
+          "value": "control-flow"
+        },
+        {
+          "disabled": false,
+          "label": "Data Structures",
+          "value": "data-structures"
+        },
+        {
+          "disabled": false,
+          "label": "Functions & OOP",
+          "value": "functions-oop"
+        }
+      ],
+      "value": "control-flow"
+    },
+    {
+      "id": "selectedConcept",
+      "options": [
+        {
+          "disabled": false,
+          "label": "All Concepts",
+          "value": "all"
+        },
+        {
+          "disabled": false,
+          "label": "If / Else",
+          "value": "if-else"
+        },
+        {
+          "disabled": false,
+          "label": "Switch / Match",
+          "value": "switch-match"
+        },
+        {
+          "disabled": false,
+          "label": "For Loops",
+          "value": "for-loops"
+        },
+        {
+          "disabled": false,
+          "label": "While Loops",
+          "value": "while-loops"
+        },
+        {
+          "disabled": false,
+          "label": "Break / Continue",
+          "value": "break-continue"
+        }
+      ],
+      "value": "for-loops"
+    }
+  ],
+  "url": "http://localhost:3000/lang/java/quick-ref",
+  "utc": "2026-12-18T11:37:58.290Z"
+}

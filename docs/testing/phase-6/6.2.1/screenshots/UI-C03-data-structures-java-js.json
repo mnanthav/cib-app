@@ -1,0 +1,181 @@
+{
+  "alerts": [],
+  "heading": "Compare Languages",
+  "sections": [
+    {
+      "concepts": [
+        {
+          "cards": [
+            {
+              "code": [
+                "public class Main {\n    public static void main(String[] args) {\n        int[] numbers = {10, 20, 30};\n        for (int number : numbers) {\n            System.out.println(number);\n        }\n    }\n}",
+                "10\n20\n30"
+              ],
+              "explanation": "The [] after int tells Java that we're making an array of integers. Our enhanced for loop visits each element for us.",
+              "language": "Java",
+              "notes": [
+                "Java arrays have a fixed size.",
+                "ArrayList is a great option when you need a resizable collection."
+              ],
+              "preStyle": [
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                },
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                }
+              ]
+            },
+            {
+              "code": [
+                "let numbers = [10, 20, 30];\nfor (let number of numbers) {\n    console.log(number);\n}",
+                "10\n20\n30"
+              ],
+              "explanation": "JS lets us create an array using square brackets. We can then use a for...of loop to visit each value without manually keeping track of its position!",
+              "language": "JavaScript",
+              "notes": [],
+              "preStyle": [
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                },
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                }
+              ]
+            }
+          ],
+          "description": "Remember our little variable boxes? What if we need to store a whole bunch of values together? That's where arrays and lists come in!",
+          "title": "Arrays / Lists"
+        }
+      ],
+      "title": "Data Structures"
+    }
+  ],
+  "selects": [
+    {
+      "id": "primaryLanguage",
+      "options": [
+        {
+          "disabled": false,
+          "label": "C++",
+          "value": "cpp"
+        },
+        {
+          "disabled": false,
+          "label": "Java",
+          "value": "java"
+        },
+        {
+          "disabled": true,
+          "label": "JavaScript",
+          "value": "js"
+        },
+        {
+          "disabled": false,
+          "label": "Python",
+          "value": "py"
+        }
+      ],
+      "value": "java"
+    },
+    {
+      "id": "secondLanguage",
+      "options": [
+        {
+          "disabled": false,
+          "label": "C++",
+          "value": "cpp"
+        },
+        {
+          "disabled": true,
+          "label": "Java",
+          "value": "java"
+        },
+        {
+          "disabled": false,
+          "label": "JavaScript",
+          "value": "js"
+        },
+        {
+          "disabled": false,
+          "label": "Python",
+          "value": "py"
+        }
+      ],
+      "value": "js"
+    },
+    {
+      "id": "selectedModule",
+      "options": [
+        {
+          "disabled": false,
+          "label": "All modules",
+          "value": "all"
+        },
+        {
+          "disabled": false,
+          "label": "Fundamentals",
+          "value": "fundamentals"
+        },
+        {
+          "disabled": false,
+          "label": "Control Flow",
+          "value": "control-flow"
+        },
+        {
+          "disabled": false,
+          "label": "Data Structures",
+          "value": "data-structures"
+        },
+        {
+          "disabled": false,
+          "label": "Functions & OOP",
+          "value": "functions-oop"
+        }
+      ],
+      "value": "data-structures"
+    },
+    {
+      "id": "selectedConcept",
+      "options": [
+        {
+          "disabled": false,
+          "label": "All Concepts",
+          "value": "all"
+        },
+        {
+          "disabled": false,
+          "label": "Arrays / Lists",
+          "value": "arrays-lists"
+        },
+        {
+          "disabled": false,
+          "label": "Strings",
+          "value": "strings"
+        },
+        {
+          "disabled": false,
+          "label": "Maps / Dictionaries",
+          "value": "maps-dictionaries"
+        },
+        {
+          "disabled": false,
+          "label": "Sets",
+          "value": "sets"
+        },
+        {
+          "disabled": false,
+          "label": "Accessing Elements",
+          "value": "accessing-elements"
+        }
+      ],
+      "value": "arrays-lists"
+    }
+  ],
+  "url": "http://localhost:3000/compare",
+  "utc": "2026-12-18T11:37:42.524Z"
+}

@@ -1,0 +1,40 @@
+{
+  "test_id": "E01-js",
+  "module": "fundamentals",
+  "concept_slug": "hello-world",
+  "language": "js",
+  "original_codeInput": "console.log(\"Hello World\");",
+  "stored_codeOutput": "Hello World",
+  "source_sha256": "2451ad73f85713b34a4cc95301945d3b23524186ba88c1d0e052e9b8d0b9e722",
+  "utc": "2026-12-18T11:33:59.490533+00:00",
+  "reviewed_before_execution": true,
+  "safety_review": "Read all 80 source fixtures before batch: declarations, bounded loops, standard collections, methods/classes and console output only. No file/network/process/dynamic execution or credentials.",
+  "standalone": true,
+  "wrapper": null,
+  "runtime_versions": {
+    "node": {
+      "command": [
+        "node.exe",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "v22.24.0\n",
+      "stderr": ""
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "node.exe",
+        "program.js"
+      ],
+      "exit_code": 0,
+      "stdout": "Hello World\n",
+      "stderr": ""
+    }
+  ],
+  "execution_status": "PASS",
+  "actual_stdout": "Hello World\n",
+  "output_status": "PASS",
+  "normalization": "CRLF/CR to LF; remove terminal LF characters only. Preserve spaces and internal blank lines; no unordered-output exceptions needed (sets print size only)."
+}

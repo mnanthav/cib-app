@@ -1,0 +1,706 @@
+{
+  "alerts": [],
+  "heading": "JavaScript Quick Reference",
+  "sections": [
+    {
+      "concepts": [
+        {
+          "cards": [
+            {
+              "code": [
+                "console.log(\"Hello World\");",
+                "Hello World"
+              ],
+              "explanation": "JS keeps things pretty simple here! Put whatever you want to display inside console.log() and bam, there it is.",
+              "language": "JavaScript",
+              "notes": [],
+              "preStyle": [
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                },
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                }
+              ]
+            }
+          ],
+          "description": "Ah yes, Hello World! The beginning of every programmer's journey (-: Let's get our program to say something back to us!",
+          "title": "Hello World"
+        },
+        {
+          "cards": [
+            {
+              "code": [
+                "let age = 25;\nconsole.log(age);",
+                "25"
+              ],
+              "explanation": "Using let, we can create a variable and change its value later. Maybe age will become 26 next year, who knows?",
+              "language": "JavaScript",
+              "notes": [],
+              "preStyle": [
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                },
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                }
+              ]
+            }
+          ],
+          "description": "Think of variables as little named boxes where we can store stuff and come back to it whenever we need it!",
+          "title": "Variables"
+        },
+        {
+          "cards": [
+            {
+              "code": [
+                "let age = 25;\nlet price = 9.99;\nlet name = \"Alex\";\nlet active = true;\nconsole.log(name + \" \" + age);",
+                "Alex 25"
+              ],
+              "explanation": "Notice how we used let for everything? JS determines the types of our values at runtime. Both 25 and 9.99 are Number values in this example!",
+              "language": "JavaScript",
+              "notes": [
+                "JavaScript is dynamically typed."
+              ],
+              "preStyle": [
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                },
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                }
+              ]
+            }
+          ],
+          "description": "Numbers, words, true, false... our programs deal with all kinds of stuff! Data types help us understand what kind of data we're working with.",
+          "title": "Data Types"
+        },
+        {
+          "cards": [
+            {
+              "code": [
+                "const MAX_SCORE = 100;\nconsole.log(MAX_SCORE);",
+                "100"
+              ],
+              "explanation": "Remember let from variables? const is similar, except we can't reassign its value after declaring it.",
+              "language": "JavaScript",
+              "notes": [
+                "Properties inside objects declared with const can still be changed."
+              ],
+              "preStyle": [
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                },
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                }
+              ]
+            }
+          ],
+          "description": "Sometimes we have values that really shouldn't change. Constants help us keep those values consistent throughout our program!",
+          "title": "Constants"
+        },
+        {
+          "cards": [
+            {
+              "code": [
+                "let result = 10 + 5;\nconsole.log(result);",
+                "15"
+              ],
+              "explanation": "JS uses + for addition too! Since both values are numbers, we get 15.",
+              "language": "JavaScript",
+              "notes": [
+                "If we're working with strings, + can join them together instead."
+              ],
+              "preStyle": [
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                },
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                }
+              ]
+            }
+          ],
+          "description": "Need to do some math, compare values, or check whether something is true? Operators are here to help us do all that!",
+          "title": "Operators"
+        }
+      ],
+      "title": "Fundamentals"
+    },
+    {
+      "concepts": [
+        {
+          "cards": [
+            {
+              "code": [
+                "let age = 20;\nif (age >= 18) {\n    console.log(\"Adult\");\n} else {\n    console.log(\"Minor\");\n}",
+                "Adult"
+              ],
+              "explanation": "If our condition is true, JS runs the first block. Otherwise, it runs the else block. Only one of these two blocks will execute!",
+              "language": "JavaScript",
+              "notes": [],
+              "preStyle": [
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                },
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                }
+              ]
+            }
+          ],
+          "description": "Our programs need to make decisions too! If something is true, do this. Otherwise, do something else. That's the idea behind if and else!",
+          "title": "If / Else"
+        },
+        {
+          "cards": [
+            {
+              "code": [
+                "let day = 1;\nswitch (day) {\n    case 1:\n        console.log(\"Monday\");\n        break;\n    default:\n        console.log(\"Other day\");\n}",
+                "Monday"
+              ],
+              "explanation": "JS looks through our cases for a match. Once it finds case 1, it prints Monday and break gets us out of the switch.",
+              "language": "JavaScript",
+              "notes": [],
+              "preStyle": [
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                },
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                }
+              ]
+            }
+          ],
+          "description": "What if we have a bunch of possible choices? Instead of writing if and else over and over again, we can make our program pick between different cases!",
+          "title": "Switch / Match"
+        },
+        {
+          "cards": [
+            {
+              "code": [
+                "for (let i = 1; i <= 3; i++) {\n    console.log(i);\n}",
+                "1\n2\n3"
+              ],
+              "explanation": "Our loop prints i, increases it by 1, and repeats until the condition becomes false. No need to write three separate console.log() statements!",
+              "language": "JavaScript",
+              "notes": [],
+              "preStyle": [
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                },
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                }
+              ]
+            }
+          ],
+          "description": "Imagine having to write the same line of code 100 times... yeah, no thanks. For loops let us repeat our code without all that extra work!",
+          "title": "For Loops"
+        },
+        {
+          "cards": [
+            {
+              "code": [
+                "let i = 1;\nwhile (i <= 3) {\n    console.log(i);\n    i++;\n}",
+                "1\n2\n3"
+              ],
+              "explanation": "This does the same thing as our previous for loop! The difference is that we manage the starting value and increment separately.",
+              "language": "JavaScript",
+              "notes": [],
+              "preStyle": [
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                },
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                }
+              ]
+            }
+          ],
+          "description": "Sometimes we don't know exactly how many times we need to repeat something. A while loop keeps going for as long as its condition is true!",
+          "title": "While Loops"
+        },
+        {
+          "cards": [
+            {
+              "code": [
+                "for (let i = 1; i <= 5; i++) {\n    if (i === 2) continue;\n    if (i === 4) break;\n    console.log(i);\n}",
+                "1\n3"
+              ],
+              "explanation": "Think of continue as saying 'next please' and break as saying 'alright, we're done here'.",
+              "language": "JavaScript",
+              "notes": [],
+              "preStyle": [
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                },
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                }
+              ]
+            }
+          ],
+          "description": "What if we wanna skip something in a loop or stop looping altogether? Meet our two little friends, break and continue!",
+          "title": "Break / Continue"
+        }
+      ],
+      "title": "Control Flow"
+    },
+    {
+      "concepts": [
+        {
+          "cards": [
+            {
+              "code": [
+                "let numbers = [10, 20, 30];\nfor (let number of numbers) {\n    console.log(number);\n}",
+                "10\n20\n30"
+              ],
+              "explanation": "JS lets us create an array using square brackets. We can then use a for...of loop to visit each value without manually keeping track of its position!",
+              "language": "JavaScript",
+              "notes": [],
+              "preStyle": [
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                },
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                }
+              ]
+            }
+          ],
+          "description": "Remember our little variable boxes? What if we need to store a whole bunch of values together? That's where arrays and lists come in!",
+          "title": "Arrays / Lists"
+        },
+        {
+          "cards": [
+            {
+              "code": [
+                "let name = \"Alex\";\nconsole.log(name.length);",
+                "4"
+              ],
+              "explanation": "JS gives us a handy length property to check the length of a string. Notice that we're not using parentheses this time!",
+              "language": "JavaScript",
+              "notes": [
+                "length is a property in JavaScript, not a method."
+              ],
+              "preStyle": [
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                },
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                }
+              ]
+            }
+          ],
+          "description": "Names, messages, usernames, and even everything CiB is saying right now! Strings allow our programs to work with text.",
+          "title": "Strings"
+        },
+        {
+          "cards": [
+            {
+              "code": [
+                "const scores = new Map();\nscores.set(\"Alex\", 100);\nconsole.log(scores.get(\"Alex\"));",
+                "100"
+              ],
+              "explanation": "JS gives us Map! We use set() to associate a key with a value and get() whenever we wanna look up that value.",
+              "language": "JavaScript",
+              "notes": [],
+              "preStyle": [
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                },
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                }
+              ]
+            }
+          ],
+          "description": "Imagine looking up a friend's name to find their phone number. Maps and dictionaries work kinda like that! We use a key to find its associated value.",
+          "title": "Maps / Dictionaries"
+        },
+        {
+          "cards": [
+            {
+              "code": [
+                "const numbers = new Set([1, 2, 2, 3]);\nconsole.log(numbers.size);",
+                "3"
+              ],
+              "explanation": "We can give JS an array when creating a new Set, and it'll take care of the duplicates for us. Pretty convenient, huh?",
+              "language": "JavaScript",
+              "notes": [],
+              "preStyle": [
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                },
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                }
+              ]
+            }
+          ],
+          "description": "Ever need to remove duplicates from a collection? Sets are perfect for storing values when we only care about having one of each!",
+          "title": "Sets"
+        },
+        {
+          "cards": [
+            {
+              "code": [
+                "let numbers = [10, 20, 30];\nconsole.log(numbers[1]);",
+                "20"
+              ],
+              "explanation": "JS arrays also start counting from zero. numbers[0] gives us 10, and numbers[1] gives us 20!",
+              "language": "JavaScript",
+              "notes": [],
+              "preStyle": [
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                },
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                }
+              ]
+            }
+          ],
+          "description": "We've learned how to store a bunch of values together, but how do we grab a specific one? Let's talk about indexing!",
+          "title": "Accessing Elements"
+        }
+      ],
+      "title": "Data Structures"
+    },
+    {
+      "concepts": [
+        {
+          "cards": [
+            {
+              "code": [
+                "function greet() {\n    console.log(\"Hello\");\n}\n\ngreet();",
+                "Hello"
+              ],
+              "explanation": "JS lets us define a reusable block of code using the function keyword. Whenever we wanna say hello, we can just call greet()!",
+              "language": "JavaScript",
+              "notes": [],
+              "preStyle": [
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                },
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                }
+              ]
+            }
+          ],
+          "description": "Why rewrite the same code when we can give it a name and reuse it whenever we want? That's exactly what functions allow us to do!",
+          "title": "Functions"
+        },
+        {
+          "cards": [
+            {
+              "code": [
+                "function greet(name) {\n    console.log(\"Hello \" + name);\n}\n\ngreet(\"Alex\");",
+                "Hello Alex"
+              ],
+              "explanation": "Instead of always saying the same thing, greet() can now receive someone's name and use it to create a personalized message.",
+              "language": "JavaScript",
+              "notes": [],
+              "preStyle": [
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                },
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                }
+              ]
+            }
+          ],
+          "description": "Our functions are reusable now, but wouldn't it be nice if we could give them different information each time? Parameters let us do just that!",
+          "title": "Parameters"
+        },
+        {
+          "cards": [
+            {
+              "code": [
+                "function add(a, b) {\n    return a + b;\n}\n\nconsole.log(add(5, 3));",
+                "8"
+              ],
+              "explanation": "Our function adds two numbers and hands the answer back to us. We can then print that answer or store it inside another variable!",
+              "language": "JavaScript",
+              "notes": [],
+              "preStyle": [
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                },
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                }
+              ]
+            }
+          ],
+          "description": "Functions can do more than just print stuff! They can also give us a result that we can store, reuse, or pass somewhere else in our program.",
+          "title": "Return Values"
+        },
+        {
+          "cards": [
+            {
+              "code": [
+                "class Dog {\n    bark() {\n        console.log(\"Woof\");\n    }\n}\n\nconst dog = new Dog();\ndog.bark();",
+                "Woof"
+              ],
+              "explanation": "We define what our Dog class can do, then use new to create an actual dog from that blueprint. Calling dog.bark() makes it bark!",
+              "language": "JavaScript",
+              "notes": [],
+              "preStyle": [
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                },
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                }
+              ]
+            }
+          ],
+          "description": "Think of a class as a blueprint! If we're making a game with 100 dogs, we don't wanna code every dog from scratch, right? Let's make a Dog class instead (;",
+          "title": "Classes"
+        },
+        {
+          "cards": [
+            {
+              "code": [
+                "class Dog {\n    constructor(name) {\n        this.name = name;\n    }\n}\n\nconst dog = new Dog(\"Max\");\nconsole.log(dog.name);",
+                "Max"
+              ],
+              "explanation": "JS has a special constructor method that runs when we use new. this.name refers to the property belonging to our specific dog.",
+              "language": "JavaScript",
+              "notes": [],
+              "preStyle": [
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                },
+                {
+                  "overflowX": "auto",
+                  "whiteSpace": "pre"
+                }
+              ]
+            }
+          ],
+          "description": "Our dogs can bark now, but they deserve their own names too! Constructors help us set up an object's starting information when we create it.",
+          "title": "Constructors"
+        }
+      ],
+      "title": "Functions & OOP"
+    }
+  ],
+  "selects": [
+    {
+      "id": "langSlug",
+      "options": [
+        {
+          "disabled": false,
+          "label": "C++",
+          "value": "cpp"
+        },
+        {
+          "disabled": false,
+          "label": "Java",
+          "value": "java"
+        },
+        {
+          "disabled": false,
+          "label": "JavaScript",
+          "value": "js"
+        },
+        {
+          "disabled": false,
+          "label": "Python",
+          "value": "py"
+        }
+      ],
+      "value": "js"
+    },
+    {
+      "id": "selectedModule",
+      "options": [
+        {
+          "disabled": false,
+          "label": "All Modules",
+          "value": "all"
+        },
+        {
+          "disabled": false,
+          "label": "Fundamentals",
+          "value": "fundamentals"
+        },
+        {
+          "disabled": false,
+          "label": "Control Flow",
+          "value": "control-flow"
+        },
+        {
+          "disabled": false,
+          "label": "Data Structures",
+          "value": "data-structures"
+        },
+        {
+          "disabled": false,
+          "label": "Functions & OOP",
+          "value": "functions-oop"
+        }
+      ],
+      "value": "all"
+    },
+    {
+      "id": "selectedConcept",
+      "options": [
+        {
+          "disabled": false,
+          "label": "All Concepts",
+          "value": "all"
+        },
+        {
+          "disabled": false,
+          "label": "Hello World",
+          "value": "hello-world"
+        },
+        {
+          "disabled": false,
+          "label": "Variables",
+          "value": "variables"
+        },
+        {
+          "disabled": false,
+          "label": "Data Types",
+          "value": "data-types"
+        },
+        {
+          "disabled": false,
+          "label": "Constants",
+          "value": "constants"
+        },
+        {
+          "disabled": false,
+          "label": "Operators",
+          "value": "operators"
+        },
+        {
+          "disabled": false,
+          "label": "If / Else",
+          "value": "if-else"
+        },
+        {
+          "disabled": false,
+          "label": "Switch / Match",
+          "value": "switch-match"
+        },
+        {
+          "disabled": false,
+          "label": "For Loops",
+          "value": "for-loops"
+        },
+        {
+          "disabled": false,
+          "label": "While Loops",
+          "value": "while-loops"
+        },
+        {
+          "disabled": false,
+          "label": "Break / Continue",
+          "value": "break-continue"
+        },
+        {
+          "disabled": false,
+          "label": "Arrays / Lists",
+          "value": "arrays-lists"
+        },
+        {
+          "disabled": false,
+          "label": "Strings",
+          "value": "strings"
+        },
+        {
+          "disabled": false,
+          "label": "Maps / Dictionaries",
+          "value": "maps-dictionaries"
+        },
+        {
+          "disabled": false,
+          "label": "Sets",
+          "value": "sets"
+        },
+        {
+          "disabled": false,
+          "label": "Accessing Elements",
+          "value": "accessing-elements"
+        },
+        {
+          "disabled": false,
+          "label": "Functions",
+          "value": "functions"
+        },
+        {
+          "disabled": false,
+          "label": "Parameters",
+          "value": "parameters"
+        },
+        {
+          "disabled": false,
+          "label": "Return Values",
+          "value": "return-values"
+        },
+        {
+          "disabled": false,
+          "label": "Classes",
+          "value": "classes"
+        },
+        {
+          "disabled": false,
+          "label": "Constructors",
+          "value": "constructors"
+        }
+      ],
+      "value": "all"
+    }
+  ],
+  "url": "http://localhost:3000/lang/js/quick-ref",
+  "utc": "2026-12-18T11:38:07.856Z"
+}

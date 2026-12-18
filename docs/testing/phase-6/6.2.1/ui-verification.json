@@ -1,0 +1,108 @@
+{
+  "results": [
+    {
+      "id": "UI-C-ALL-cpp-py",
+      "status": "PASS",
+      "cards_checked": 40,
+      "errors": [],
+      "screenshot": null
+    },
+    {
+      "id": "UI-C-ALL-java-js",
+      "status": "PASS",
+      "cards_checked": 40,
+      "errors": [],
+      "screenshot": null
+    },
+    {
+      "id": "UI-C01-fundamentals-cpp-py",
+      "status": "PASS",
+      "cards_checked": 2,
+      "errors": [],
+      "screenshot": "UI-C01-fundamentals-cpp-py.jpg"
+    },
+    {
+      "id": "UI-C02-control-flow-java-js",
+      "status": "PASS",
+      "cards_checked": 2,
+      "errors": [],
+      "screenshot": "UI-C02-control-flow-java-js.jpg"
+    },
+    {
+      "id": "UI-C03-data-structures-java-js",
+      "status": "PASS",
+      "cards_checked": 2,
+      "errors": [],
+      "screenshot": "UI-C03-data-structures-java-js.jpg"
+    },
+    {
+      "id": "UI-C04-functions-oop-cpp-py",
+      "status": "PASS",
+      "cards_checked": 2,
+      "errors": [],
+      "screenshot": "UI-C04-functions-oop-cpp-py.jpg"
+    },
+    {
+      "id": "UI-Q-ALL-cpp",
+      "status": "PASS",
+      "cards_checked": 20,
+      "errors": [],
+      "screenshot": null
+    },
+    {
+      "id": "UI-Q-ALL-java",
+      "status": "PASS",
+      "cards_checked": 20,
+      "errors": [],
+      "screenshot": null
+    },
+    {
+      "id": "UI-Q-ALL-js",
+      "status": "PASS",
+      "cards_checked": 20,
+      "errors": [],
+      "screenshot": null
+    },
+    {
+      "id": "UI-Q-ALL-py",
+      "status": "PASS",
+      "cards_checked": 20,
+      "errors": [],
+      "screenshot": null
+    },
+    {
+      "id": "UI-Q01-fundamentals-cpp",
+      "status": "PASS",
+      "cards_checked": 1,
+      "errors": [],
+      "screenshot": "UI-Q01-fundamentals-cpp.jpg"
+    },
+    {
+      "id": "UI-Q02-control-flow-java",
+      "status": "PASS",
+      "cards_checked": 1,
+      "errors": [],
+      "screenshot": "UI-Q02-control-flow-java.jpg"
+    },
+    {
+      "id": "UI-Q03-data-structures-js",
+      "status": "PASS",
+      "cards_checked": 1,
+      "errors": [],
+      "screenshot": "UI-Q03-data-structures-js.jpg"
+    },
+    {
+      "id": "UI-Q04-functions-oop-py",
+      "status": "PASS",
+      "cards_checked": 1,
+      "errors": [],
+      "screenshot": "UI-Q04-functions-oop-py.jpg"
+    }
+  ],
+  "all_pass": true,
+  "all_content_dom_coverage": {
+    "comparisons": 80,
+    "quick_reference": 80
+  },
+  "note": "Full DOM captures cover all 80 examples on each page. Eight representative screenshots cover all four modules and languages; visual audit uses default 495px-wide browser, stacked cards. No desktop breakpoint claim."
+}

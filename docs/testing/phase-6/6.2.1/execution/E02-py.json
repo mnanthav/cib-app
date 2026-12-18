@@ -1,0 +1,41 @@
+{
+  "test_id": "E02-py",
+  "module": "fundamentals",
+  "concept_slug": "variables",
+  "language": "py",
+  "original_codeInput": "age = 25\nprint(age)",
+  "stored_codeOutput": "25",
+  "source_sha256": "a02539885b262e045378867d45cfa37de9f37979adea181b62c22745dde975de",
+  "utc": "2026-12-18T11:34:00.978992+00:00",
+  "reviewed_before_execution": true,
+  "safety_review": "Read all 80 source fixtures before batch: declarations, bounded loops, standard collections, methods/classes and console output only. No file/network/process/dynamic execution or credentials.",
+  "standalone": true,
+  "wrapper": null,
+  "runtime_versions": {
+    "python": {
+      "command": [
+        "python.EXE",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Python 3.14.3\n",
+      "stderr": ""
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "python.EXE",
+        "-I",
+        "program.py"
+      ],
+      "exit_code": 0,
+      "stdout": "25\n",
+      "stderr": ""
+    }
+  ],
+  "execution_status": "PASS",
+  "actual_stdout": "25\n",
+  "output_status": "PASS",
+  "normalization": "CRLF/CR to LF; remove terminal LF characters only. Preserve spaces and internal blank lines; no unordered-output exceptions needed (sets print size only)."
+}
