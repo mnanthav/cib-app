@@ -120,25 +120,68 @@ dbConnect();
 //================================================================================
 //----------------------------------------------------------------------- [ROUTES]
 
+/**---------------------------------------------------- readOnly():
+ *  Restricts public API routes -> read-only HTTP methods.
+ *  - Stops unauthorized users from modifying stored data
+----------------------------------------------------**/
+function readOnly(req, res, next) {
+
+    // CORS preflight check
+    // - only allow requests that pull/look at data
+    if (
+        req.method === "GET" ||
+        req.method === "HEAD" ||
+        req.method === "OPTIONS"
+    ) {
+        return next();
+    }
+
+    // Disclose supported HTTP methods
+    res.set("Allow", "GET, HEAD, OPTIONS");
+
+    // Reject modify requests
+    return res.status(405).json({
+        success: false,
+        message: "CiB's data is read-only (-:"
+    });
+}
+//----------------------------------- readOnly() -> END
+
 //------------------------------------------------ Starter Endpoint
+
 app.get('/api', 
     (req, res) => {res.json({ 
         message: "Welcome to Code{ing} Buddy;'s API! (:" 
     });
 });
 
+//------------------------------------------------ Health status
 app.get('/api/health', 
     (req, res) => res.json({ ok: true })
 );
 
+
+
 //------------------------------------------------ Models 
-app.use('/api/languages', langRoutes);
 
-app.use('/api/taxonomies', taxonomyRoutes);
+app.use('/api/languages', 
+    readOnly, 
+    langRoutes
+);
 
-app.use('/api/concepts', conceptRoutes);
+app.use('/api/taxonomies', 
+    readOnly, 
+    taxonomyRoutes
+);
 
-app.use('/api/translate', translationRoutes);
+app.use('/api/concepts', 
+    readOnly, 
+    conceptRoutes
+);
+
+app.use('/api/translate', // No read-only, translator needs POST request
+    translationRoutes
+);
 
 //================================================================================
 //--------------------------------------------------------------- [ERROR HANDLING]
