@@ -14,7 +14,7 @@ import Homepage from './pages/Home';
 
 //------------------------------------------------------- Languages
 import CplusPlus from './pages/Languages/Cpps';
-// import Java from './pages/Languages/Javas';
+import Java from './pages/Languages/Javas';
 import JavaScript from './pages/Languages/Jses';
 import Python from './pages/Languages/Pys';
 
@@ -42,12 +42,10 @@ const routes = [
     },
 
     //-------------------------------------------------- : Java
-    /*
     {
         path: '/lang/java/overview', 
         component: <Java />
     },
-    */
 
     //-------------------------------------------------- : JavaScript
     {

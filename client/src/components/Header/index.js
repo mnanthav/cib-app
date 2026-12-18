@@ -31,6 +31,7 @@ const LANGS = [
     { name: "C++", code: "cpp", variant: "outline-warning" },
     { name: "JavaScript", code: "js", variant: "outline-light" },
     { name: "Python", code: "py", variant: "outline-info" },
+    { name: "Java", code: "java", variant: "outline-danger" },
 ];
 
 //======================================================================================

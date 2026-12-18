@@ -271,62 +271,8 @@ const languagesData = [
             "large-ecosystem",
         ]
     },
-];
-
-module.exports = languagesData;
-//===========================================================================
-
-//-----------------------------
-// 
-
-// {/*  */}
-
-/*  */
-
-/* 
+    //----------------------------------------------------------------------------------------- Java
     {
-        slug: "",
-        name: "",
-        officialUrl: "",
-        creators: [
-            { name: "", refUrl: "" }
-        ],
-        year: null,
-        desc: "",
-        typing: { sys: "", enforce: "" },
-        memory: { model: "", gc:  },
-        compilation: "",
-        learnCurve: "",
-        paradigms: [
-            "",
-        ],
-        useCases: [
-            { 
-                title: "", 
-                desc: "" 
-            },
-        ],
-        features: [
-            { 
-                title: "", 
-                desc: "" 
-            },
-        ],
-        highlights: [
-            { 
-                title: "", 
-                desc: "" 
-            },
-        ],
-        tags: [
-            "",
-        ]
-    },
-*/
-
-/*
-//----------------------------------------------------------------------------------------- Java
-     {
         slug: "java",
         name: "Java",
         officialUrl: "https://dev.java",
@@ -406,6 +352,51 @@ module.exports = languagesData;
             "jvm",
             "oop",
             "stable",
+        ]
+    },
+];
+
+module.exports = languagesData;
+//===========================================================================
+
+/* 
+    //----------------------------------------------------------------------------------------- 
+    {
+        slug: "",
+        name: "",
+        officialUrl: "",
+        creators: [
+            { name: "", refUrl: "" }
+        ],
+        year: null,
+        desc: "",
+        typing: { sys: "", enforce: "" },
+        memory: { model: "", gc:  },
+        compilation: "",
+        learnCurve: "",
+        paradigms: [
+            "",
+        ],
+        useCases: [
+            { 
+                title: "", 
+                desc: "" 
+            },
+        ],
+        features: [
+            { 
+                title: "", 
+                desc: "" 
+            },
+        ],
+        highlights: [
+            { 
+                title: "", 
+                desc: "" 
+            },
+        ],
+        tags: [
+            "",
         ]
     },
 */
