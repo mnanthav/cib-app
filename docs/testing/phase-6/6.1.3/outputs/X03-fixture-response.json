@@ -1,9 +1,0 @@
-{
-  "kind": "SIMULATED HTTP fixture",
-  "scenario": "X03",
-  "httpStatus": 502,
-  "body": {
-    "success": false,
-    "message": "Translation failed. Please try again."
-  }
-}

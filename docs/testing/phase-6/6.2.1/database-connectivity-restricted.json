@@ -1,6 +1,0 @@
-{
-  "context": "restricted",
-  "status": "BLOCKED",
-  "observation": "No response from the bounded driver connectivity probe; operator interrupted the pending process. No successful connectivity or database reads established in this context. A process-inventory diagnostic also returned Access denied.",
-  "writes": false
-}

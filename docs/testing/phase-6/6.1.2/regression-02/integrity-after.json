@@ -1,7 +1,0 @@
-{
-  "utc": "2026-12-18T10:44:47.528405+00:00",
-  "files_checked": 318,
-  "changed_baseline_files": [],
-  "baseline_preserved": true,
-  "git_status": " M client/src/pages/Translations/index.jsx\n M server/services/translationService.js\n?? docs/testing/\n"
-}
