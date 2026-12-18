@@ -292,7 +292,7 @@ function Comparison() {
             {/**---------------------------------------------------- : Empty State */}
             {!isLoading && !error && filterConcepts.length === 0 && (
                 <Alert variant="info">
-                    C'{'i'}'B; could't find any concepts ):<br />
+                    {`C{i}B;`} could't find any concepts ):<br />
                     Try picking a different module or concept! 
                 </Alert>
             )}
