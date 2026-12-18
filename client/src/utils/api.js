@@ -21,11 +21,13 @@ const api = axios.create({
 /**---------------------------------------------------- translateCode():
  *  Sends translation request to backend and returns 
  *  the response body.
+ *  - `accessCode` is optional but required for production.
 ----------------------------------------------------**/
 async function translateCode(
     sourceLanguage, 
     targetLanguage, 
-    code
+    code,
+    accessCode = ""
 ) {
     // Verify api url exists
     if (!api.defaults.baseURL) {
@@ -34,13 +36,19 @@ async function translateCode(
         );
     }
 
-    // Fetch response
+    // Fetch backend response
     const response = await api.post('/translate', {
         sourceLanguage,
         targetLanguage,
         code
     }, { 
-        timeout: 60000 // max wait: 1 min
+        // user-entered access code
+        headers: {
+            "X-CiB-Access-Code": accessCode
+        },
+
+        // max wait: 1 min
+        timeout: 60000 
     });
 
     // Return response

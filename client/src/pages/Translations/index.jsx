@@ -94,22 +94,25 @@ function Translation() {
 
     //==================================================================== STATES
 
-    const [sourceLanguage, setSourceLanguage] = useState('js');
+    // User-selected/entered values
+    const [accessCode, setAccessCode] = useState('');
 
+    const [sourceLanguage, setSourceLanguage] = useState('js');
     const [targetLanguage, setTargetLanguage] = useState('py');
 
     const [code, setCode] = useState('');
 
+    // API respnse + request status
     const [result, setResult] = useState(null);
 
     const [error, setError] = useState('');
-
     const [errorWarnings, setErrorWarnings] = useState([]);
 
     const [isLoading, setIsLoading] = useState(false);
 
     //==================================================================== HELPERS
 
+    //--------------------------------------------------- clearFeedback():
     function clearFeedback() {
         setError('');
         setErrorWarnings([]);
@@ -120,22 +123,27 @@ function Translation() {
      * Validate form, send code -> API, save response.
 	--------------------------------------------------**/
     async function handleSubmit(e) {
+
+        // Prevent browser refresh
         e.preventDefault();
 
         if (isLoading) return;
 
         clearFeedback();
 
+        // Same language selection 
         if (sourceLanguage === targetLanguage) {
             setError('Select two different programming languages.');
             return;
         }
 
+        // Empty code
         if (!code.trim()) {
             setError("Enter some code to translate.");
             return;
         }
 
+        // Code value too long
         if (code.length > MAX_CODE_LENGTH) {
             setError(`Code cannot exceeed ${MAX_CODE_LENGTH} characters.`);
             return;
@@ -145,9 +153,13 @@ function Translation() {
 
         try {
             const response = await translateCode(
-                sourceLanguage, targetLanguage, code
+                sourceLanguage, 
+                targetLanguage, 
+                code,
+                accessCode
             );
 
+            // Translation error message
             if (
                 response?.success !== true ||
                 response?.data?.status !== "translated"
@@ -240,6 +252,37 @@ function Translation() {
 
             {/**------------------------------------------------------ : Translation form */}
             <Form onSubmit={handleSubmit}>
+
+                {/**---------------------------------------------- access code */}
+                <Form.Group
+                    controlId="translationAccessCode"
+                    className="mb-3"
+                >
+                    <Form.Label>
+                        Access Code:
+                    </Form.Label>
+
+                    <Form.Control
+                        type="password"
+                        placeholder="Enter C{i}B; trusted code..."
+                        value={accessCode}
+
+                        onChange={(e) => {
+                            setAccessCode(e.target.value);
+                            clearFeedback();
+                        }}
+
+                        disabled={isLoading}
+                        autoComplete="off"
+                    />
+
+                    <Form.Text muted>
+                        Sorry friend! An access code is required to 
+                        use the code translator atm {'):'} 
+                        Make a request to {'C{i}B;'} if you don't have one!
+                    </Form.Text>
+                </Form.Group>
+
                 <Row className="g-3">
                     {/**-------------------------------------- source language */}
                     <Col md={6}>
