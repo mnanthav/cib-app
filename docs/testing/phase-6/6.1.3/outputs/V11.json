@@ -1,0 +1,23 @@
+{
+  "id": "V11",
+  "utc": "2026-12-18T10:56:24.708Z",
+  "expectedHTTP": 400,
+  "actualHTTP": 400,
+  "request": {
+    "contentType": "application/json",
+    "body": "{\"sourceLanguage\":\"js\","
+  },
+  "response": {
+    "success": false,
+    "message": "Request body contains invalid JSON."
+  },
+  "checks": {
+    "http": true,
+    "json": true,
+    "success": true,
+    "health": true,
+    "noSensitiveDetails": true,
+    "message": true
+  },
+  "status": "PASS"
+}

@@ -1,0 +1,15 @@
+{
+  "remaining_test_port_listeners": 0,
+  "processes": {
+    "client": {
+      "status": "stopped",
+      "process_id": 37044
+    },
+    "server": {
+      "status": "stopped",
+      "process_id": 41960
+    }
+  },
+  "application_source_modified": false,
+  "utc": "2026-12-18T08:43:28.9600450Z"
+}

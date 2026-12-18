@@ -1,0 +1,19 @@
+{
+  "utc": "2026-12-18T10:42:29.2332253Z",
+  "processes": [
+    {
+      "area": "server",
+      "pid": 40924,
+      "was_running": true,
+      "running_after": false,
+      "action": "Terminated verified test process tree"
+    },
+    {
+      "area": "client",
+      "pid": 16556,
+      "was_running": true,
+      "running_after": false,
+      "action": "Terminated verified test process tree"
+    }
+  ]
+}

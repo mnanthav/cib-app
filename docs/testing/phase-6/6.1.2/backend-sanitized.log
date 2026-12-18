@@ -1,0 +1,22 @@
+2026-12-18T08:38:31.757849+00:00 Started server; pid=41960
+Server running at http://localhost:5514
+Database connection established (host omitted).
+POST /api/translate
+Translator token usage: { input: 337, output: 235 }
+POST /api/translate 200 2654.331 ms - 601
+POST /api/translate
+Translator token usage: { input: 294, output: 212 }
+POST /api/translate 200 1927.879 ms - 636
+POST /api/translate
+Translator token usage: { input: 326, output: 131 }
+POST /api/translate 200 1844.611 ms - 597
+POST /api/translate
+Translator token usage: { input: 292, output: 133 }
+POST /api/translate 200 2550.985 ms - 467
+POST /api/translate
+Translator token usage: { input: 314, output: 140 }
+POST /api/translate 200 1728.254 ms - 461
+POST /api/translate
+Translator token usage: { input: 351, output: 287 }
+POST /api/translate 200 2246.980 ms - 1171
+Child exited: 4294967295

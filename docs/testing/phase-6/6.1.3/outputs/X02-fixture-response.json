@@ -1,0 +1,13 @@
+{
+  "kind": "SIMULATED HTTP fixture",
+  "scenario": "X02",
+  "httpStatus": 422,
+  "body": {
+    "success": false,
+    "mode": "mock",
+    "message": "QA fixture: unsupported translation.",
+    "warnings": [
+      "QA fixture warning: `libraryCall()` has no supported mapping."
+    ]
+  }
+}

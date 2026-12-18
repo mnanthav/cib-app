@@ -1,0 +1,11 @@
+[
+  {
+    "id": "T15",
+    "source": "js",
+    "target": "py",
+    "filename": "T15.js",
+    "expected": "different\ntruthy\n",
+    "description": "JavaScript strict equality and empty-array truthiness",
+    "code": "const number = 5;\nconst text = \"5\";\nconsole.log(number === text ? \"same\" : \"different\");\nconst values = [];\nconsole.log(values ? \"truthy\" : \"falsy\");\n"
+  }
+]

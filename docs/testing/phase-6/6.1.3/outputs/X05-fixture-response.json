@@ -1,0 +1,19 @@
+{
+  "kind": "SIMULATED HTTP fixture",
+  "scenario": "X05",
+  "httpStatus": 200,
+  "body": {
+    "success": true,
+    "mode": "mock",
+    "data": {
+      "sourceLanguage": "js",
+      "targetLanguage": "py",
+      "status": "translated",
+      "translatedCode": "print(\"Hello, World!\")",
+      "explanation": "QA fixture: use `print()` for output.\nA second line mentions `console.log()`.\n\nA separate paragraph keeps its spacing.",
+      "warnings": [
+        "QA fixture warning: inspect `value` before using `print()`."
+      ]
+    }
+  }
+}

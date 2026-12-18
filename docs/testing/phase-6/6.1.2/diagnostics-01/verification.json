@@ -1,0 +1,22 @@
+{
+  "utc": "2026-12-18T10:35:22.644016+00:00",
+  "checks": {
+    "source_fixture_matches": true,
+    "live_http_200": true,
+    "code_unchanged": true,
+    "raw_explanation_preserved": true,
+    "expected_output": true,
+    "inline_code_contents": true,
+    "html_code_elements": true,
+    "delimiters_not_visible": true,
+    "regular_text_preserved": true,
+    "pre_wrap_style": true,
+    "no_code_fences": true,
+    "no_captured_frontend_errors": true,
+    "both_servers_stopped": true
+  },
+  "inline_code_count": 6,
+  "warning_formatting": "NOT TESTED",
+  "multiline_explanation_spacing": "NOT TESTED",
+  "no_sensitive_environment_values_recorded": true
+}

@@ -1,0 +1,25 @@
+{
+  "testId": "T02",
+  "utc": "2026-12-18T08:25:20.157Z",
+  "areas": [
+    {
+      "clientHeight": 300,
+      "clientWidth": 548,
+      "id": "sourceCode",
+      "scrollHeight": 324,
+      "scrollWidth": 548
+    },
+    {
+      "clientHeight": 300,
+      "clientWidth": 548,
+      "id": "translatedCode",
+      "scrollHeight": 300,
+      "scrollWidth": 548
+    }
+  ],
+  "sourceCode": "#include <iostream>\n#include <vector>\nint sumEven(const std::vector<int>& numbers) {\n    int total = 0;\n    for (int number : numbers) {\n        if (number % 2 == 0) { total += number; }\n    }\n    return total; }\nint main() {\n    std::vector<int> numbers = {1, 2, 3, 4, 5, 6};\n    std::cout << sumEven(numbers) << '\\n';\n    return 0; }\n",
+  "sourceLanguage": "cpp",
+  "targetLanguage": "js",
+  "text": "Code{ing} Buddy;\n🔎\n☀️\n🌙\nLogin/Register\nC++\nJavaScript\nPython\nJava\nProjects\nForum\nCompare Languages\nTranslate Code\nCode Translator\n\nTranslate code into another programming language and learn how it works!\n\nSource Language\nC++\nJava\nJavaScript\nPython\nTarget Language\nC++\nJava\nJavaScript\nPython\nCode:\n336 / 4000 characters\nTranslated Code\nTranstate Code\nTranslation complete!\nExplanation Live\n\nJavaScript arrays replace C++ vectors, and `for...of` iterates over their values. `console.log` prints the result, followed by a newline. The example prints `12`.\n\nAI-generated translations may contain errors. Please review and test the translated code yourself before using it!\n\nIcons by Icons8\n\nCreated by Mya Nanthavongdouangsy\nSenior Capstone Project 2026 • California State University, Fullerton\nThank you to Dr. Bruce McKenzie and Dr. Lidia Morrison for making this project possible!",
+  "translatedCode": "function sumEven(numbers) {\n    let total = 0;\n    for (const number of numbers) {\n        if (number % 2 === 0) { total += number; }\n    }\n    return total;\n}\n\nconst numbers = [1, 2, 3, 4, 5, 6];\nconsole.log(sumEven(numbers));"
+}

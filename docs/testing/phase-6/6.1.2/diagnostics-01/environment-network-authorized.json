@@ -1,0 +1,215 @@
+{
+  "utc": "2026-12-18T10:30:22.127Z",
+  "node": "v22.24.0",
+  "nodeExpected": true,
+  "serverEnvironmentPresent": {
+    "PORT": true,
+    "CLIENT_URL": true,
+    "NODE_ENV": true,
+    "MONGO_URI": true,
+    "OPENAI_API_KEY": true,
+    "OPENAI_MODEL": true,
+    "TRANSLATION_MODE": true
+  },
+  "clientEnvironmentPresent": {
+    "HOST": true,
+    "BROWSER": true,
+    "REACT_APP_API_URL": true
+  },
+  "liveMode": true,
+  "development": true,
+  "vercelFlagPresent": false,
+  "packages": {
+    "client/@testing-library/dom": {
+      "available": true,
+      "installed": "10.4.1",
+      "locked": "10.4.1",
+      "matchesLock": true
+    },
+    "client/@testing-library/jest-dom": {
+      "available": true,
+      "installed": "6.8.0",
+      "locked": "6.8.0",
+      "matchesLock": true
+    },
+    "client/@testing-library/react": {
+      "available": true,
+      "installed": "16.3.0",
+      "locked": "16.3.0",
+      "matchesLock": true
+    },
+    "client/@testing-library/user-event": {
+      "available": true,
+      "installed": "13.5.0",
+      "locked": "13.5.0",
+      "matchesLock": true
+    },
+    "client/axios": {
+      "available": true,
+      "installed": "1.22.0",
+      "locked": "1.22.0",
+      "matchesLock": true
+    },
+    "client/bootstrap": {
+      "available": true,
+      "installed": "5.3.8",
+      "locked": "5.3.8",
+      "matchesLock": true
+    },
+    "client/jsonwebtoken": {
+      "available": true,
+      "installed": "9.0.2",
+      "locked": "9.0.2",
+      "matchesLock": true
+    },
+    "client/react": {
+      "available": true,
+      "installed": "19.1.1",
+      "locked": "19.1.1",
+      "matchesLock": true
+    },
+    "client/react-bootstrap": {
+      "available": true,
+      "installed": "2.10.10",
+      "locked": "2.10.10",
+      "matchesLock": true
+    },
+    "client/react-dom": {
+      "available": true,
+      "installed": "19.1.1",
+      "locked": "19.1.1",
+      "matchesLock": true
+    },
+    "client/react-scripts": {
+      "available": true,
+      "installed": "5.0.1",
+      "locked": "5.0.1",
+      "matchesLock": true
+    },
+    "client/sass": {
+      "available": true,
+      "installed": "1.93.0",
+      "locked": "1.93.0",
+      "matchesLock": true
+    },
+    "client/web-vitals": {
+      "available": true,
+      "installed": "2.1.4",
+      "locked": "2.1.4",
+      "matchesLock": true
+    },
+    "client/webfontloader": {
+      "available": true,
+      "installed": "1.6.28",
+      "locked": "1.6.28",
+      "matchesLock": true
+    },
+    "client/react-router-dom": {
+      "available": true,
+      "installed": "7.18.7",
+      "locked": "7.18.7",
+      "matchesLock": true
+    },
+    "server/bcryptjs": {
+      "available": true,
+      "installed": "3.0.2",
+      "locked": "3.0.2",
+      "matchesLock": true
+    },
+    "server/cookie-session": {
+      "available": true,
+      "installed": "2.1.1",
+      "locked": "2.1.1",
+      "matchesLock": true
+    },
+    "server/cors": {
+      "available": true,
+      "installed": "2.8.5",
+      "locked": "2.8.5",
+      "matchesLock": true
+    },
+    "server/dotenv": {
+      "available": true,
+      "installed": "17.2.3",
+      "locked": "17.2.3",
+      "matchesLock": true
+    },
+    "server/express": {
+      "available": true,
+      "installed": "5.2.0",
+      "locked": "5.2.0",
+      "matchesLock": true
+    },
+    "server/helmet": {
+      "available": true,
+      "installed": "8.1.0",
+      "locked": "8.1.0",
+      "matchesLock": true
+    },
+    "server/jsonwebtoken": {
+      "available": true,
+      "installed": "9.0.2",
+      "locked": "9.0.2",
+      "matchesLock": true
+    },
+    "server/mongoose": {
+      "available": true,
+      "installed": "9.13.4",
+      "locked": "9.13.4",
+      "matchesLock": true
+    },
+    "server/morgan": {
+      "available": true,
+      "installed": "1.12.1",
+      "locked": "1.12.1",
+      "matchesLock": true
+    },
+    "server/multer": {
+      "available": true,
+      "installed": "2.5.0",
+      "locked": "2.5.0",
+      "matchesLock": true
+    },
+    "server/openai": {
+      "available": true,
+      "installed": "7.72.0",
+      "locked": "7.72.0",
+      "matchesLock": true
+    },
+    "server/validator": {
+      "available": true,
+      "installed": "13.15.22",
+      "locked": "13.15.22",
+      "matchesLock": true
+    },
+    "server/eslint": {
+      "available": true,
+      "installed": "10.16.0",
+      "locked": "10.16.0",
+      "matchesLock": true
+    },
+    "server/nodemon": {
+      "available": true,
+      "installed": "3.1.14",
+      "locked": "3.1.14",
+      "matchesLock": true
+    }
+  },
+  "translationRequests": 0,
+  "networkExecutionAuthorized": true,
+  "openai": {
+    "reachable": true,
+    "httpStatus": 401,
+    "authenticated": false,
+    "translations": 0
+  },
+  "mongodb": {
+    "dns": {
+      "success": true
+    },
+    "connected": true,
+    "pingOk": true,
+    "disconnected": true
+  },
+  "finishedUtc": "2026-12-18T10:30:23.594Z"
+}

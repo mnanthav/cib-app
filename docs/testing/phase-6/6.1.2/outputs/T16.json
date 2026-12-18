@@ -1,0 +1,26 @@
+{
+  "testId": "T16",
+  "utc": "2026-12-18T08:40:03.334Z",
+  "areas": [
+    {
+      "clientHeight": 300,
+      "id": "sourceCode",
+      "scrollHeight": 300,
+      "scrollTop": 0
+    },
+    {
+      "clientHeight": 300,
+      "id": "translatedCode",
+      "scrollHeight": 300,
+      "scrollTop": 0
+    }
+  ],
+  "explanation": "Python integers keep arbitrary precision, but JavaScript Number values can’t exactly represent integers this large. BigInt preserves the original calculation; converting to a string makes the output match Python’s printed value.",
+  "mode": "Live",
+  "sourceCode": "number = 9007199254740993\nnumber += 2\nprint(number)\n",
+  "sourceLanguage": "py",
+  "targetLanguage": "js",
+  "text": "Code{ing} Buddy;\nCode Translator\n\nTranslate code into another programming language and learn how it works!\n\nSource Language\nC++\nJava\nJavaScript\nPython\nTarget Language\nC++\nJava\nJavaScript\nPython\nCode:\n52 / 4000 characters\nTranslated Code\nTranstate Code\nTranslation complete!\nExplanation Live\n\nPython integers keep arbitrary precision, but JavaScript Number values can’t exactly represent integers this large. BigInt preserves the original calculation; converting to a string makes the output match Python’s printed value.\n\nAI-generated translations may contain errors. Please review and test the translated code yourself before using it!\n\nIcons by Icons8\n\nCreated by Mya Nanthavongdouangsy\nSenior Capstone Project 2026 • California State University, Fullerton\nThank you to Dr. Bruce McKenzie and Dr. Lidia Morrison for making this project possible!",
+  "translatedCode": "let number = 9007199254740993n;\nnumber += 2n;\nconsole.log(number.toString());",
+  "warnings": []
+}

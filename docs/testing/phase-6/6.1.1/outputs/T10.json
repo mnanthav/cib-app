@@ -1,0 +1,21 @@
+{
+  "testId": "T10",
+  "utc": "2026-12-18T08:27:04.594Z",
+  "areas": [
+    {
+      "clientHeight": 300,
+      "id": "sourceCode",
+      "scrollHeight": 300
+    },
+    {
+      "clientHeight": 300,
+      "id": "translatedCode",
+      "scrollHeight": 444
+    }
+  ],
+  "sourceCode": "def sum_even(numbers):\n    total = 0\n    for number in numbers:\n        if number % 2 == 0:\n            total += number\n    return total\n\nnumbers = [1, 2, 3, 4, 5, 6]\nprint(sum_even(numbers))\n",
+  "sourceLanguage": "py",
+  "targetLanguage": "cpp",
+  "text": "Code{ing} Buddy;\n🔎\n☀️\n🌙\nLogin/Register\nC++\nJavaScript\nPython\nJava\nProjects\nForum\nCompare Languages\nTranslate Code\nCode Translator\n\nTranslate code into another programming language and learn how it works!\n\nSource Language\nC++\nJava\nJavaScript\nPython\nTarget Language\nC++\nJava\nJavaScript\nPython\nCode:\n192 / 4000 characters\nTranslated Code\nTranstate Code\nTranslation complete!\nExplanation Live\n\nThe Python list is represented as a C++ std::vector<int>, and the function and loop preserve the original behavior. C++ needs a main function and explicit type declarations.\n\nAI-generated translations may contain errors. Please review and test the translated code yourself before using it!\n\nIcons by Icons8\n\nCreated by Mya Nanthavongdouangsy\nSenior Capstone Project 2026 • California State University, Fullerton\nThank you to Dr. Bruce McKenzie and Dr. Lidia Morrison for making this project possible!",
+  "translatedCode": "#include <iostream>\n#include <vector>\n\nint sum_even(const std::vector<int>& numbers) {\n    int total = 0;\n    for (int number : numbers) {\n        if (number % 2 == 0) {\n            total += number;\n        }\n    }\n    return total;\n}\n\nint main() {\n    std::vector<int> numbers = {1, 2, 3, 4, 5, 6};\n    std::cout << sum_even(numbers) << '\\n';\n    return 0;\n}"
+}

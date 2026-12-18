@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-18T10:41:01.834Z",
+  "testId": "T16",
+  "attempt": 4,
+  "mode": "live",
+  "sourceLanguage": "py",
+  "targetLanguage": "js",
+  "sourceCode": "number = 9007199254740993\nnumber += 2\nprint(number)\n",
+  "result": {
+    "status": "translated",
+    "translatedCode": "let number = 9007199254740993n;\nnumber += 2n;\nconsole.log(number.toString());",
+    "explanation": "CiB uses JavaScript `BigInt` values (the trailing `n`) to preserve Python’s exact integer arithmetic. Converting the result to a string makes the printed output match Python’s decimal output.",
+    "warnings": [
+      "JavaScript `BigInt` values cannot be mixed directly with regular `Number` values in arithmetic."
+    ]
+  }
+}

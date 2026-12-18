@@ -1,0 +1,26 @@
+{
+  "id": "F05-before",
+  "kind": "ACTUAL browser integration",
+  "utc": "2026-12-18T10:57:24.755Z",
+  "expected": "Mock success with Python output and inline print()/console.log()",
+  "actual": {
+    "alerts": [],
+    "explanation": "Explanation Mock\n\nPython uses print() instead of console.log() to display output.",
+    "inlineCode": [
+      "print()",
+      "console.log()"
+    ],
+    "loading": false,
+    "sourceDisabled": false,
+    "sourceLanguage": "js",
+    "sourceLength": 29,
+    "status": "Translation complete!",
+    "targetLanguage": "py",
+    "text": "Code{ing} Buddy;\n🔎\n☀️\n🌙\nLogin/Register\nC++\nJavaScript\nPython\nJava\nProjects\nForum\nCompare Languages\nTranslate Code\nCode Translator\n\nTranslate code into another programming language and learn how it works!\n\nSource Language\nC++\nJava\nJavaScript\nPython\nTarget Language\nC++\nJava\nJavaScript\nPython\nCode:\n29 / 4000 characters\nTranslated Code\nTranstate Code\nTranslation complete!\nExplanation Mock\n\nPython uses print() instead of console.log() to display output.\n\nAI-generated translations may contain errors. Please review and test the translated code yourself before using it!\n\nIcons by Icons8\n\nCreated by Mya Nanthavongdouangsy\nSenior Capstone Project 2026 • California State University, Fullerton\nThank you to Dr. Bruce McKenzie and Dr. Lidia Morrison for making this project possible!",
+    "translatedCode": "print(\"Hello, World!\")"
+  },
+  "apiResponsesBefore": 17,
+  "apiResponsesAfter": 18,
+  "apiResponseDelta": 1,
+  "screenshot": "screenshots/F05-before.jpg"
+}

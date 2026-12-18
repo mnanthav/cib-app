@@ -1,0 +1,33 @@
+{
+  "test_id": "T18",
+  "language": "cpp",
+  "source": "outputs\\T18.cpp",
+  "source_sha256": "651f0b05d7e1377b6df9d539d16a9730f1196fe08501e4a81b7ad040c99a8d0a",
+  "reviewed_before_execution": true,
+  "utc": "2026-12-18T10:39:22.394334+00:00",
+  "commands": [
+    {
+      "command": [
+        "g++.EXE",
+        "-std=c++17",
+        "program.cpp",
+        "-o",
+        "program.exe"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "program.exe"
+      ],
+      "exit_code": 0,
+      "stdout": "10\n",
+      "stderr": ""
+    }
+  ],
+  "expected_stdout": "10\n",
+  "actual_stdout": "10\n",
+  "status": "PASS"
+}

@@ -1,0 +1,10 @@
+{
+  "utc": "2026-12-18T10:13:50.581Z",
+  "syntheticOfflineOnly": true,
+  "status": "PASS",
+  "checks": [
+    "Omits messages, headers and bodies",
+    "Retains safe name/status/connection code",
+    "Traverses nested MongoDB error values without retaining host map keys"
+  ]
+}

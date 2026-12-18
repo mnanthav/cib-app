@@ -1,0 +1,26 @@
+{
+  "id": "V07-sourceLanguage",
+  "utc": "2026-12-18T10:56:24.673Z",
+  "expectedHTTP": 400,
+  "actualHTTP": 400,
+  "request": {
+    "contentType": "application/json",
+    "body": {
+      "targetLanguage": "py",
+      "code": "console.log(\"Hello, World!\");"
+    }
+  },
+  "response": {
+    "success": false,
+    "message": "Source language, target language, and code are required and must be strings."
+  },
+  "checks": {
+    "http": true,
+    "json": true,
+    "success": true,
+    "health": true,
+    "noSensitiveDetails": true,
+    "message": true
+  },
+  "status": "PASS"
+}

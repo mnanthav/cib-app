@@ -1,0 +1,26 @@
+{
+  "testId": "T15",
+  "utc": "2026-12-18T08:39:45.404Z",
+  "areas": [
+    {
+      "clientHeight": 300,
+      "id": "sourceCode",
+      "scrollHeight": 300,
+      "scrollTop": 0
+    },
+    {
+      "clientHeight": 300,
+      "id": "translatedCode",
+      "scrollHeight": 300,
+      "scrollTop": 0
+    }
+  ],
+  "explanation": "JavaScript's `===` checks both type and value, so the Python translation checks the types as well as equality. Python treats an empty list as false, while JavaScript treats an empty array as true, so the conditional uses an explicit check to preserve JavaScript's behavior.",
+  "mode": "Live",
+  "sourceCode": "const number = 5;\nconst text = \"5\";\nconsole.log(number === text ? \"same\" : \"different\");\nconst values = [];\nconsole.log(values ? \"truthy\" : \"falsy\");\n",
+  "sourceLanguage": "js",
+  "targetLanguage": "py",
+  "text": "Code{ing} Buddy;\nCode Translator\n\nTranslate code into another programming language and learn how it works!\n\nSource Language\nC++\nJava\nJavaScript\nPython\nTarget Language\nC++\nJava\nJavaScript\nPython\nCode:\n150 / 4000 characters\nTranslated Code\nTranstate Code\nTranslation complete!\nExplanation Live\n\nJavaScript's `===` checks both type and value, so the Python translation checks the types as well as equality. Python treats an empty list as false, while JavaScript treats an empty array as true, so the conditional uses an explicit check to preserve JavaScript's behavior.\n\nAI-generated translations may contain errors. Please review and test the translated code yourself before using it!\n\nIcons by Icons8\n\nCreated by Mya Nanthavongdouangsy\nSenior Capstone Project 2026 • California State University, Fullerton\nThank you to Dr. Bruce McKenzie and Dr. Lidia Morrison for making this project possible!",
+  "translatedCode": "number = 5\ntext = \"5\"\nprint(\"same\" if type(number) is type(text) and number == text else \"different\")\nvalues = []\nprint(\"truthy\" if values else \"falsy\")\n",
+  "warnings": []
+}

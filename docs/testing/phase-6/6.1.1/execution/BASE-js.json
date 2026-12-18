@@ -1,0 +1,21 @@
+{
+  "test_id": "BASE-js",
+  "language": "js",
+  "source": "inputs\\js.js",
+  "reviewed_before_execution": true,
+  "utc": "2026-12-18T08:23:35.276248+00:00",
+  "commands": [
+    {
+      "command": [
+        "node.exe",
+        "program.js"
+      ],
+      "exit_code": 0,
+      "stdout": "12\n",
+      "stderr": ""
+    }
+  ],
+  "expected_stdout": "12\n",
+  "actual_stdout": "12\n",
+  "status": "PASS"
+}

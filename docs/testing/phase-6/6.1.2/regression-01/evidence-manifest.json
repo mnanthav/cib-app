@@ -1,0 +1,167 @@
+[
+  {
+    "path": "api-usage-summary.md",
+    "bytes": 902,
+    "sha256": "30863eda41cbb1ec3d1f7774d22aa4a62199f4b20bcf2a9d827a310a2d1bbf3b"
+  },
+  {
+    "path": "backend-sanitized.log",
+    "bytes": 226,
+    "sha256": "8171272e44c0c8e5310de05019e035af0680bcb5d11f9de652126946f721a7b4"
+  },
+  {
+    "path": "build-report.py",
+    "bytes": 15159,
+    "sha256": "0139d720f9a56d67cf915836fd9fe50366ba6dcb7219c3d2670a9456f32ce3a3"
+  },
+  {
+    "path": "capture-live.cjs",
+    "bytes": 801,
+    "sha256": "af307c4808911c4a49bd940519bdc29a79e9e8619e290023c0b0e9ed8f07617d"
+  },
+  {
+    "path": "cases.json",
+    "bytes": 3768,
+    "sha256": "70ac449e9207ba368f28df2ff2b5ae2c8f5ac256e53a536c92e6f2650d21b888"
+  },
+  {
+    "path": "cleanup.json",
+    "bytes": 469,
+    "sha256": "c6898b88d2b0a89096a17d9b44451cebb00aa0953a15a8835f742b13b0b68d81"
+  },
+  {
+    "path": "client-pid.txt",
+    "bytes": 5,
+    "sha256": "be7123fa2e12fc0f45d8f1459fd478ab1373ec2783157353177509fcf9651a01"
+  },
+  {
+    "path": "environment.json",
+    "bytes": 2006,
+    "sha256": "595f2e001cabed3d1fd4819a8804bc70dd0dfd3e58a4cca25c0a4ffec6d633b2"
+  },
+  {
+    "path": "frontend-sanitized.log",
+    "bytes": 110,
+    "sha256": "b90144ed2dea1fb81d8b72367abab919d0eb707abc38247fdd2b37e779d2a5d7"
+  },
+  {
+    "path": "integrity-after.json",
+    "bytes": 265,
+    "sha256": "e47e0b48dfa50d5c4dcb570587db66cd12caf0e457a3c74dabb01b56c05d2d38"
+  },
+  {
+    "path": "integrity-before.json",
+    "bytes": 28630,
+    "sha256": "3e0b740e7e92b426f1c65fe29df773eda82771b000fc63f33ea3620beecf8896"
+  },
+  {
+    "path": "launch-server.py",
+    "bytes": 2109,
+    "sha256": "eafe66f8f7f992a32d0b0b20226a7373fca994f3472a0382678d2203d4846d0b"
+  },
+  {
+    "path": "prepare.py",
+    "bytes": 4838,
+    "sha256": "0be26b043dbaab3aaff446f2286349215e56a0f3352e445ace61226fe2336381"
+  },
+  {
+    "path": "results.json",
+    "bytes": 3106,
+    "sha256": "adf99c859f825022a771724ee67df321e174caf02f6c675d1b4df135991d8828"
+  },
+  {
+    "path": "run-reviewed.py",
+    "bytes": 3922,
+    "sha256": "a4735f2077c70b60dff71ca927c603f1d0e9fbd12baa5f0eee3b4fe304d12d68"
+  },
+  {
+    "path": "server-pid.txt",
+    "bytes": 5,
+    "sha256": "1db61d94f05f92c5fba1a2bf2c02491fc3397740f8710f202b38bfa6011d0a48"
+  },
+  {
+    "path": "test-cases.md",
+    "bytes": 6335,
+    "sha256": "a72d54b3d5b11b4790922e68f1e853a050f9fccccf77b5429bf6a7537b88903f"
+  },
+  {
+    "path": "test-results.md",
+    "bytes": 7812,
+    "sha256": "d7ae4b99ac0a2f6785a108d29c6a6b0cc841693cf2bdeff053a1519dabee7d58"
+  },
+  {
+    "path": "translation-outputs.md",
+    "bytes": 1163,
+    "sha256": "bfdc2059815546e17503e52260e77dfe0db8671de2cd62fc7b2392360c5b1798"
+  },
+  {
+    "path": "execution\\BASE-T15.json",
+    "bytes": 557,
+    "sha256": "706e79380de4597db887d8450efaadf9a7fa1af2d63f2ed8f8ff975fec4a79d3"
+  },
+  {
+    "path": "execution\\BASE-T18.json",
+    "bytes": 512,
+    "sha256": "aa011cb0d19a11b992e4a92adc9f796ac400b210f2e551d178672647c9c0e82c"
+  },
+  {
+    "path": "inputs\\Main.java",
+    "bytes": 167,
+    "sha256": "97d7429a5a3260ac2de68ea7c4491c1a48d12bb11143468b69189f46dc101b4a"
+  },
+  {
+    "path": "inputs\\T07.js",
+    "bytes": 227,
+    "sha256": "c1498633e5242393fab281afeab4a260aa6db55512ebf59c9417575f2f13b45a"
+  },
+  {
+    "path": "inputs\\T09.js",
+    "bytes": 227,
+    "sha256": "c1498633e5242393fab281afeab4a260aa6db55512ebf59c9417575f2f13b45a"
+  },
+  {
+    "path": "inputs\\T13.cpp",
+    "bytes": 145,
+    "sha256": "3fb7f7f6e392ffc5c78d979bd4f91b676f5b6bfe741c4127071f067f18028c1b"
+  },
+  {
+    "path": "inputs\\T14.py",
+    "bytes": 40,
+    "sha256": "cd6ee56eab3254d910ad4d2eda5cbd025581c60e003c9bab0ea514b9f371e49d"
+  },
+  {
+    "path": "inputs\\T15.js",
+    "bytes": 150,
+    "sha256": "097a75371d48cd9f065b41d8680c4e549731923d0b4a6902f116bd17a89db884"
+  },
+  {
+    "path": "inputs\\T16.py",
+    "bytes": 52,
+    "sha256": "fc6a0933379b34d87c01d1c7197172fe06eb1e74d238b55299c8dc5c6f6d766f"
+  },
+  {
+    "path": "inputs\\T18.js",
+    "bytes": 220,
+    "sha256": "695a52dd4a5092e7c74b83b70b0baec390be76ecefb300001bb9b1c76309cc9d"
+  },
+  {
+    "path": "outputs\\browser-logs.json",
+    "bytes": 272,
+    "sha256": "f0d8170d1b1ee81f9753c726f092ba7a922a78cbb2535b8306f731566cab73a6"
+  },
+  {
+    "path": "outputs\\T15-error.json",
+    "bytes": 1198,
+    "sha256": "018bd569f32eaaf7157b9d1a30d8c803ea9801037f31e5571fd1c364c3aab81b"
+  },
+  {
+    "path": "screenshots\\T15-error-bottom.jpg",
+    "bytes": 95267,
+    "sha256": "e099e225255d1a611cc7b2457d1cfabfb8fbfc8dfcca7638a0538ce8ab4a029b"
+  },
+  {
+    "path": "screenshots\\T15-error.jpg",
+    "bytes": 94936,
+    "sha256": "a47560fc2dd685df2de270934a1b46146a6e5feb2396086f09bad0e9da6288ca"
+  }
+]

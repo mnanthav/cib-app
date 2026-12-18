@@ -1,0 +1,62 @@
+{
+  "alerts": [],
+  "explanationHTML": "CiB used an exact type check alongside <code>==</code> to mimic JavaScript’s <code>===</code>; Python would otherwise consider some different types equal. JavaScript arrays are truthy even when empty, while Python empty lists are falsy, so the second condition checks that <code>values</code> isn’t <code>None</code> instead. Both lines print the same output as the original: <code>different</code> and <code>truthy</code>.",
+  "explanationInnerText": "CiB used an exact type check alongside == to mimic JavaScript’s ===; Python would otherwise consider some different types equal. JavaScript arrays are truthy even when empty, while Python empty lists are falsy, so the second condition checks that values isn’t None instead. Both lines print the same output as the original: different and truthy.",
+  "explanationTextContent": "CiB used an exact type check alongside == to mimic JavaScript’s ===; Python would otherwise consider some different types equal. JavaScript arrays are truthy even when empty, while Python empty lists are falsy, so the second condition checks that values isn’t None instead. Both lines print the same output as the original: different and truthy.",
+  "inlineCode": [
+    {
+      "innerText": "==",
+      "tagName": "CODE",
+      "textContent": "=="
+    },
+    {
+      "innerText": "===",
+      "tagName": "CODE",
+      "textContent": "==="
+    },
+    {
+      "innerText": "values",
+      "tagName": "CODE",
+      "textContent": "values"
+    },
+    {
+      "innerText": "None",
+      "tagName": "CODE",
+      "textContent": "None"
+    },
+    {
+      "innerText": "different",
+      "tagName": "CODE",
+      "textContent": "different"
+    },
+    {
+      "innerText": "truthy",
+      "tagName": "CODE",
+      "textContent": "truthy"
+    }
+  ],
+  "mode": "Live",
+  "sourceCode": "const number = 5;\nconst text = \"5\";\nconsole.log(number === text ? \"same\" : \"different\");\nconst values = [];\nconsole.log(values ? \"truthy\" : \"falsy\");\n",
+  "sourceLanguage": "js",
+  "targetLanguage": "py",
+  "text": "Code{ing} Buddy;\n🔎\n☀️\n🌙\nLogin/Register\nC++\nJavaScript\nPython\nJava\nProjects\nForum\nCompare Languages\nTranslate Code\nCode Translator\n\nTranslate code into another programming language and learn how it works!\n\nSource Language\nC++\nJava\nJavaScript\nPython\nTarget Language\nC++\nJava\nJavaScript\nPython\nCode:\n150 / 4000 characters\nTranslated Code\nTranstate Code\nTranslation complete!\nExplanation Live\n\nCiB used an exact type check alongside == to mimic JavaScript’s ===; Python would otherwise consider some different types equal. JavaScript arrays are truthy even when empty, while Python empty lists are falsy, so the second condition checks that values isn’t None instead. Both lines print the same output as the original: different and truthy.\n\nAI-generated translations may contain errors. Please review and test the translated code yourself before using it!\n\nIcons by Icons8\n\nCreated by Mya Nanthavongdouangsy\nSenior Capstone Project 2026 • California State University, Fullerton\nThank you to Dr. Bruce McKenzie and Dr. Lidia Morrison for making this project possible!",
+  "textareas": [
+    {
+      "clientHeight": 300,
+      "id": "sourceCode",
+      "scrollHeight": 300,
+      "scrollTop": 0
+    },
+    {
+      "clientHeight": 300,
+      "id": "translatedCode",
+      "scrollHeight": 300,
+      "scrollTop": 0
+    }
+  ],
+  "translatedCode": "number = 5\ntext = \"5\"\nprint(\"same\" if type(number) is type(text) and number == text else \"different\")\nvalues = []\nprint(\"truthy\" if values is not None else \"falsy\")",
+  "url": "http://localhost:3000/translate",
+  "utc": "2026-12-18T10:32:11.762Z",
+  "warnings": [],
+  "whiteSpace": "pre-wrap"
+}

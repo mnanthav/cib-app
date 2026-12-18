@@ -1,0 +1,30 @@
+{
+  "id": "X06",
+  "kind": "SIMULATED HTTP/UI fixture",
+  "utc": "2026-12-18T11:00:30.442Z",
+  "expected": "SIMULATED success after timeout; same form recovers without reload",
+  "actual": {
+    "alerts": [
+      "Warnings\nQA fixture warning: inspect value before using print()."
+    ],
+    "explanation": "Explanation Mock\n\nQA fixture: use print() for output.\nA second line mentions console.log().\n\nA separate paragraph keeps its spacing.\n\nWarnings\nQA fixture warning: inspect value before using print().",
+    "inlineCode": [
+      "print()",
+      "console.log()",
+      "value",
+      "print()"
+    ],
+    "loading": false,
+    "sourceDisabled": false,
+    "sourceLanguage": "js",
+    "sourceLength": 29,
+    "status": "Translation complete!",
+    "targetLanguage": "py",
+    "text": "Code{ing} Buddy;\n🔎\n☀️\n🌙\nLogin/Register\nC++\nJavaScript\nPython\nJava\nProjects\nForum\nCompare Languages\nTranslate Code\nCode Translator\n\nTranslate code into another programming language and learn how it works!\n\nSource Language\nC++\nJava\nJavaScript\nPython\nTarget Language\nC++\nJava\nJavaScript\nPython\nCode:\n29 / 4000 characters\nTranslated Code\nTranstate Code\nTranslation complete!\nExplanation Mock\n\nQA fixture: use print() for output.\nA second line mentions console.log().\n\nA separate paragraph keeps its spacing.\n\nWarnings\nQA fixture warning: inspect value before using print().\n\nAI-generated translations may contain errors. Please review and test the translated code yourself before using it!\n\nIcons by Icons8\n\nCreated by Mya Nanthavongdouangsy\nSenior Capstone Project 2026 • California State University, Fullerton\nThank you to Dr. Bruce McKenzie and Dr. Lidia Morrison for making this project possible!",
+    "translatedCode": "print(\"Hello, World!\")"
+  },
+  "apiResponsesBefore": 22,
+  "apiResponsesAfter": 22,
+  "apiResponseDelta": 0,
+  "screenshot": "screenshots/X06.jpg"
+}

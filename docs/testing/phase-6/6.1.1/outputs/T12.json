@@ -1,0 +1,21 @@
+{
+  "testId": "T12",
+  "utc": "2026-12-18T08:27:13.818Z",
+  "areas": [
+    {
+      "clientHeight": 300,
+      "id": "sourceCode",
+      "scrollHeight": 300
+    },
+    {
+      "clientHeight": 300,
+      "id": "translatedCode",
+      "scrollHeight": 300
+    }
+  ],
+  "sourceCode": "def sum_even(numbers):\n    total = 0\n    for number in numbers:\n        if number % 2 == 0:\n            total += number\n    return total\n\nnumbers = [1, 2, 3, 4, 5, 6]\nprint(sum_even(numbers))\n",
+  "sourceLanguage": "py",
+  "targetLanguage": "js",
+  "text": "Code{ing} Buddy;\n🔎\n☀️\n🌙\nLogin/Register\nC++\nJavaScript\nPython\nJava\nProjects\nForum\nCompare Languages\nTranslate Code\nCode Translator\n\nTranslate code into another programming language and learn how it works!\n\nSource Language\nC++\nJava\nJavaScript\nPython\nTarget Language\nC++\nJava\nJavaScript\nPython\nCode:\n192 / 4000 characters\nTranslated Code\nTranstate Code\nTranslation complete!\nExplanation Live\n\nThis JavaScript function sums the even numbers in the array. It uses `const` for values that are not reassigned, `let` for the running total, and `console.log` instead of Python's `print`.\n\nAI-generated translations may contain errors. Please review and test the translated code yourself before using it!\n\nIcons by Icons8\n\nCreated by Mya Nanthavongdouangsy\nSenior Capstone Project 2026 • California State University, Fullerton\nThank you to Dr. Bruce McKenzie and Dr. Lidia Morrison for making this project possible!",
+  "translatedCode": "function sum_even(numbers) {\n    let total = 0;\n    for (const number of numbers) {\n        if (number % 2 === 0) {\n            total += number;\n        }\n    }\n    return total;\n}\n\nconst numbers = [1, 2, 3, 4, 5, 6];\nconsole.log(sum_even(numbers));"
+}
