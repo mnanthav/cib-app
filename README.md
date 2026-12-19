@@ -5,7 +5,9 @@
 
 ---
 
-**Domain:** 
+**Production Frontend:** https://cib-client-eight.vercel.app
+
+**Production Backend:** https://cib-api.vercel.app/api
 
 ---
 
@@ -19,9 +21,13 @@ A web application that compares programming languages and guides users learning 
 
 **Programming languages offered:** C++, Python, Java, JavaScript
 
-**Services offered:**
+**Current Features:**
+- Language comparisons
+- Code Translator
+- Language overviews
 - Quick References
-- Language Comparisons
+
+**Future Implementation:**
 - Search
 - User Accounts
 - Forums
@@ -71,90 +77,6 @@ cib-app/
 ├─ .gitignore
 ├─ package.json
 └─ README.md
-```
-
----
-
-### 4.2 Frontend Structure (client/)
-
-```
-client/
-├─ public/
-|  └─ index.html
-├─ src/
-│  ├─ assets/
-│  ├─ components/
-|  |  ├─ common/
-|  |  ├─ Footer/
-|  |  |  └─ index.jsx
-|  |  └─ Header/
-|  |     ├─ index.jsx
-|  |     ├─ NavBar.jsx
-|  |     ├─ NavLangs.jsx
-|  |     ├─ Search.js
-|  |     └─ ThemeBtn.js
-|  ├─ data/
-|  |  ├─ comparisonMock.js
-|  |  ├─ overviewMock.js
-|  |  ├─ quickRefMock.js
-|  |  └─ resourcesMock.js
-|  ├─ hooks/
-|  ├─ pages/
-|  |  ├─ Comparisons/
-|  |  |  └─ index.jsx
-|  |  ├─ Home/
-|  |  |  └─ index.jsx
-|  |  ├─ Languages/
-|  |  |  ├─ Cpps/
-|  |  |  |  └─ index.jsx
-|  |  |  ├─ Javas/
-|  |  |  |  └─ index.jsx
-|  |  |  ├─ Jses/
-|  |  |  |  └─ index.jsx
-|  |  |  └─ Pys/
-|  |  |  |  └─ index.jsx
-|  |  ├─ Overviews/
-|  |  |  └─ index.jsx
-|  |  ├─ QuickRefs/
-|  |  |  └─ index.jsx
-|  |  └─ Resources/
-|  |  |  └─ index.jsx
-|  ├─ styles/
-|  |  └─ globals.scss
-|  └─ utils/
-├─ App.jsx
-├─ index.jsx
-├─ reportWebVitals.js
-├─ package-lock.json
-└─ package.json
-```
-
----
-
-### 4.3 Backend Structure (server/)
-
-```
-server/
-├─ config/
-|  ├─ db.js
-├─ constants/
-|  └─ enums.js
-├─ controllers/
-|  ├─ langControllers.js
-├─ middleware/
-|  ├─ index.js
-├─ models/
-|  ├─ languageModel.js
-├─ routes/
-|  ├─ languages.cjs
-├─ seeds/
-|  ├─ seed.js
-├─ utils/
-|  ├─ controllerHelpers.js
-|  ├─ modelHelpers.js
-├─ index.cjs
-├─ package-lock.json
-└─ package.json
 ```
 
 ---
