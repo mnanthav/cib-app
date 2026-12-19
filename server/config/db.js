@@ -1,88 +1,109 @@
-/*===========================================================================
-  File: ./server/config/db.js
-  -------------------------------------------------------------------------
-  Desc: Database config and connection module
-  -------------------------------------------------------------------------
-  Packages:
-===========================================================================*/
-//------------------------------------------------------------- IMPORTS
+/*======================================================================================
+  PATH: ./server/config/
+  -> FILE: db.js
+  -------------------------------------------------
+  DESCRIPTION: Database config and connection module.
+======================================================================================*/
+
+//======================================================================================
+//---------------------------------------------------------------------------- [IMPORTS]
 const mongoose = require('mongoose');
+//================================================================================
+//------------------------------------------------------------------------ [STATE]
 
-//------------------------------------------------------------- connectDB
-const connectDB = async () => {
-    const dbUri = process.env.MONGO_URI;
-    
-    try {
-        // Connect to cluster using MONGO_URI from .env
-        const cibdb = await mongoose.connect(dbUri, {
-            dbName: "codeingbuddy"
-        });
+/**---------------------------------------------------- connectionPromise:
+ *  Connection state: 
+ *  - Stores in-progress connection to prevent 
+ *    unneccesary additional connections.
+----------------------------------------------------**/
+let connectionPromise = null;
 
-        console.log(`Code{ing} Buddy; DB connected: ${cibdb.connection.host}`);
-    }
-    catch (err) {
-        console.log(err);
-        console.error(`DB connection error: ${err.message}`);
-
-        // Exit connection with failure
-        process.exit(1);
-    }
-};
-//------------------------------------------------------------ EXPORT MODULE
-module.exports = connectDB;
-//===========================================================================
-
-//-----------------------------
-// 
-
-// {/*  */}
-
-/* 
-//------------------------------------------------------------- IMPORTS
-const mongoose = require('mongoose');
-//------------------------------------------------------------------
-// Cache connection across hot reloads / serverless invocations
-let cached = global.__mongoose;
-if (!cached) {
-    cached = global.__mongoose = { conn: null, promise: null };
+function isProductionEnvironment() {
+    return (
+        process.env.NODE_ENV === "production" ||
+        Boolean(process.env.VERCEL)
+    );
 }
-//------------------------------------------------------------- MAIN: dbConnect
-const connectDB = async (uri) => {
-    const mongoUri = uri || process.env.MONGO_URI;
-    if (!mongoUri) {
-        throw new Error("MONGO_URI is missing!! Check your Vercel env vars / '.env' file.")
-    }
-    // If already connected, reuse it
-    if (cached.conn) {
-        return cached.conn;
-    }
-    // If a connection in progress, wait for it
-    if (!cached.promise) {
-        cached.promise = mongoose.connect(mongoUri, {
-            dbName: "codeingbuddy"
-        });
+
+//======================================================================================
+//------------------------------------------------------------------------------- [MAIN]
+
+/**---------------------------------------------------------------- connectDB()):
+ *  Establishes and reuses MongoDB connection.
+ *  
+ *  FEATURES:
+ *  - supports local and serverless environments
+ *  - Prevents continuous connection attempts
+ *  - Failed connections are retried later
+----------------------------------------------------------------**/
+const connectDB = async () => {
+
+    // Fetch database connection string
+    const dbUri = process.env.MONGO_URI;
+
+    if (!dbUri) {
+        throw new Error(
+            "MONGO_URI is not configured."
+        );
     }
 
-    cached.conn = await cached.promise;
-    console.log(`Connected to MongoDB: ${cached.conn.connection.host}`);
-    return cached.conn;
+    // `readyState` 1 means DB already connected
+    // -> Reuse existing connection
+    if (mongoose.connection.readyState === 1) {
+        return mongoose;
+    }
+
+    // If no connection found or not pending, start one
+    if (!connectionPromise) {
+
+        // Verify environment
+        const isProduction = isProductionEnvironment();
+
+        console.log("DATABASE: Connecting to MongoDB...");
+
+        connectionPromise = mongoose.connect(dbUri, {
+            dbName: "codeingbuddy",
+
+            // Wait up to 10 seconds
+            serverSelectionTimeoutMS: 10000,
+
+            // Production gets only read access to data
+            autoCreate: !isProduction,
+            autoIndex: !isProduction
+        })
+        .then((cibdb) => {
+            // Log successful connection
+            console.log(
+                "DATABASE: Code{ing} Buddy; successfully connected!"
+
+            );
+
+            return cibdb;
+        })
+        .catch((err) => {
+            // Log error type
+            console.error("DATABASE: Connection failed.", {
+                name: err.name
+            });
+
+            throw err;
+        })
+        .finally(() => {
+
+            // Clear pending connection
+            // - Allow future connection attempts when needed
+            connectionPromise = null;
+        });
+
+    } else if (!isProductionEnvironment()) {
+        console.log("DATABASE: Waiting for connection...");
+    }
+
+    // Wait then return when DB is availablle
+    return await connectionPromise;
 };
-//------------------------------------------------------------ EXPORT MODULE
+//------------------------------------------------- [MAIN] connectDB() -> END
+
+//======================================================================================
+//----------------------------------------------------------------------------- [EXPORT]
 module.exports = connectDB;
-*/
-
-/* 
-try {
-
-        const cibdb = await mongoose.connect(mongoUri, {
-            dbName: "codeingbuddy"
-        });
-
-        console.log(`Connected to MongoDB: ${cibdb.connection.host}`);
-    } catch (err) {
-        console.error(`Database connection error: ${err.message}`);
-        
-        // Exit connection failure
-        process.exit(1);
-    }
-*/
