@@ -19,7 +19,7 @@ const cors = require('cors');
 const helmet = require('helmet').default;
 
 //------------------------------------------------ Middleware
-const cookieSession = require('cookie-session');
+// const cookieSession = require('cookie-session');
 // const jwt = require('jsonwebtoken');
 // const bcrypt = require('bcryptjs');
 // const multer = require('multer');
@@ -47,6 +47,7 @@ const app = express();
 
 //------------------------------------------------ Extract .env variables
 // Ensure environment variables are number values -> Express
+
 const PORT = Number(process.env.PORT || 8888);
 
 if (
@@ -61,12 +62,6 @@ if (
 
 // const HOST = process.env.HOST || 'localhost';
 
-//------------------------------------------------ Validate MONGO_URI
-if (!process.env.MONGO_URI) {
-  console.error("Error: MONGO_URI is not set in .env!");
-  process.exit(1);
-}
-
 //================================================================================
 //------------------------------------------------------------ [MIDDLEWARE CONFIG]
 
@@ -74,40 +69,40 @@ if (!process.env.MONGO_URI) {
 app.use(express.json()); 
 
 //------------------------------------------------ Parse URL-encoded form data
-
-app.use(express.urlencoded({ extended: true }));
+app.use(express.urlencoded(
+    { extended: true }
+));
 
 //------------------------------------------------ Enable CORS
 
-const allowedOrigin = process.env.CLIENT_URL || `http://localhost:${PORT}`;
+const isProduction =      
+    process.env.NODE_ENV === "production" ||
+    Boolean(process.env.VERCEL);
+
+// Require frontend URL config
+if (isProduction && !process.env.CLIENT_URL) {
+    throw new Error(
+        "CLIENT_URL is required for deployment."
+    );
+}
+
+// Else, use local dev server
+const allowedOrigin = 
+    process.env.CLIENT_URL || `http://localhost:3000`;
 
 app.use(cors({
-  origin: allowedOrigin,
-  credentials: true
+  origin: allowedOrigin
 })); 
 
 //------------------------------------------------ Secure HTTP headers
-
 app.use(helmet()); 
 
 //------------------------------------------------ Dev logging
-
 if (process.env.NODE_ENV !== 'production') {
   app.use(morgan('dev'));
 }
 
-//------------------------------------------------ Sessions
-
-app.use(cookieSession({
-  name: "session",
-  secret: process.env.SESSION_SECRET || 'cibSecret',
-  httpOnly: true,
-  secure: process.env.NODE_ENV === 'production', // needs HTTPS (Vercel is HTTPS)
-  sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
-}));
-
 //------------------------------------------------ Simple request logger
-
 app.use((req, res, next) => {
   console.log(req.method, req.path);
   next();
@@ -115,8 +110,31 @@ app.use((req, res, next) => {
 
 //================================================================================
 //---------------------------------------------------------- [DATABASE CONNECTION]
-dbConnect();
 
+/**---------------------------------------------------- requireDB():
+ *  Verifies DB is connected before processing requests.
+----------------------------------------------------**/
+async function requireDB(req, res, next) {
+    try {
+        // Get DB connection
+        await dbConnect();
+
+        return next();
+
+    } catch (err) {
+        // Log error type
+        console.error("DB connection error:", {
+            name: err instanceof Error ? err.name : "UnknownError"
+        });
+
+        // Client return error
+        return res.status(503).json({
+            success: false,
+            message: "C{i}B; couldn't connect to the database ):"
+        });
+    }
+}
+//----------------------------------- requireDB() -> END
 //================================================================================
 //----------------------------------------------------------------------- [ROUTES]
 
@@ -155,27 +173,26 @@ app.get('/api',
     });
 });
 
-//------------------------------------------------ Health status
+//------------------------------------------------ Health Status
 app.get('/api/health', 
+    requireDB,
     (req, res) => res.json({ ok: true })
 );
-
-
 
 //------------------------------------------------ Models 
 
 app.use('/api/languages', 
-    readOnly, 
+    readOnly, requireDB,
     langRoutes
 );
 
 app.use('/api/taxonomies', 
-    readOnly, 
+    readOnly, requireDB,
     taxonomyRoutes
 );
 
 app.use('/api/concepts', 
-    readOnly, 
+    readOnly, requireDB,
     conceptRoutes
 );
 
